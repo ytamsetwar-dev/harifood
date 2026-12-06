@@ -1,0 +1,24 @@
+{
+  "name": "Hari Food Hospitality — Daily Mega Kitchen",
+  "short_name": "Hari Food",
+  "description": "100% Pure Veg Daily Tiffins, PG Plans, Fresh Kitchen Menu & Hari Food Caterers (Nagpur).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#160806",
+  "theme_color": "#160806",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
