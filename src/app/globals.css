@@ -81,3 +81,28 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Compositor-only 60fps Gallery Exhibition Auto-Scroll */
+@keyframes galleryMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gallery-marquee {
+  animation: galleryMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-wrap:hover .animate-gallery-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gallery-marquee {
+    animation: none;
+  }
+}

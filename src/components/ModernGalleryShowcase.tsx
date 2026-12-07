@@ -3,7 +3,15 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Camera, Expand, MapPin, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Expand,
+  MapPin,
+  X,
+} from "lucide-react";
 import { GALLERY_EXHIBITS, GalleryExhibit } from "@/data/galleryData";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 
@@ -22,16 +30,30 @@ export function ModernGalleryShowcase({
   isFullPage?: boolean;
 }) {
   const [filter, setFilter] = useState<FilterKey>("all");
+  const [spotlightIdx, setSpotlightIdx] = useState(0);
   const [lightboxItem, setLightboxItem] = useState<GalleryExhibit | null>(null);
 
   const visibleItems = GALLERY_EXHIBITS.filter(
     (item) => filter === "all" || item.category === filter
   );
 
+  const safeSpotlight =
+    visibleItems[spotlightIdx % Math.max(1, visibleItems.length)] ??
+    GALLERY_EXHIBITS[0];
+
+  const stepSpotlight = (delta: number) => {
+    setSpotlightIdx(
+      (prev) => (prev + delta + visibleItems.length) % visibleItems.length
+    );
+  };
+
+  // Duplicate list for seamless 50% CSS marquee loop
+  const marqueeTrack = [...visibleItems, ...visibleItems];
+
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-gradient-to-b from-[#3A100B] via-[#270A07] to-[#1D0705] pt-20 text-ivory sm:pt-28"
+      className="relative overflow-hidden bg-gradient-to-b from-[#3A100B] via-[#270A07] to-[#1D0705] pt-20 pb-20 text-ivory sm:pt-28"
     >
       {/* Zero-Cost CSS Sandstone Glow */}
       <div
@@ -39,7 +61,7 @@ export function ModernGalleryShowcase({
         className="pointer-events-none absolute right-[8%] top-20 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(228,186,134,0.14)_0%,transparent_70%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-[1520px] px-4 pb-20 sm:px-8 lg:px-12 space-y-10">
+      <div className="relative mx-auto w-full max-w-[1520px] px-4 sm:px-8 lg:px-12 space-y-10">
         {/* Editorial Exhibition Header */}
         <div className="flex flex-col justify-between gap-6 border-b border-gold/20 pb-8 lg:flex-row lg:items-end">
           <div className="space-y-3">
@@ -54,8 +76,9 @@ export function ModernGalleryShowcase({
               </span>
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-sandstone-light/75 sm:text-base">
-              A curated architectural glimpse into our Sarvashree Nagar Daily
-              Mega Kitchen, hand-painted heritage mural, and grand party spreads.
+              A live auto-scrolling architectural showcase of our Sarvashree
+              Nagar Daily Mega Kitchen, heritage wall mural, and grand royal
+              banquets.
             </p>
           </div>
 
@@ -73,105 +96,226 @@ export function ModernGalleryShowcase({
         </div>
 
         {/* Modern Filter Bar */}
-        <div className="flex flex-wrap gap-2">
-          {FILTERS.map((f) => {
-            const active = filter === f.id;
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap gap-2">
+            {FILTERS.map((f) => {
+              const active = filter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => {
+                    setFilter(f.id);
+                    setSpotlightIdx(0);
+                  }}
+                  className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
+                    active
+                      ? "border-gold bg-gold text-obsidian shadow-sm"
+                      : "border-gold/25 bg-[#200806] text-sandstone-light/80 hover:border-gold/60"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => stepSpotlight(-1)}
+              aria-label="Previous gallery highlight"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#200806] text-gold-light transition hover:bg-gold hover:text-obsidian"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => stepSpotlight(1)}
+              aria-label="Next gallery highlight"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#200806] text-gold-light transition hover:bg-gold hover:text-obsidian"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* 1. Cinema Spotlight Frame (Zero Gaps, Interactive Feature) */}
+        <Tilt3DCard
+          maxTilt={3}
+          className="gold-shimmer-border overflow-hidden rounded-[2rem] bg-[#180504] shadow-obsidian"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div
+              role="button"
+              tabIndex={0}
+              onClick={() => setLightboxItem(safeSpotlight)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  setLightboxItem(safeSpotlight);
+                }
+              }}
+              className="group relative aspect-[16/10] cursor-pointer overflow-hidden lg:col-span-8 lg:aspect-[16/9]"
+            >
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={safeSpotlight.id}
+                  src={safeSpotlight.image}
+                  alt={safeSpotlight.title}
+                  initial={{ opacity: 0.4, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0.4 }}
+                  transition={{ duration: 0.35 }}
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#180504]/80 via-transparent to-transparent" />
+              <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-[#180504]/80 text-gold-light transition group-hover:scale-110">
+                <Expand className="h-4 w-4" />
+              </span>
+            </div>
+
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4 bg-gradient-to-b from-[#230906] to-[#180504]">
+              <div className="space-y-3">
+                <span className="inline-flex rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-light">
+                  {safeSpotlight.tag}
+                </span>
+                <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-saffron-light ml-2">
+                  <MapPin className="h-3.5 w-3.5" />
+                  {safeSpotlight.locationNote}
+                </p>
+                <h3 className="font-serif text-2xl font-bold text-ivory sm:text-3xl">
+                  {safeSpotlight.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-sandstone-light/80 sm:text-sm">
+                  {safeSpotlight.subtitle}
+                </p>
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-gold/20 pt-4">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-ivory/55">
+                  Hover filmstrip to pause
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(safeSpotlight)}
+                  className="rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-obsidian shadow-gold"
+                >
+                  View Fullscreen
+                </button>
+              </div>
+            </div>
+          </div>
+        </Tilt3DCard>
+      </div>
+
+      {/* 2. Ultra-Smooth 60fps CSS Auto-Scrolling Exhibition Filmstrip (Full Width) */}
+      <div className="gallery-marquee-wrap relative mt-8 w-full overflow-hidden py-2">
+        <div className="animate-gallery-marquee flex w-max gap-4 px-4">
+          {marqueeTrack.map((item, idx) => {
+            const isSpotlighted = item.id === safeSpotlight.id;
             return (
               <button
-                key={f.id}
+                key={`${item.id}-${idx}`}
                 type="button"
-                onClick={() => setFilter(f.id)}
-                className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
-                  active
-                    ? "border-gold bg-gold text-obsidian shadow-sm"
-                    : "border-gold/25 bg-[#200806] text-sandstone-light/80 hover:border-gold/60"
+                onClick={() => {
+                  const found = visibleItems.findIndex((v) => v.id === item.id);
+                  if (found >= 0) setSpotlightIdx(found);
+                  setLightboxItem(item);
+                }}
+                className={`group relative h-52 w-72 shrink-0 overflow-hidden rounded-3xl border text-left transition-transform duration-300 hover:-translate-y-1.5 sm:h-64 sm:w-96 ${
+                  isSpotlighted
+                    ? "border-gold shadow-gold"
+                    : "border-gold/25 hover:border-gold"
                 }`}
               >
-                {f.label}
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />
+                <span className="absolute left-3.5 top-3.5 rounded-full border border-gold/40 bg-[#180504]/85 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gold-light">
+                  {item.tag}
+                </span>
+                <div className="absolute inset-x-4 bottom-4">
+                  <p className="font-serif text-lg font-bold text-ivory line-clamp-1">
+                    {item.title}
+                  </p>
+                  <p className="text-[11px] text-sandstone-light/75 line-clamp-1">
+                    {item.locationNote}
+                  </p>
+                </div>
               </button>
             );
           })}
         </div>
-
-        {/* Asymmetric 3D Bento Architectural Showcase (NOT a boring photo album!) */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 gap-5 md:grid-cols-12 md:auto-rows-[220px]"
-        >
-          {visibleItems.map((item, idx) => {
-            const spanClass =
-              item.aspect === "wide"
-                ? "md:col-span-7 md:row-span-2"
-                : item.aspect === "tall"
-                  ? "md:col-span-5 md:row-span-2"
-                  : idx % 2 === 0
-                    ? "md:col-span-6 md:row-span-1 min-h-[240px]"
-                    : "md:col-span-6 md:row-span-1 min-h-[240px]";
-
-            return (
-              <motion.div
-                key={item.id}
-                layout
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className={spanClass}
-              >
-                <Tilt3DCard
-                  maxTilt={4}
-                  className="group relative h-full min-h-[240px] w-full cursor-pointer overflow-hidden rounded-[1.75rem] border border-gold/30 bg-[#180504] shadow-obsidian"
-                >
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => setLightboxItem(item)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        setLightboxItem(item);
-                      }
-                    }}
-                    className="relative h-full w-full"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />
-
-                    {/* Top Floating Tag + Expand */}
-                    <div className="absolute inset-x-4 top-4 flex items-center justify-between gap-2">
-                      <span className="rounded-full border border-gold/40 bg-[#180504]/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-gold-light backdrop-blur-md">
-                        {item.tag}
-                      </span>
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full border border-gold/40 bg-[#180504]/75 text-gold-light opacity-80 transition group-hover:scale-110 group-hover:opacity-100">
-                        <Expand className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-
-                    {/* Bottom Editorial Caption */}
-                    <div className="absolute inset-x-5 bottom-5">
-                      <p className="inline-flex items-center gap-1 text-[10px] font-semibold uppercase tracking-widest text-saffron-light">
-                        <MapPin className="h-3 w-3" />
-                        {item.locationNote}
-                      </p>
-                      <h3 className="mt-1 font-serif text-xl font-bold text-ivory sm:text-2xl">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 line-clamp-2 max-w-lg text-xs text-sandstone-light/80">
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                </Tilt3DCard>
-              </motion.div>
-            );
-          })}
-        </motion.div>
       </div>
+
+      {/* 3. Full Page Balanced Zero-Gap Grid (Only on /gallery) */}
+      {isFullPage && (
+        <div className="mx-auto mt-12 w-full max-w-[1520px] px-4 sm:px-8 lg:px-12">
+          <p className="mb-5 text-xs font-bold uppercase tracking-[0.22em] text-gold-light">
+            Complete Exhibition Collection
+          </p>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-12">
+            {visibleItems.map((item, idx) => {
+              // Strictly balanced 12-column rows (7+5, 6+6, 5+7) -> Zero empty gaps!
+              const rowPair = idx % 4;
+              const colSpan =
+                rowPair === 0
+                  ? "md:col-span-7"
+                  : rowPair === 1
+                    ? "md:col-span-5"
+                    : "md:col-span-6";
+
+              return (
+                <div key={`grid-${item.id}`} className={colSpan}>
+                  <Tilt3DCard
+                    maxTilt={4}
+                    className="group relative h-72 w-full cursor-pointer overflow-hidden rounded-3xl border border-gold/30 bg-[#180504] shadow-obsidian sm:h-80"
+                  >
+                    <div
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setLightboxItem(item)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          setLightboxItem(item);
+                        }
+                      }}
+                      className="relative h-full w-full"
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />
+                      <div className="absolute inset-x-5 bottom-5">
+                        <span className="text-[10px] font-bold uppercase tracking-widest text-gold-light">
+                          {item.tag} • {item.locationNote}
+                        </span>
+                        <h3 className="mt-1 font-serif text-xl font-bold text-ivory">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-sandstone-light/80 line-clamp-2">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+                  </Tilt3DCard>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Fullscreen Exhibition Lightbox */}
       <AnimatePresence>
@@ -181,7 +325,7 @@ export function ModernGalleryShowcase({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setLightboxItem(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4"
           >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
