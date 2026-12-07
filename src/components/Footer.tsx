@@ -155,43 +155,30 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Bespoke Engraved Coderware Hallmark */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-5 border-t border-gold/20 pt-7 text-center sm:flex-row sm:text-left">
+        {/* Bottom Copyright & Clean Editorial Agency Signature */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gold/20 pt-7 text-center sm:flex-row sm:text-left">
           <p className="text-[11px] tracking-wide text-sandstone-light/65">
             © {new Date().getFullYear()} {BRAND_INFO.name} • 100% Pure Veg •
             Sarvashree Nagar, Nagpur.
           </p>
 
-          {/* Unique Luxury Atelier Hallmark for Coderware Technologies */}
           <a
             href={BRAND_INFO.agencyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-gold/40 bg-gradient-to-r from-[#210906] via-[#340F0A] to-[#210906] py-1.5 pl-2 pr-4 shadow-[0_8px_28px_rgba(0,0,0,0.45)] transition-all duration-500 hover:border-gold hover:shadow-[0_0_24px_rgba(228,186,134,0.3)]"
+            className="group inline-flex items-center gap-1.5 text-xs tracking-wide text-sandstone-light/65 transition-colors duration-300 hover:text-gold-light"
           >
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-gold/20 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-            />
-
-            <span className="relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/60 bg-[#180504] text-[10px] font-bold tracking-tighter text-gold-light">
-              &lt;/&gt;
-              <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-[#180504]" />
+            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-sandstone-light/55">
+              Built by
             </span>
-
-            <span className="flex flex-col text-left leading-tight">
-              <span className="text-[9px] font-semibold uppercase tracking-[0.24em] text-sandstone-light/60 transition-colors group-hover:text-gold-light">
-                Crafted &amp; Engineered By
-              </span>
-              <span className="font-serif text-xs font-bold tracking-wide text-ivory group-hover:text-gold-light">
-                {BRAND_INFO.agencyName}{" "}
-                <span className="font-mono text-[10px] font-normal text-gold/85">
-                  • coderware.in
-                </span>
-              </span>
+            <span className="relative font-serif text-sm font-semibold tracking-wide text-gold-light transition-colors group-hover:text-ivory">
+              {BRAND_INFO.agencyName}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-0.5 h-[1px] origin-left scale-x-0 bg-gradient-to-r from-gold via-gold-light to-saffron transition-transform duration-300 group-hover:scale-x-100"
+              />
             </span>
-
-            <ArrowUpRight className="h-3.5 w-3.5 text-gold/75 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-light" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-gold/70 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold-light" />
           </a>
         </div>
       </div>
