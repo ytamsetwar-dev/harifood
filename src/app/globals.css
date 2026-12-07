@@ -92,8 +92,27 @@ body {
   }
 }
 
+@keyframes galleryMarqueeReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .animate-gallery-marquee {
   animation: galleryMarquee 42s linear infinite;
+  will-change: transform;
+}
+
+.animate-dish-marquee-left {
+  animation: galleryMarquee 28s linear infinite;
+  will-change: transform;
+}
+
+.animate-dish-marquee-right {
+  animation: galleryMarqueeReverse 30s linear infinite;
   will-change: transform;
 }
 
@@ -101,8 +120,17 @@ body {
   animation-play-state: paused;
 }
 
+@media (min-width: 768px) {
+  .animate-dish-marquee-left,
+  .animate-dish-marquee-right {
+    animation: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-gallery-marquee {
+  .animate-gallery-marquee,
+  .animate-dish-marquee-left,
+  .animate-dish-marquee-right {
     animation: none;
   }
 }

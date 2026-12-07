@@ -95,7 +95,7 @@ export function CutoffCountdownBanner() {
   ]);
 
   return (
-    <div className="sticky top-0 z-50 border-b border-gold/25 bg-obsidian/95 backdrop-blur-md">
+    <div className="sticky top-0 z-50 border-b border-gold/25 bg-[#160806]/95 lg:backdrop-blur-md">
       <div className="mx-auto flex w-full max-w-[1640px] flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6 lg:px-10 xl:px-12">
         <div className="flex items-center gap-2 min-w-0">
           <span

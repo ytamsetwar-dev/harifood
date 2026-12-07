@@ -31,7 +31,7 @@ export function Navbar() {
     useStore();
 
   return (
-    <header className="relative z-40 border-b border-gold/25 bg-gradient-to-r from-[#160806] via-[#260D09] to-[#160806] backdrop-blur-xl">
+    <header className="relative z-40 border-b border-gold/25 bg-gradient-to-r from-[#160806] via-[#260D09] to-[#160806] lg:backdrop-blur-xl">
       {/* Subtle Top Ornamental Gold Hairline */}
       <div
         aria-hidden

@@ -20,15 +20,14 @@ export function Tilt3DCard({
   glowColor = "rgba(200, 157, 84, 0.22)",
 }: Tilt3DCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [transform, setTransform] = useState(
-    "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
-  );
+  const [transform, setTransform] = useState<string | undefined>(undefined);
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (
       typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches
+      (window.innerWidth < 1024 ||
+        window.matchMedia("(pointer: coarse)").matches)
     ) {
       return;
     }
@@ -47,9 +46,8 @@ export function Tilt3DCard({
   };
 
   const handleMouseLeave = () => {
-    setTransform(
-      "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)"
-    );
+    if (!transform && glare.opacity === 0) return;
+    setTransform(undefined);
     setGlare((prev) => ({ ...prev, opacity: 0 }));
   };
 
@@ -58,11 +56,17 @@ export function Tilt3DCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        transform,
-        transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-        willChange: "transform",
-      }}
+      style={
+        transform
+          ? {
+              transform,
+              transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+              willChange: "transform",
+            }
+          : {
+              transition: "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+            }
+      }
       className={`relative overflow-hidden ${className}`}
     >
       <div

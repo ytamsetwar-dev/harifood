@@ -319,7 +319,7 @@ export function MobileNavigationAndCart() {
       {/* Mobile Sticky Bottom Navigation Bar (< 768px) */}
       <nav
         aria-label="Mobile Food App Navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-obsidian/95 backdrop-blur-lg md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-[#160806]/95 md:hidden"
       >
         <div className="grid grid-cols-5 py-2 text-center text-[10px] font-semibold text-ivory/75">
           <a

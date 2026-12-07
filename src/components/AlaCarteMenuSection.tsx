@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowDown,
   BookOpen,
@@ -60,13 +60,23 @@ const INDO_STARTER_IDS = new Set([
   "ic-veg-bhaji",
 ]);
 
-function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
+function SingleColMenuRow({
+  item,
+  compact = false,
+}: {
+  item: AlaCarteItem;
+  compact?: boolean;
+}) {
   const { addToCart } = useStore();
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const activeVariant = item.variants[selectedVariantIdx] ?? item.variants[0];
 
   return (
-    <div className="group border-b border-gold/15 py-1.5 last:border-b-0">
+    <div
+      className={`group border-b border-gold/15 last:border-b-0 ${
+        compact ? "py-1 sm:py-1.5" : "py-1.5"
+      }`}
+    >
       <div className="flex items-baseline justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
           <span
@@ -75,7 +85,7 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
-          <h4 className="font-serif text-[14.5px] font-semibold tracking-wide text-[#FAF1E4] group-hover:text-gold-light transition-colors truncate">
+          <h4 className="font-serif text-[13.5px] sm:text-[14.5px] font-semibold tracking-wide text-[#FAF1E4] group-hover:text-gold-light transition-colors truncate">
             {item.name}
           </h4>
           {item.bestseller && (
@@ -83,8 +93,8 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="font-display text-sm font-bold text-gold-light">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <span className="font-display text-xs sm:text-sm font-bold text-gold-light">
             {formatINR(activeVariant.price)}
           </span>
           <button
@@ -99,7 +109,7 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
                 category: item.subCategory || item.category,
               })
             }
-            className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-bold text-gold-light transition hover:bg-gold hover:text-obsidian"
+            className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2 sm:px-2.5 py-0.5 text-[9.5px] sm:text-[10px] font-bold text-gold-light transition hover:bg-gold hover:text-obsidian"
           >
             <Plus className="h-2.5 w-2.5" />
             ADD
@@ -107,9 +117,9 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
         </div>
       </div>
 
-      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 pl-4">
+      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-1.5 pl-4">
         {item.description && (
-          <p className="text-[10px] leading-tight text-sandstone-light/65 line-clamp-1">
+          <p className="text-[9.5px] sm:text-[10px] leading-tight text-sandstone-light/65 line-clamp-1">
             {item.description}
           </p>
         )}
@@ -121,7 +131,7 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
                 key={variant.label}
                 type="button"
                 onClick={() => setSelectedVariantIdx(idx)}
-                className={`rounded-full px-2 py-0.5 text-[9px] font-bold transition ${
+                className={`rounded-full px-1.5 sm:px-2 py-0.5 text-[9px] font-bold transition ${
                   idx === selectedVariantIdx
                     ? "bg-gold text-obsidian"
                     : "text-sandstone-light/70 hover:text-ivory"
@@ -132,7 +142,7 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
             ))}
           </div>
         ) : (
-          <span className="text-[10px] text-sandstone-light/45 shrink-0">
+          <span className="text-[9.5px] sm:text-[10px] text-sandstone-light/45 shrink-0">
             {activeVariant.label}
           </span>
         )}
@@ -177,7 +187,7 @@ function MenuPageCanvas({
 }) {
   return (
     <div
-      className={`relative flex h-full w-full flex-col justify-between p-3 text-ivory ${
+      className={`relative flex h-full w-full flex-col justify-between p-2.5 sm:p-3 text-ivory ${
         side === "left"
           ? "rounded-l-xl bg-gradient-to-br from-[#522914] via-[#42200F] to-[#34180B]"
           : "rounded-r-xl bg-gradient-to-bl from-[#522914] via-[#42200F] to-[#34180B]"
@@ -186,24 +196,24 @@ function MenuPageCanvas({
       {/* Subtle spine gutter shadow */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-y-0 z-10 w-7 ${
+        className={`pointer-events-none absolute inset-y-0 z-10 w-6 sm:w-7 ${
           side === "left"
             ? "right-0 bg-gradient-to-l from-black/35 to-transparent"
             : "left-0 bg-gradient-to-r from-black/35 to-transparent"
         }`}
       />
 
-      <div className="relative flex h-full flex-col justify-between border border-gold/45 p-5 sm:p-6">
+      <div className="relative flex h-full flex-col justify-between border border-gold/45 p-3.5 sm:p-6">
         <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
         <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
         <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
         <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
 
-        <div className="flex-1 overflow-y-auto no-scrollbar pr-0.5">
+        <div className="flex-1 overflow-y-auto touch-pan-y no-scrollbar pr-0.5">
           {children}
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light/70">
+        <div className="mt-2 flex items-center justify-between border-t border-gold/20 pt-1.5 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-light/70">
           <span>{BRAND_INFO.name}</span>
           <span>{pageNumber}</span>
         </div>
@@ -215,8 +225,8 @@ function MenuPageCanvas({
 /** Embossed Front Cover Sheet (Exact same single-page physical dimensions!) */
 function FrontCoverLeaf({ onOpen }: { onOpen?: () => void }) {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between rounded-r-2xl rounded-l-md border-2 border-gold/75 bg-gradient-to-br from-[#4D2412] via-[#35170B] to-[#1E0B05] p-5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
-      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-6">
+    <div className="relative flex h-full w-full flex-col justify-between rounded-r-2xl rounded-l-md border-2 border-gold/75 bg-gradient-to-br from-[#4D2412] via-[#35170B] to-[#1E0B05] p-3.5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
+      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-4 sm:p-6">
         <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
         <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
         <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
@@ -268,8 +278,8 @@ function FrontCoverLeaf({ onOpen }: { onOpen?: () => void }) {
 /** Embossed Thank You Back Cover Sheet (Exact same single-page physical dimensions!) */
 function BackCoverLeaf({ onReopen }: { onReopen?: () => void }) {
   return (
-    <div className="relative flex h-full w-full flex-col justify-between rounded-l-2xl rounded-r-md border-2 border-gold/75 bg-gradient-to-bl from-[#4D2412] via-[#35170B] to-[#1E0B05] p-5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
-      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-6">
+    <div className="relative flex h-full w-full flex-col justify-between rounded-l-2xl rounded-r-md border-2 border-gold/75 bg-gradient-to-bl from-[#4D2412] via-[#35170B] to-[#1E0B05] p-3.5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
+      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-4 sm:p-6">
         <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
         <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
         <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
@@ -324,6 +334,7 @@ function BackCoverLeaf({ onReopen }: { onReopen?: () => void }) {
 export function AlaCarteMenuSection() {
   const { kitchenSettings, addToCart } = useStore();
   const runwayRef = useRef<HTMLDivElement>(null);
+  const mobileRunwayRef = useRef<HTMLDivElement>(null);
 
   // Desktop steps: 0=Closed Front Cover, 1=Spread1, 2=Spread2, 3=Spread3, 4=Closed Back Cover
   const [settledStep, setSettledStep] = useState<number>(0);
@@ -334,32 +345,43 @@ export function AlaCarteMenuSection() {
     key: number;
   } | null>(null);
 
-  // Mobile single-page state: 0..7
-  const [mobilePageIdx, setMobilePageIdx] = useState<number>(0);
-  const [mobileDir, setMobileDir] = useState<1 | -1>(1);
+  // Mobile single-leaf turning book: 0..8 (Front Cover -> 7 Single-Column Menu Pages -> Back Cover)
+  const [mobileSettled, setMobileSettled] = useState<number>(0);
+  const [mobileTurning, setMobileTurning] = useState<{
+    from: number;
+    to: number;
+    dir: 1 | -1;
+    key: number;
+  } | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
   const manualLockUntil = useRef<number>(0);
+  const mobileManualLockUntil = useRef<number>(0);
   const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const mobileFlipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const desktopActiveStepRef = useRef<number>(0);
+  const mobileActiveIdxRef = useRef<number>(0);
+  const turnSeqRef = useRef<number>(0);
 
   const triggerStepTurn = (next: number, isManual = true) => {
     const clamped = Math.max(0, Math.min(4, next));
-    if (clamped === settledStep && !turningInfo) return;
-    const currentDisplay = turningInfo ? turningInfo.to : settledStep;
-    if (clamped === currentDisplay) return;
+    if (clamped === desktopActiveStepRef.current) return;
 
     if (isManual) {
-      manualLockUntil.current = Date.now() + 1400;
+      manualLockUntil.current = Date.now() + 1200;
     }
 
     if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
 
-    const dir: 1 | -1 = clamped > currentDisplay ? 1 : -1;
+    const prev = desktopActiveStepRef.current;
+    desktopActiveStepRef.current = clamped;
+    const dir: 1 | -1 = clamped > prev ? 1 : -1;
+
     setTurningInfo({
-      from: currentDisplay,
+      from: prev,
       to: clamped,
       dir,
-      key: Date.now(),
+      key: ++turnSeqRef.current,
     });
 
     flipTimerRef.current = setTimeout(() => {
@@ -368,49 +390,157 @@ export function AlaCarteMenuSection() {
     }, 620);
   };
 
+  const triggerMobileTurn = (next: number, isManual = true) => {
+    const clamped = Math.max(0, Math.min(8, next));
+    if (clamped === mobileActiveIdxRef.current) return;
+
+    if (isManual) {
+      mobileManualLockUntil.current = Date.now() + 950;
+    }
+
+    if (mobileFlipTimerRef.current) clearTimeout(mobileFlipTimerRef.current);
+
+    const prev = mobileActiveIdxRef.current;
+    mobileActiveIdxRef.current = clamped;
+    const dir: 1 | -1 = clamped > prev ? 1 : -1;
+
+    setMobileTurning({
+      from: prev,
+      to: clamped,
+      dir,
+      key: ++turnSeqRef.current,
+    });
+
+    mobileFlipTimerRef.current = setTimeout(() => {
+      setMobileSettled(clamped);
+      setMobileTurning(null);
+    }, 360);
+  };
+
   useEffect(() => {
     return () => {
       if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+      if (mobileFlipTimerRef.current) clearTimeout(mobileFlipTimerRef.current);
     };
   }, []);
 
-  // Desktop Scroll-Driven Physical Page Turning
+  // Desktop Scroll-Driven Physical Page Turning (>= 1024px)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced || window.innerWidth < 1024 || !runwayRef.current) {
-      return;
-    }
+    if (prefersReduced || !runwayRef.current) return;
 
-    const trigger = ScrollTrigger.create({
-      trigger: runwayRef.current,
-      start: "top 28%",
-      end: "bottom 78%",
-      onUpdate: (self) => {
-        if (Date.now() < manualLockUntil.current) return;
-        const p = self.progress;
-        const target =
-          p < 0.14 ? 0 : p < 0.36 ? 1 : p < 0.6 ? 2 : p < 0.84 ? 3 : 4;
-        setSettledStep((currSettled) => {
-          setTurningInfo((currTurn) => {
-            const active = currTurn ? currTurn.to : currSettled;
-            if (active === target) return currTurn;
-            if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
-            const dir: 1 | -1 = target > active ? 1 : -1;
-            flipTimerRef.current = setTimeout(() => {
-              setSettledStep(target);
-              setTurningInfo(null);
-            }, 620);
-            return { from: active, to: target, dir, key: Date.now() };
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      if (!runwayRef.current) return;
+      ScrollTrigger.create({
+        trigger: runwayRef.current,
+        start: "top 28%",
+        end: "bottom 78%",
+        onUpdate: (self) => {
+          if (Date.now() < manualLockUntil.current) return;
+          const p = self.progress;
+          const target =
+            p < 0.14 ? 0 : p < 0.36 ? 1 : p < 0.6 ? 2 : p < 0.84 ? 3 : 4;
+          if (target === desktopActiveStepRef.current) return;
+
+          if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+          const prev = desktopActiveStepRef.current;
+          desktopActiveStepRef.current = target;
+          const dir: 1 | -1 = target > prev ? 1 : -1;
+
+          setTurningInfo({
+            from: prev,
+            to: target,
+            dir,
+            key: ++turnSeqRef.current,
           });
-          return currSettled;
-        });
-      },
+
+          flipTimerRef.current = setTimeout(() => {
+            setSettledStep(target);
+            setTurningInfo(null);
+          }, 620);
+        },
+      });
     });
 
     return () => {
-      trigger.kill();
+      mm.revert();
+    };
+  }, []);
+
+  // Mobile Ultra-Smooth Passive RAF Scroll Auto-Turn (< 1024px) — Zero GSAP Pin Overhead!
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) return;
+
+    let rafId = 0;
+
+    const evaluateScroll = () => {
+      rafId = 0;
+      if (window.innerWidth >= 1024) return;
+      const el = mobileRunwayRef.current;
+      if (!el || Date.now() < mobileManualLockUntil.current) return;
+
+      const rect = el.getBoundingClientRect();
+      if (rect.height <= window.innerHeight + 20) return;
+      const travel = rect.height - window.innerHeight;
+      const scrolled = Math.min(travel, Math.max(0, 56 - rect.top));
+      const p = scrolled / travel;
+
+      const target =
+        p < 0.06
+          ? 0
+          : p < 0.17
+            ? 1
+            : p < 0.29
+              ? 2
+              : p < 0.41
+                ? 3
+                : p < 0.54
+                  ? 4
+                  : p < 0.67
+                    ? 5
+                    : p < 0.80
+                      ? 6
+                      : p < 0.92
+                        ? 7
+                        : 8;
+
+      if (target === mobileActiveIdxRef.current) return;
+
+      if (mobileFlipTimerRef.current) clearTimeout(mobileFlipTimerRef.current);
+      const prev = mobileActiveIdxRef.current;
+      mobileActiveIdxRef.current = target;
+      const dir: 1 | -1 = target > prev ? 1 : -1;
+
+      setMobileTurning({
+        from: prev,
+        to: target,
+        dir,
+        key: ++turnSeqRef.current,
+      });
+
+      mobileFlipTimerRef.current = setTimeout(() => {
+        setMobileSettled(target);
+        setMobileTurning(null);
+      }, 360);
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(evaluateScroll);
+      }
+    };
+
+    evaluateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -438,6 +568,20 @@ export function AlaCarteMenuSection() {
   const fastFoodItems = useMemo(
     () => ALA_CARTE_MENU.filter((i) => i.category === "pizza-fastfood"),
     []
+  );
+  const mobilePizzaSandwichItems = useMemo(
+    () =>
+      fastFoodItems.filter(
+        (i) => i.subCategory === "Pizza" || i.subCategory === "Grilled Sandwich"
+      ),
+    [fastFoodItems]
+  );
+  const mobileBurgerPastaItems = useMemo(
+    () =>
+      fastFoodItems.filter(
+        (i) => i.subCategory === "Burgers" || i.subCategory === "Pasta"
+      ),
+    [fastFoodItems]
   );
   const indoWokItems = useMemo(
     () => ALA_CARTE_MENU.filter((i) => INDO_WOK_IDS.has(i.id)),
@@ -690,34 +834,93 @@ export function AlaCarteMenuSection() {
         ? "lg:translate-x-1/4"
         : "lg:translate-x-0";
 
-  // Mobile 8 sequential pages (same physical size, 1 column, makhan smooth!)
+  const mobileDisplayIdx = mobileTurning ? mobileTurning.to : mobileSettled;
+
+  // Mobile 9 sequential single-column pages (zero internal scroll trapping, buttery scroll auto-flip!)
   const mobilePages: { label: string; render: () => React.ReactNode }[] = [
     {
       label: "Cover",
       render: () => (
-        <FrontCoverLeaf
-          onOpen={() => {
-            setMobileDir(1);
-            setMobilePageIdx(1);
-          }}
-        />
+        <FrontCoverLeaf onOpen={() => triggerMobileTurn(1, true)} />
       ),
     },
     { label: "01 Welcome", render: () => renderLeftHalf(1) },
-    { label: "02 South Indian", render: () => renderRightHalf(1) },
+    {
+      label: "02 South Indian",
+      render: () => (
+        <MenuPageCanvas pageNumber="Page 02" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-1.5">
+            <h3 className="font-display text-lg font-bold uppercase tracking-wider text-gold-light">
+              South Indian Delights
+            </h3>
+            <span className="text-[9.5px] font-semibold uppercase tracking-widest text-emerald-300">
+              Fresh Tawa
+            </span>
+          </div>
+          <div className="mt-1">
+            {southClassics.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} compact />
+            ))}
+          </div>
+        </MenuPageCanvas>
+      ),
+    },
     { label: "03 Dosas & Thalis", render: () => renderLeftHalf(2) },
-    { label: "04 Pizza & Pasta", render: () => renderRightHalf(2) },
-    { label: "05 Indo-Chinese", render: () => renderLeftHalf(3) },
-    { label: "06 Starters", render: () => renderRightHalf(3) },
+    {
+      label: "04 Pizzas & Grill",
+      render: () => (
+        <MenuPageCanvas pageNumber="Page 04" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-1.5">
+            <h3 className="font-display text-lg font-bold uppercase tracking-wider text-gold-light">
+              Pizzas &amp; Sandwiches
+            </h3>
+            <span className="text-[9.5px] font-semibold uppercase tracking-widest text-saffron-light">
+              Fresh Baked
+            </span>
+          </div>
+          <div className="mt-1">
+            {mobilePizzaSandwichItems.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} compact />
+            ))}
+          </div>
+        </MenuPageCanvas>
+      ),
+    },
+    {
+      label: "05 Burgers & Pasta",
+      render: () => (
+        <MenuPageCanvas pageNumber="Page 05" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-1.5">
+            <h3 className="font-display text-lg font-bold uppercase tracking-wider text-gold-light">
+              Burgers &amp; Pasta
+            </h3>
+            <span className="text-[9.5px] font-semibold uppercase tracking-widest text-emerald-300">
+              100% Veg
+            </span>
+          </div>
+          <div className="mt-1">
+            {mobileBurgerPastaItems.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+          <div className="mt-4 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-3 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
+              Freshly Prepared Per Order
+            </p>
+            <p className="mt-1 text-[11px] text-sandstone-light/80">
+              Cooked crisp in 100% pure sunflower oil &amp; real mozzarella at
+              our Sarvashree Nagar kitchen.
+            </p>
+          </div>
+        </MenuPageCanvas>
+      ),
+    },
+    { label: "06 Indo-Chinese", render: () => renderLeftHalf(3) },
+    { label: "07 Starters", render: () => renderRightHalf(3) },
     {
       label: "Thank You",
       render: () => (
-        <BackCoverLeaf
-          onReopen={() => {
-            setMobileDir(-1);
-            setMobilePageIdx(1);
-          }}
-        />
+        <BackCoverLeaf onReopen={() => triggerMobileTurn(1, true)} />
       ),
     },
   ];
@@ -762,7 +965,14 @@ export function AlaCarteMenuSection() {
         </div>
 
         {/* DESKTOP PHYSICAL 3D SINGLE-LEAF BOOK (lg+) */}
-        <div ref={runwayRef} className="relative mt-8 hidden lg:block lg:min-h-[195vh]">
+        <div
+          ref={runwayRef}
+          className={
+            isSearching
+              ? "mt-8 hidden lg:block"
+              : "relative mt-8 hidden lg:block lg:min-h-[195vh]"
+          }
+        >
           <div className="sticky top-14 flex flex-col items-center justify-center">
             {/* Desktop Chapter Pills */}
             <div className="mb-5 flex flex-wrap justify-center gap-2">
@@ -956,115 +1166,146 @@ export function AlaCarteMenuSection() {
           </div>
         </div>
 
-        {/* MOBILE SINGLE-PAGE 3D BOOK (< 1024px — Constant Size, Single Column, Makhan 60fps!) */}
-        <div className="mt-6 space-y-4 lg:hidden">
-          {!isSearching && (
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-              {mobilePages.map((p, idx) => (
-                <button
-                  key={p.label}
-                  type="button"
-                  onClick={() => {
-                    setMobileDir(idx > mobilePageIdx ? 1 : -1);
-                    setMobilePageIdx(idx);
-                  }}
-                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition ${
-                    idx === mobilePageIdx
-                      ? "border-terracotta bg-terracotta text-ivory"
-                      : "border-bronze/20 bg-white text-bronze/80"
-                  }`}
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          )}
-
+        {/* MOBILE SCROLL-DRIVEN SINGLE-LEAF 3D BOOK (< 1024px — Sticky Runway, 60fps GPU Flip!) */}
+        <div
+          ref={mobileRunwayRef}
+          className={
+            isSearching
+              ? "mt-6 lg:hidden"
+              : "relative mt-6 min-h-[260svh] lg:hidden"
+          }
+        >
           <div
-            style={{ perspective: "1400px" }}
-            className="mx-auto w-full max-w-md"
+            className={
+              isSearching
+                ? "space-y-4"
+                : "sticky top-14 z-20 mx-auto w-full max-w-md space-y-3 py-1"
+            }
           >
-            {isSearching ? (
-              <div className="rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-2 shadow-obsidian">
-                <MenuPageCanvas pageNumber="Search Results" side="right">
-                  <div className="border-b border-gold/30 pb-2">
-                    <h3 className="font-display text-lg font-bold text-gold-light">
-                      Matches ({searchResults.length})
-                    </h3>
-                  </div>
-                  <div className="mt-1">
-                    {searchResults.map((item) => (
-                      <SingleColMenuRow key={item.id} item={item} />
-                    ))}
-                    {searchResults.length === 0 && (
-                      <p className="py-10 text-center text-xs text-sandstone-light/65">
-                        No dishes found matching &ldquo;{searchQuery}&rdquo;.
-                      </p>
-                    )}
-                  </div>
-                </MenuPageCanvas>
-              </div>
-            ) : (
-              <div className="h-[600px] rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-2 shadow-obsidian">
-                <AnimatePresence mode="wait" custom={mobileDir}>
-                  <motion.div
-                    key={mobilePageIdx}
-                    custom={mobileDir}
-                    initial={{
-                      rotateY: mobileDir > 0 ? 45 : -45,
-                      opacity: 0.3,
-                    }}
-                    animate={{ rotateY: 0, opacity: 1 }}
-                    exit={{
-                      rotateY: mobileDir > 0 ? -45 : 45,
-                      opacity: 0.3,
-                    }}
-                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                    style={{
-                      transformOrigin:
-                        mobileDir > 0 ? "left center" : "right center",
-                    }}
-                    className="h-full"
+            {!isSearching && (
+              <div className="flex gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+                {mobilePages.map((p, idx) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => triggerMobileTurn(idx, true)}
+                    className={`shrink-0 rounded-full border px-3 py-1 text-[10.5px] font-bold transition-colors ${
+                      idx === mobileDisplayIdx
+                        ? "border-terracotta bg-terracotta text-ivory"
+                        : "border-bronze/20 bg-white text-bronze/80"
+                    }`}
                   >
-                    {mobilePages[mobilePageIdx].render()}
-                  </motion.div>
-                </AnimatePresence>
+                    {p.label}
+                  </button>
+                ))}
               </div>
             )}
 
-            {!isSearching && (
-              <div className="mt-4 flex items-center justify-between gap-2">
-                <button
-                  type="button"
-                  disabled={mobilePageIdx === 0}
-                  onClick={() => {
-                    setMobileDir(-1);
-                    setMobilePageIdx((p) => Math.max(0, p - 1));
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full border border-bronze/25 bg-white px-4 py-2 text-xs font-bold text-bronze disabled:opacity-40"
+            <div
+              style={{ perspective: "1400px" }}
+              className="mx-auto w-full max-w-md"
+            >
+              {isSearching ? (
+                <div className="rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-2 shadow-obsidian">
+                  <MenuPageCanvas pageNumber="Search Results" side="right">
+                    <div className="border-b border-gold/30 pb-2">
+                      <h3 className="font-display text-lg font-bold text-gold-light">
+                        Matches ({searchResults.length})
+                      </h3>
+                    </div>
+                    <div className="mt-1">
+                      {searchResults.map((item) => (
+                        <SingleColMenuRow key={item.id} item={item} />
+                      ))}
+                      {searchResults.length === 0 && (
+                        <p className="py-10 text-center text-xs text-sandstone-light/65">
+                          No dishes found matching &ldquo;{searchQuery}&rdquo;.
+                        </p>
+                      )}
+                    </div>
+                  </MenuPageCanvas>
+                </div>
+              ) : (
+                <div
+                  style={{ transformStyle: "preserve-3d" }}
+                  className="relative h-[485px] sm:h-[530px] rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-1.5 shadow-[0_24px_55px_rgba(24,8,4,0.45)]"
                 >
-                  <ChevronLeft className="h-4 w-4" />
-                  Prev
-                </button>
-                <span className="text-xs font-bold text-bronze">
-                  {mobilePageIdx + 1} / {mobilePages.length}
-                </span>
-                <button
-                  type="button"
-                  disabled={mobilePageIdx === mobilePages.length - 1}
-                  onClick={() => {
-                    setMobileDir(1);
-                    setMobilePageIdx((p) =>
-                      Math.min(mobilePages.length - 1, p + 1)
-                    );
-                  }}
-                  className="inline-flex items-center gap-1 rounded-full bg-obsidian px-4 py-2 text-xs font-bold text-gold-light disabled:opacity-40"
-                >
-                  Next Page
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
+                  {/* Realistic Left Spiral Wire-O Rings visible on Mobile too */}
+                  <SpiralRings position="left" />
+
+                  {/* Static Base Page Underneath */}
+                  <div className="relative h-full w-full overflow-hidden rounded-xl">
+                    {mobileTurning
+                      ? mobileTurning.dir === 1
+                        ? mobilePages[mobileTurning.to].render()
+                        : mobilePages[mobileTurning.from].render()
+                      : mobilePages[mobileSettled].render()}
+                  </div>
+
+                  {/* Single GPU-Composited 3D Flipping Leaf (Non-blocking, zero lag!) */}
+                  {mobileTurning && (
+                    <motion.div
+                      key={mobileTurning.key}
+                      initial={
+                        mobileTurning.dir === 1
+                          ? { rotateY: 0, opacity: 1 }
+                          : { rotateY: -96, opacity: 0.25 }
+                      }
+                      animate={
+                        mobileTurning.dir === 1
+                          ? { rotateY: -102, opacity: 0 }
+                          : { rotateY: 0, opacity: 1 }
+                      }
+                      transition={{
+                        duration: 0.36,
+                        ease: [0.32, 0.08, 0.24, 1],
+                      }}
+                      style={{
+                        transformOrigin: "left center",
+                        backfaceVisibility: "hidden",
+                        willChange: "transform, opacity",
+                      }}
+                      className="pointer-events-none absolute inset-1.5 z-30 overflow-hidden rounded-xl shadow-2xl"
+                    >
+                      {mobileTurning.dir === 1
+                        ? mobilePages[mobileTurning.from].render()
+                        : mobilePages[mobileTurning.to].render()}
+                    </motion.div>
+                  )}
+                </div>
+              )}
+
+              {!isSearching && (
+                <div className="mt-2.5 flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    disabled={mobileDisplayIdx === 0}
+                    onClick={() => triggerMobileTurn(mobileDisplayIdx - 1, true)}
+                    className="inline-flex items-center gap-1 rounded-full border border-bronze/25 bg-white px-3.5 py-2 text-xs font-bold text-bronze disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Prev
+                  </button>
+                  <div className="text-center">
+                    <span className="block text-xs font-bold text-bronze">
+                      Page {mobileDisplayIdx + 1} / {mobilePages.length}
+                    </span>
+                    <span className="block text-[9.5px] font-semibold uppercase tracking-wider text-terracotta/80">
+                      Scroll to Turn Page
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={mobileDisplayIdx === mobilePages.length - 1}
+                    onClick={() => triggerMobileTurn(mobileDisplayIdx + 1, true)}
+                    className="inline-flex items-center gap-1 rounded-full bg-obsidian px-3.5 py-2 text-xs font-bold text-gold-light disabled:opacity-40"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>

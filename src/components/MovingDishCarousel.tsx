@@ -164,35 +164,9 @@ export function MovingDishCarousel() {
       "(prefers-reduced-motion: reduce)"
     ).matches;
     const isMobile = window.innerWidth < 768;
-    if (prefersReduced) return;
+    if (prefersReduced || isMobile) return;
 
     const ctx = gsap.context(() => {
-      if (isMobile) {
-        // Ultra-smooth GPU CSS-marquee equivalent on mobile so touch scroll never hitches
-        if (topTrackRef.current) {
-          gsap.to(topTrackRef.current, {
-            xPercent: -25,
-            duration: 24,
-            repeat: -1,
-            yoyo: true,
-            ease: "sine.inOut",
-          });
-        }
-        if (bottomTrackRef.current) {
-          gsap.fromTo(
-            bottomTrackRef.current,
-            { xPercent: -25 },
-            {
-              xPercent: -4,
-              duration: 24,
-              repeat: -1,
-              yoyo: true,
-              ease: "sine.inOut",
-            }
-          );
-        }
-        return;
-      }
 
       if (topTrackRef.current) {
         gsap.fromTo(
@@ -248,11 +222,10 @@ export function MovingDishCarousel() {
         </a>
       </div>
 
-      <div className="space-y-4 perspective-stage">
+      <div className="space-y-4 md:perspective-stage">
         <div
           ref={topTrackRef}
-          className="flex w-max gap-4 px-4"
-          style={{ willChange: "transform" }}
+          className="animate-dish-marquee-left flex w-max gap-4 px-4"
         >
           {[...TOP_ROW_PLATES, ...TOP_ROW_PLATES].map((plate, i) => (
             <PlatePill key={`top-${plate.id}-${i}`} plate={plate} />
@@ -261,8 +234,7 @@ export function MovingDishCarousel() {
 
         <div
           ref={bottomTrackRef}
-          className="flex w-max gap-4 px-4"
-          style={{ willChange: "transform" }}
+          className="animate-dish-marquee-right flex w-max gap-4 px-4"
         >
           {[...BOTTOM_ROW_PLATES, ...BOTTOM_ROW_PLATES].map((plate, i) => (
             <PlatePill key={`bot-${plate.id}-${i}`} plate={plate} />

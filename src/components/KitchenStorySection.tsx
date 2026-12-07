@@ -20,7 +20,6 @@ export function KitchenStorySection() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    const isMobile = window.innerWidth < 1024;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
@@ -36,24 +35,6 @@ export function KitchenStorySection() {
           once: true,
         },
       });
-
-      if (!isMobile) {
-        gsap.fromTo(
-          ".kitchen-editorial-photo",
-          { scale: 1.06, y: 16 },
-          {
-            scale: 1,
-            y: -10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".kitchen-editorial-photo",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.6,
-            },
-          }
-        );
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -96,9 +77,9 @@ export function KitchenStorySection() {
           </div>
         </div>
 
-        {/* Architectural Split: Real Kitchen Wall Mural + Mega Kitchen + Numbered List */}
+        {/* Architectural Split: Single Real Kitchen Photo + Numbered Standards */}
         <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-5">
+          <div className="lg:col-span-6">
             {/* Actual Sarvashree Nagar Daily Mega Kitchen & LED Heritage Counter */}
             <div className="overflow-hidden rounded-3xl border-2 border-terracotta/50 bg-terracotta-dark shadow-obsidian">
               <div className="relative aspect-[4/3] sm:aspect-[16/11]">
@@ -110,6 +91,12 @@ export function KitchenStorySection() {
                   className="h-full w-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent" />
+                <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-herb px-3 py-1 text-[11px] font-bold text-ivory shadow-sm">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    100% Pure Veg • 2,000+ Daily Meals
+                  </span>
+                </div>
                 <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-2 text-ivory">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sandstone-light">
                     <MapPin className="h-3.5 w-3.5 text-saffron" />
@@ -117,34 +104,6 @@ export function KitchenStorySection() {
                   </span>
                   <span className="rounded-full bg-terracotta px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sandstone-light border border-gold/40">
                     Real Kitchen
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Spotless Commercial Kitchen Visual */}
-            <div className="overflow-hidden rounded-[2rem] border border-bronze/20 shadow-obsidian">
-              <div className="relative aspect-[16/9] overflow-hidden">
-                <img
-                  src="/images/mega-kitchen.jpg"
-                  alt="Hari Food Hospitality Hygienic Stainless Steel Daily Mega Kitchen"
-                  loading="lazy"
-                  decoding="async"
-                  className="kitchen-editorial-photo h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-                <div className="absolute inset-x-6 bottom-5 flex items-end justify-between gap-3 text-ivory">
-                  <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-light">
-                      Daily Capacity • 2,000+ Meals
-                    </p>
-                    <p className="font-serif text-xl font-bold sm:text-2xl">
-                      Stainless Steel • Pure Sunflower Oil
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-herb px-3 py-1 text-[11px] font-bold text-ivory">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    100% Pure Veg
                   </span>
                 </div>
               </div>

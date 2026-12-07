@@ -26,20 +26,31 @@ export function ScrollProgressRibbon() {
   const [activeId, setActiveId] = useState("top");
 
   useEffect(() => {
-    const onScroll = () => {
+    if (window.innerWidth < 1280) return;
+
+    let rafId = 0;
+    const evaluate = () => {
+      rafId = 0;
       const mid = window.scrollY + window.innerHeight * 0.4;
       for (let i = CHAPTERS.length - 1; i >= 0; i--) {
         const el = document.getElementById(CHAPTERS[i].id);
         if (el && el.offsetTop <= mid) {
-          setActiveId(CHAPTERS[i].id);
+          setActiveId((prev) => (prev === CHAPTERS[i].id ? prev : CHAPTERS[i].id));
           break;
         }
       }
     };
 
-    onScroll();
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(evaluate);
+    };
+
+    evaluate();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
