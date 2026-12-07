@@ -123,10 +123,10 @@ export function PartyEventsSection() {
       id="party-caterers"
       className="relative overflow-hidden bg-gradient-to-b from-[#5A150E] via-[#450F0A] to-[#2F0A07] pt-20 text-ivory sm:pt-28"
     >
-      {/* Ambient Sandstone & Gold Glow */}
+      {/* Zero-Cost CSS Sandstone & Gold Glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-sandstone/15 blur-[140px]"
+        className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(228,186,134,0.16)_0%,transparent_70%)]"
       />
 
       <div className="relative mx-auto w-full max-w-[1520px] px-4 pb-20 sm:px-8 lg:px-12 space-y-12">

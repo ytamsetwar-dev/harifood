@@ -3,8 +3,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { motion } from "framer-motion";
-import { ArrowRight, ChefHat, Phone, ShieldCheck, Sparkles, UtensilsCrossed } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowRight,
+  ChefHat,
+  Phone,
+  ShieldCheck,
+  Sparkles,
+  UtensilsCrossed,
+} from "lucide-react";
 import { BRAND_INFO } from "@/data/menuData";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useStore } from "@/context/StoreContext";
@@ -15,6 +22,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface OrbitDish {
   id: string;
   title: string;
+  shortName: string;
   subtitle: string;
   price: number;
   image: string;
@@ -33,6 +41,7 @@ export function Hero3DStage() {
     {
       id: "royal-thali",
       title: "Deluxe Paneer & Sweet Thali",
+      shortName: "Deluxe Thali",
       subtitle: "Paneer Sabzi • Dal Makhani • Pulao • 4 Butter Roti • Sweet",
       price: kitchenSettings.deluxeThaliPrice,
       image: "/images/hero-thali.jpg",
@@ -41,6 +50,7 @@ export function Hero3DStage() {
     {
       id: "south-indian",
       title: "Crispy Benne & Masala Dosa",
+      shortName: "Benne Dosa",
       subtitle: "White Butter • Drumstick Sambar • Fresh Coconut Chutney",
       price: 70,
       image: "/images/south-indian.jpg",
@@ -49,6 +59,7 @@ export function Hero3DStage() {
     {
       id: "mega-kitchen",
       title: "Standard Daily Tiffin Box",
+      shortName: "Daily Tiffin",
       subtitle: "2 Seasonal Sabzi • Dal Fry • Jeera Rice • 4 Chakki Fulkas",
       price: kitchenSettings.standardThaliPrice,
       image: "/images/mega-kitchen.jpg",
@@ -57,6 +68,7 @@ export function Hero3DStage() {
     {
       id: "grand-catering",
       title: "Royal Wedding & Banquet Feast",
+      shortName: "Royal Banquet",
       subtitle: "25 to 1,500+ Plates • +10% Complimentary Extra Food Buffer",
       price: 150000,
       image: "/images/grand-catering.jpg",
@@ -64,7 +76,7 @@ export function Hero3DStage() {
     },
   ];
 
-  // Auto-revolving 3D dish showcase
+  // Auto-cycle spotlight platter cleanly
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
@@ -77,22 +89,24 @@ export function Hero3DStage() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isMobile = window.innerWidth < 1024;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-editorial-in", {
-        y: 34,
+        y: 22,
         opacity: 0,
-        duration: 0.95,
-        stagger: 0.12,
+        duration: 0.75,
+        stagger: 0.09,
         ease: "power3.out",
         clearProps: "transform",
       });
 
-      if (bgParallaxRef.current) {
+      // Only run continuous scroll parallax on desktop to keep mobile 60fps
+      if (!isMobile && bgParallaxRef.current) {
         gsap.to(bgParallaxRef.current, {
-          yPercent: 16,
-          scale: 1.08,
+          yPercent: 14,
+          scale: 1.06,
           ease: "none",
           scrollTrigger: {
             trigger: stageRef.current,
@@ -110,7 +124,8 @@ export function Hero3DStage() {
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (
       typeof window !== "undefined" &&
-      window.matchMedia("(pointer: coarse)").matches
+      (window.innerWidth < 1024 ||
+        window.matchMedia("(pointer: coarse)").matches)
     ) {
       return;
     }
@@ -119,7 +134,7 @@ export function Hero3DStage() {
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rx: -y * 9, ry: x * 11 });
+    setTilt({ rx: -y * 8, ry: x * 10 });
   };
 
   const handleTrialBook = () => {
@@ -140,41 +155,38 @@ export function Hero3DStage() {
       ref={stageRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setTilt({ rx: 0, ry: 0 })}
-      className="relative min-h-[88vh] overflow-hidden bg-obsidian text-ivory flex items-center py-14 sm:py-20"
+      className="relative overflow-hidden bg-obsidian text-ivory py-12 sm:py-16 lg:min-h-[86vh] lg:flex lg:items-center"
     >
       {/* Full-Bleed 4K Editorial Culinary Banner Backdrop */}
       <div
         ref={bgParallaxRef}
         aria-hidden
-        className="pointer-events-none absolute inset-0 scale-105"
+        className="pointer-events-none absolute inset-0"
       >
         <img
           src="/images/hero-banner-4k.jpg"
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).src = "/images/hero-thali.jpg";
-          }}
           alt=""
-          className="h-full w-full object-cover opacity-45"
+          className="h-full w-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/88 to-obsidian/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/70" />
       </div>
 
-      {/* Subtle Ambient Gold Halo */}
+      {/* Zero-Cost CSS Radial Gold Halo (No Heavy GPU Blur Filter) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[10%] top-[18%] h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-[140px]"
+        className="pointer-events-none absolute right-[8%] top-[15%] h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(200,157,84,0.2)_0%,transparent_68%)]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-[1520px] grid-cols-1 items-center gap-14 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
+      <div className="relative mx-auto grid w-full max-w-[1520px] grid-cols-1 items-center gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         {/* Left: Clean Classic Luxury Editorial Typography */}
-        <div className="lg:col-span-6 space-y-7">
-          <div className="hero-editorial-in flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-gold-light">
+        <div className="lg:col-span-6 space-y-6">
+          <div className="hero-editorial-in flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light sm:text-xs">
             <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" />
             <span>100% Pure Veg • FSSAI {BRAND_INFO.fssai} • Nagpur</span>
           </div>
 
-          <h1 className="hero-editorial-in font-display text-4xl font-bold leading-[1.06] tracking-tight text-ivory sm:text-6xl xl:text-[4.15rem]">
+          <h1 className="hero-editorial-in font-display text-4xl font-bold leading-[1.08] tracking-tight text-ivory sm:text-6xl xl:text-[4.15rem]">
             Pure-Veg{" "}
             <span className="gold-text-gradient italic font-semibold">
               Daily Mega Kitchen
@@ -182,7 +194,7 @@ export function Hero3DStage() {
             &amp; Royal Catering.
           </h1>
 
-          <p className="hero-editorial-in max-w-lg text-base leading-relaxed text-ivory/80 sm:text-lg">
+          <p className="hero-editorial-in max-w-lg text-sm leading-relaxed text-ivory/80 sm:text-lg">
             Crafted fresh every morning in Sarvashree Nagar with{" "}
             <span className="text-ivory font-semibold">Pure Sunflower Oil</span>{" "}
             and{" "}
@@ -203,11 +215,11 @@ export function Hero3DStage() {
           </div>
 
           {/* Primary Clean CTAs */}
-          <div className="hero-editorial-in flex flex-wrap items-center gap-3.5 pt-2">
+          <div className="hero-editorial-in flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
               onClick={handleTrialBook}
-              className="group inline-flex items-center gap-2.5 rounded-full bg-gold-gradient px-7 py-4 text-sm font-bold text-obsidian shadow-gold transition duration-300 hover:scale-[1.03]"
+              className="group inline-flex items-center gap-2 rounded-full bg-gold-gradient px-6 py-3.5 text-xs sm:text-sm font-bold text-obsidian shadow-gold transition duration-300 hover:scale-[1.03]"
             >
               Order ₹{kitchenSettings.trialThaliPrice} Trial Meal
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -215,7 +227,7 @@ export function Hero3DStage() {
 
             <a
               href="#catering"
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-obsidian/50 px-6 py-4 text-sm font-semibold text-ivory backdrop-blur-md transition hover:border-gold hover:text-gold-light"
+              className="inline-flex items-center gap-2 rounded-full border border-ivory/25 bg-obsidian/70 px-5 py-3.5 text-xs sm:text-sm font-semibold text-ivory transition hover:border-gold hover:text-gold-light"
             >
               <UtensilsCrossed className="h-4 w-4 text-gold" />
               Catering Estimator
@@ -224,14 +236,14 @@ export function Hero3DStage() {
             <button
               type="button"
               onClick={() => setWaiterBotOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-semibold text-gold-light transition hover:text-ivory"
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-3 text-xs font-semibold text-gold-light transition hover:text-ivory"
             >
               <ChefHat className="h-4 w-4 text-saffron" />
               Digital Waiter →
             </button>
           </div>
 
-          <div className="hero-editorial-in flex flex-wrap items-center gap-6 pt-2 text-xs text-ivory/65">
+          <div className="hero-editorial-in flex flex-wrap items-center gap-4 pt-1 text-xs text-ivory/65">
             <a
               href={`tel:${BRAND_INFO.primaryPhone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-1.5 hover:text-gold-light"
@@ -244,7 +256,7 @@ export function Hero3DStage() {
           </div>
         </div>
 
-        {/* Right: Interactive 3D Revolving Dish Carousel Stage */}
+        {/* Right: Clean, Non-Overlapping 3D Revolving Dish Showcase */}
         <div
           className="lg:col-span-6 perspective-stage"
           onMouseEnter={() => setIsPaused(true)}
@@ -255,103 +267,96 @@ export function Hero3DStage() {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
               transformStyle: "preserve-3d",
-              willChange: "transform",
             }}
-            className="relative mx-auto flex h-[430px] max-w-lg flex-col items-center justify-center sm:h-[490px]"
+            className="relative mx-auto flex max-w-lg flex-col items-center gap-5"
           >
-            {/* Outer Orbital Gold Ring */}
-            <div
-              aria-hidden
-              style={{ transform: "rotateX(68deg) translateZ(-20px)" }}
-              className="pointer-events-none absolute h-[340px] w-[340px] rounded-full border border-gold/35 shadow-[0_0_60px_rgba(200,157,84,0.18)] sm:h-[420px] sm:w-[420px]"
-            />
-            <div
-              aria-hidden
-              style={{ transform: "rotateX(72deg) translateZ(-36px)" }}
-              className="pointer-events-none absolute h-[390px] w-[390px] rounded-full border border-dashed border-gold/25 animate-[spin_36s_linear_infinite] sm:h-[475px] sm:w-[475px]"
-            />
+            {/* Centerpiece 3D Rotating Platter */}
+            <div className="relative flex items-center justify-center">
+              {/* Subtle Static Architectural Gold Ring */}
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -inset-4 rounded-full border border-dashed border-gold/35"
+              />
 
-            {/* 3D Orbiting Dish Plates */}
-            <div className="relative h-72 w-72 sm:h-80 sm:w-80">
+              {/* Floating Official Brand Seal (Positioned cleanly outside plate text) */}
+              <div className="pointer-events-none absolute -left-2 -top-2 z-20 sm:-left-4 sm:-top-3">
+                <BrandLogo variant="dark" size={58} showWordmark={false} />
+              </div>
+
+              <div className="relative h-64 w-64 overflow-hidden rounded-full border-2 border-gold/80 bg-obsidian shadow-[0_24px_70px_rgba(200,157,84,0.28)] sm:h-80 sm:w-80">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeDish.id}
+                    initial={{ opacity: 0, scale: 0.9, rotateY: 28 }}
+                    animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                    exit={{ opacity: 0, scale: 0.92, rotateY: -28 }}
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative h-full w-full"
+                  >
+                    <img
+                      src={activeDish.image}
+                      alt={activeDish.title}
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20" />
+                    <span className="absolute bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold/50 bg-obsidian/90 px-3.5 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-light">
+                      {activeDish.tag}
+                    </span>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            </div>
+
+            {/* Clean Non-Overlapping 4-Plate Thumbnail Strip */}
+            <div className="grid w-full max-w-md grid-cols-4 gap-2.5 px-2">
               {orbitDishes.map((dish, idx) => {
-                const offset =
-                  (idx - activeDishIdx + orbitDishes.length) %
-                  orbitDishes.length;
-                // Position dishes in a 3D circular carousel
-                const angles = [0, 90, 180, 270];
-                const angleRad = (angles[offset] * Math.PI) / 180;
-                const radiusX = 148;
-                const radiusZ = 125;
-                const x = Math.sin(angleRad) * radiusX;
-                const z = Math.cos(angleRad) * radiusZ;
-                const y = offset === 0 ? -10 : offset === 2 ? -24 : -6;
-                const scale =
-                  offset === 0 ? 1 : offset === 2 ? 0.56 : 0.72;
-                const opacity =
-                  offset === 0 ? 1 : offset === 2 ? 0.35 : 0.78;
-                const zIndex = offset === 0 ? 30 : offset === 2 ? 10 : 20;
-
+                const isActive = idx === activeDishIdx;
                 return (
-                  <motion.button
+                  <button
                     key={dish.id}
                     type="button"
                     onClick={() => setActiveDishIdx(idx)}
-                    animate={{
-                      x,
-                      y,
-                      scale,
-                      opacity,
-                    }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 130,
-                      damping: 20,
-                    }}
-                    style={{
-                      zIndex,
-                      transform: `translateZ(${z}px)`,
-                    }}
-                    className={`group absolute left-1/2 top-1/2 -ml-32 -mt-32 h-64 w-64 overflow-hidden rounded-full border-2 shadow-obsidian focus:outline-none sm:-ml-36 sm:-mt-36 sm:h-72 sm:w-72 ${
-                      offset === 0
-                        ? "border-gold shadow-[0_24px_70px_rgba(200,157,84,0.35)]"
-                        : "border-gold/30 hover:border-gold/70"
+                    className={`group flex flex-col items-center gap-1.5 rounded-2xl border p-2 transition ${
+                      isActive
+                        ? "border-gold bg-gold/15 shadow-gold"
+                        : "border-ivory/15 bg-obsidian-card/85 hover:border-gold/50"
                     }`}
                   >
-                    <img
-                      src={dish.image}
-                      alt={dish.title}
-                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
-                    {offset === 0 && (
-                      <span className="absolute left-1/2 top-4 -translate-x-1/2 whitespace-nowrap rounded-full bg-obsidian/85 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-light border border-gold/40 backdrop-blur-md">
-                        {dish.tag}
-                      </span>
-                    )}
-                  </motion.button>
+                    <div
+                      className={`h-12 w-12 overflow-hidden rounded-full border transition-transform duration-300 sm:h-14 sm:w-14 ${
+                        isActive
+                          ? "scale-105 border-gold"
+                          : "border-gold/30 group-hover:scale-105"
+                      }`}
+                    >
+                      <img
+                        src={dish.image}
+                        alt={dish.shortName}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                    <span
+                      className={`text-[10px] font-bold leading-tight text-center ${
+                        isActive ? "text-gold-light" : "text-ivory/75"
+                      }`}
+                    >
+                      {dish.shortName}
+                    </span>
+                  </button>
                 );
               })}
-
-              {/* Floating Brand Logo Crest */}
-              <div
-                style={{ transform: "translateZ(65px)" }}
-                className="pointer-events-none absolute -left-4 -top-4 z-40 sm:-left-8"
-              >
-                <BrandLogo variant="dark" size={72} showWordmark={false} />
-              </div>
             </div>
 
             {/* Active Spotlight Dish Caption & 1-Tap Action */}
             <motion.div
               key={activeDish.id}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              style={{ transform: "translateZ(50px)" }}
-              className="relative z-40 mt-4 flex w-full max-w-md items-center justify-between gap-4 rounded-2xl border border-gold/35 bg-obsidian/90 px-5 py-3.5 backdrop-blur-xl shadow-obsidian"
+              transition={{ duration: 0.28 }}
+              className="flex w-full max-w-md items-center justify-between gap-3 rounded-2xl border border-gold/35 bg-obsidian-card/95 px-4 py-3.5 shadow-obsidian"
             >
               <div className="min-w-0">
-                <p className="font-serif text-lg font-bold text-ivory truncate">
+                <p className="font-serif text-base font-bold text-ivory truncate sm:text-lg">
                   {activeDish.title}
                 </p>
                 <p className="text-[11px] text-ivory/65 truncate">
@@ -359,7 +364,7 @@ export function Hero3DStage() {
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2.5">
-                <span className="font-display text-lg font-bold text-gold-light">
+                <span className="font-display text-base font-bold text-gold-light sm:text-lg">
                   {activeDish.id === "grand-catering"
                     ? "From ₹1.5L"
                     : formatINR(activeDish.price)}
@@ -391,23 +396,6 @@ export function Hero3DStage() {
                 )}
               </div>
             </motion.div>
-
-            {/* Dish Selector Dots */}
-            <div className="relative z-40 mt-3 flex items-center gap-2">
-              {orbitDishes.map((d, i) => (
-                <button
-                  key={d.id}
-                  type="button"
-                  onClick={() => setActiveDishIdx(i)}
-                  aria-label={`View ${d.title}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === activeDishIdx
-                      ? "w-7 bg-gold"
-                      : "w-2 bg-ivory/30 hover:bg-ivory/60"
-                  }`}
-                />
-              ))}
-            </div>
           </div>
         </div>
       </div>

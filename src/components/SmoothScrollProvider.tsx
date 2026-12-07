@@ -16,13 +16,20 @@ export function SmoothScrollProvider({
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const isTouchOrMobile =
+      window.innerWidth < 1024 ||
+      window.matchMedia("(pointer: coarse)").matches;
+
+    // Preserve native hardware 60/120fps touch momentum scroll on mobile & tablets
+    if (prefersReduced || isTouchOrMobile) {
+      ScrollTrigger.config({ ignoreMobileResize: true });
+      return;
+    }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      touchMultiplier: 1.4,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

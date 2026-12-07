@@ -33,10 +33,10 @@ export function ModernGalleryShowcase({
       id="gallery"
       className="relative overflow-hidden bg-gradient-to-b from-[#3A100B] via-[#270A07] to-[#1D0705] pt-20 text-ivory sm:pt-28"
     >
-      {/* Warm Sandstone Ambient Light */}
+      {/* Zero-Cost CSS Sandstone Glow */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[8%] top-20 h-96 w-96 rounded-full bg-sandstone/12 blur-[150px]"
+        className="pointer-events-none absolute right-[8%] top-20 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(228,186,134,0.14)_0%,transparent_70%)]"
       />
 
       <div className="relative mx-auto w-full max-w-[1520px] px-4 pb-20 sm:px-8 lg:px-12 space-y-10">
@@ -136,6 +136,8 @@ export function ModernGalleryShowcase({
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />

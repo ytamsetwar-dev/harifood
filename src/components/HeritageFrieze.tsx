@@ -82,6 +82,8 @@ export function Heritage3DCaravanBorder() {
       <img
         src="/images/kitchen-caravan-mural.png"
         alt="Rajasthani Painted Camels, Village Dhaba Huts and Desert Caravan Mural"
+        loading="lazy"
+        decoding="async"
         style={{
           WebkitMaskImage:
             "linear-gradient(to bottom, transparent 0%, black 16%, black 100%)",

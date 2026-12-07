@@ -20,37 +20,40 @@ export function KitchenStorySection() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isMobile = window.innerWidth < 1024;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".kitchen-pillar-row", {
-        y: 26,
+        y: 20,
         opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
+        duration: 0.65,
+        stagger: 0.1,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".kitchen-pillar-list",
-          start: "top 82%",
+          start: "top 85%",
           once: true,
         },
       });
 
-      gsap.fromTo(
-        ".kitchen-editorial-photo",
-        { scale: 1.06, y: 16 },
-        {
-          scale: 1,
-          y: -10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".kitchen-editorial-photo",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.6,
-          },
-        }
-      );
+      if (!isMobile) {
+        gsap.fromTo(
+          ".kitchen-editorial-photo",
+          { scale: 1.06, y: 16 },
+          {
+            scale: 1,
+            y: -10,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".kitchen-editorial-photo",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 0.6,
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -102,6 +105,8 @@ export function KitchenStorySection() {
                 <img
                   src="/images/kitchen-wall.jpg"
                   alt="Hari Food Hospitality Real Kitchen Wall Mural in Sarvashree Nagar Nagpur"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
@@ -123,6 +128,8 @@ export function KitchenStorySection() {
                 <img
                   src="/images/mega-kitchen.jpg"
                   alt="Hari Food Hospitality Hygienic Stainless Steel Daily Mega Kitchen"
+                  loading="lazy"
+                  decoding="async"
                   className="kitchen-editorial-photo h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />

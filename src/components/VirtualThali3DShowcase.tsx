@@ -133,10 +133,10 @@ export function VirtualThali3DShowcase() {
       id="thali-3d"
       className="relative overflow-hidden border-y border-gold/15 bg-obsidian-radial py-20 text-ivory sm:py-28"
     >
-      {/* Warm Sandstone-Terracotta Rim Glow */}
+      {/* Warm Sandstone-Terracotta CSS Radial Glow (Zero GPU Blur Filter) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute right-[12%] top-1/2 h-[30rem] w-[30rem] -translate-y-1/2 rounded-full bg-terracotta/20 blur-[150px]"
+        className="pointer-events-none absolute right-[10%] top-1/2 h-[28rem] w-[28rem] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(122,31,22,0.28)_0%,transparent_70%)]"
       />
 
       <div className="relative mx-auto grid w-full max-w-[1520px] grid-cols-1 items-center gap-14 px-4 sm:px-8 lg:grid-cols-12 lg:px-12">
@@ -295,36 +295,30 @@ export function VirtualThali3DShowcase() {
               </div>
             </div>
 
-            {/* 7 Floating Frosted-Glass Course Medallions (6 Around 1 Center) */}
-            {THALI_COURSES.map((course, idx) => {
+            {/* 7 Floating Frosted-Glass Course Medallions (Shown cleanly on sm+ to prevent mobile overlap) */}
+            {THALI_COURSES.map((course) => {
               const isSelected = course.id === selectedId;
               const zVal = elevated
-                ? course.zDepth + 30
+                ? course.zDepth + 24
                 : isSelected
-                  ? course.zDepth + 16
+                  ? course.zDepth + 12
                   : course.zDepth;
 
               return (
-                <motion.button
+                <button
                   key={course.id}
                   type="button"
                   onClick={() => setSelectedId(course.id)}
-                  animate={{ y: [0, -4, 0] }}
-                  transition={{
-                    duration: 3 + idx * 0.3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
                   style={{
                     transform: `translateZ(${zVal}px) scale(${
                       isSelected ? 1.07 : 1
                     })`,
-                    transition: "transform 350ms cubic-bezier(0.22, 1, 0.36, 1)",
+                    transition: "transform 300ms cubic-bezier(0.22, 1, 0.36, 1)",
                   }}
-                  className={`absolute ${course.pinPos} flex items-center gap-2 rounded-full border px-3 py-1.5 backdrop-blur-xl transition-colors ${
+                  className={`hidden sm:flex absolute ${course.pinPos} items-center gap-2 rounded-full border px-3 py-1.5 transition-colors ${
                     isSelected
                       ? "border-gold bg-terracotta/95 text-sandstone-light shadow-[0_12px_30px_rgba(200,157,84,0.45)]"
-                      : "border-gold/35 bg-obsidian/85 text-ivory/90 hover:border-gold"
+                      : "border-gold/35 bg-obsidian/90 text-ivory/90 hover:border-gold"
                   }`}
                 >
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold/20 font-mono text-[10px] font-bold text-gold-light">
@@ -336,7 +330,7 @@ export function VirtualThali3DShowcase() {
                   {isSelected && (
                     <Sparkles className="h-3 w-3 text-gold-light shrink-0" />
                   )}
-                </motion.button>
+                </button>
               );
             })}
           </div>

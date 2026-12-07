@@ -108,11 +108,13 @@ function PlatePill({ plate }: { plate: MovingPlate }) {
   const { addToCart } = useStore();
 
   return (
-    <div className="group flex shrink-0 items-center gap-4 rounded-full border border-gold/25 bg-obsidian-card/90 py-2 pl-2 pr-5 backdrop-blur-md transition duration-300 hover:-translate-y-1.5 hover:border-gold hover:shadow-gold">
-      <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full border border-gold/50 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
+    <div className="group flex shrink-0 items-center gap-4 rounded-full border border-gold/25 bg-obsidian-card py-2 pl-2 pr-5 transition-transform duration-300 hover:-translate-y-1 hover:border-gold">
+      <div className="relative h-14 w-14 sm:h-16 sm:w-16 shrink-0 overflow-hidden rounded-full border border-gold/50 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-105">
         <img
           src={plate.image}
           alt={plate.name}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover"
         />
       </div>
@@ -161,9 +163,37 @@ export function MovingDishCarousel() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isMobile = window.innerWidth < 768;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
+      if (isMobile) {
+        // Ultra-smooth GPU CSS-marquee equivalent on mobile so touch scroll never hitches
+        if (topTrackRef.current) {
+          gsap.to(topTrackRef.current, {
+            xPercent: -25,
+            duration: 24,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut",
+          });
+        }
+        if (bottomTrackRef.current) {
+          gsap.fromTo(
+            bottomTrackRef.current,
+            { xPercent: -25 },
+            {
+              xPercent: -4,
+              duration: 24,
+              repeat: -1,
+              yoyo: true,
+              ease: "sine.inOut",
+            }
+          );
+        }
+        return;
+      }
+
       if (topTrackRef.current) {
         gsap.fromTo(
           topTrackRef.current,
