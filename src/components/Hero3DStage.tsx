@@ -26,6 +26,7 @@ interface OrbitDish {
   subtitle: string;
   price: number;
   image: string;
+  thumb: string;
   tag: string;
 }
 
@@ -45,6 +46,7 @@ export function Hero3DStage() {
       subtitle: "Paneer Sabzi • Dal Makhani • Pulao • 4 Butter Roti • Sweet",
       price: kitchenSettings.deluxeThaliPrice,
       image: "/images/hero-thali.jpg",
+      thumb: "/images/thumbs/hero-thali.jpg",
       tag: "Chef's Signature",
     },
     {
@@ -54,6 +56,7 @@ export function Hero3DStage() {
       subtitle: "White Butter • Drumstick Sambar • Fresh Coconut Chutney",
       price: 70,
       image: "/images/south-indian.jpg",
+      thumb: "/images/thumbs/south-indian.jpg",
       tag: "South Indian Live",
     },
     {
@@ -63,6 +66,7 @@ export function Hero3DStage() {
       subtitle: "2 Seasonal Sabzi • Dal Fry • Jeera Rice • 4 Chakki Fulkas",
       price: kitchenSettings.standardThaliPrice,
       image: "/images/mega-kitchen.jpg",
+      thumb: "/images/thumbs/mega-kitchen.jpg",
       tag: "Pure Sunflower Oil",
     },
     {
@@ -72,6 +76,7 @@ export function Hero3DStage() {
       subtitle: "25 to 1,500+ Plates • +10% Complimentary Extra Food Buffer",
       price: 150000,
       image: "/images/grand-catering.jpg",
+      thumb: "/images/thumbs/grand-catering.jpg",
       tag: "500–1000+ Plates",
     },
   ];
@@ -166,6 +171,8 @@ export function Hero3DStage() {
         <img
           src="/images/hero-banner-4k.jpg"
           alt=""
+          fetchPriority="high"
+          decoding="async"
           className="h-full w-full object-cover opacity-40"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/60" />
@@ -296,6 +303,8 @@ export function Hero3DStage() {
                     <img
                       src={activeDish.image}
                       alt={activeDish.title}
+                      fetchPriority="high"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20" />
@@ -330,8 +339,9 @@ export function Hero3DStage() {
                       }`}
                     >
                       <img
-                        src={dish.image}
+                        src={dish.thumb}
                         alt={dish.shortName}
+                        decoding="async"
                         className="h-full w-full object-cover"
                       />
                     </div>

@@ -24,7 +24,7 @@ const TOP_ROW_PLATES: MovingPlate[] = [
     name: "Masala Dosa",
     variant: "Single",
     price: 60,
-    image: "/images/south-indian.jpg",
+    image: "/images/thumbs/south-indian.jpg",
     category: "South Indian",
   },
   {
@@ -32,7 +32,7 @@ const TOP_ROW_PLATES: MovingPlate[] = [
     name: "Deluxe Paneer Thali",
     variant: "Box",
     price: 120,
-    image: "/images/hero-thali.jpg",
+    image: "/images/thumbs/hero-thali.jpg",
     category: "Daily Thali",
   },
   {
@@ -40,7 +40,7 @@ const TOP_ROW_PLATES: MovingPlate[] = [
     name: "Chilli Paneer",
     variant: "Full",
     price: 150,
-    image: "/images/grand-catering.jpg",
+    image: "/images/thumbs/grand-catering.jpg",
     category: "Indo-Chinese",
   },
   {
@@ -48,7 +48,7 @@ const TOP_ROW_PLATES: MovingPlate[] = [
     name: "Benne Butter Dosa",
     variant: "Single",
     price: 70,
-    image: "/images/south-indian.jpg",
+    image: "/images/thumbs/south-indian.jpg",
     category: "South Indian",
   },
   {
@@ -56,7 +56,7 @@ const TOP_ROW_PLATES: MovingPlate[] = [
     name: "Standard Veg Thali",
     variant: "Box",
     price: 80,
-    image: "/images/mega-kitchen.jpg",
+    image: "/images/thumbs/mega-kitchen.jpg",
     category: "Daily Thali",
   },
 ];
@@ -67,7 +67,7 @@ const BOTTOM_ROW_PLATES: MovingPlate[] = [
     name: "Paneer Tikka Pizza",
     variant: "Regular",
     price: 150,
-    image: "/images/hero-thali.jpg",
+    image: "/images/thumbs/hero-thali.jpg",
     category: "Pizza & Fast Food",
   },
   {
@@ -75,7 +75,7 @@ const BOTTOM_ROW_PLATES: MovingPlate[] = [
     name: "Manchurian Rice",
     variant: "Full",
     price: 110,
-    image: "/images/mega-kitchen.jpg",
+    image: "/images/thumbs/mega-kitchen.jpg",
     category: "Indo-Chinese",
   },
   {
@@ -83,7 +83,7 @@ const BOTTOM_ROW_PLATES: MovingPlate[] = [
     name: "Paneer Cheese Dosa",
     variant: "Single",
     price: 150,
-    image: "/images/south-indian.jpg",
+    image: "/images/thumbs/south-indian.jpg",
     category: "South Indian",
   },
   {
@@ -91,7 +91,7 @@ const BOTTOM_ROW_PLATES: MovingPlate[] = [
     name: "White Sauce Pasta",
     variant: "Bowl",
     price: 150,
-    image: "/images/grand-catering.jpg",
+    image: "/images/thumbs/grand-catering.jpg",
     category: "Pasta",
   },
   {
@@ -99,7 +99,7 @@ const BOTTOM_ROW_PLATES: MovingPlate[] = [
     name: "Dry Manchurian",
     variant: "Half",
     price: 60,
-    image: "/images/hero-thali.jpg",
+    image: "/images/thumbs/hero-thali.jpg",
     category: "Indo-Chinese",
   },
 ];

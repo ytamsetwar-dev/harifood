@@ -229,8 +229,10 @@ export function VirtualThali3DShowcase() {
           >
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-gold/40">
               <img
-                src={activeCourse.image}
+                src={activeCourse.image.replace("/images/", "/images/thumbs/")}
                 alt={activeCourse.name}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -281,6 +283,8 @@ export function VirtualThali3DShowcase() {
               <img
                 src="/images/hero-thali.jpg"
                 alt="Hari Food Hospitality Royal Pure-Veg Thali Platter"
+                loading="lazy"
+                decoding="async"
                 className={`h-full w-full object-cover transition duration-700 ${
                   elevated ? "scale-105 brightness-75" : "scale-100 brightness-90"
                 }`}

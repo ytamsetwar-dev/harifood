@@ -383,6 +383,8 @@ export function CateringSection() {
                 <img
                   src="/images/grand-catering.jpg"
                   alt="Hari Om Catering Grand Pure-Veg Banquet Setup"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />

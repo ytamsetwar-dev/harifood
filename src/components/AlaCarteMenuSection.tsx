@@ -241,6 +241,8 @@ export function AlaCarteMenuSection() {
                   <img
                     src={activeMeta.image}
                     alt={activeMeta.label}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent" />

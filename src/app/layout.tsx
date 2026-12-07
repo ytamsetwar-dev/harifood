@@ -197,6 +197,9 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
+        <link rel="preload" as="image" href="/images/hari-logo.png" />
+        <link rel="preload" as="image" href="/images/hero-banner-4k.jpg" />
+        <link rel="preload" as="image" href="/images/hero-thali.jpg" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD_SCHEMA) }}
