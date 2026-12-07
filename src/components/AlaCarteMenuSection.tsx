@@ -26,13 +26,6 @@ import { formatINR } from "@/lib/whatsapp";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Book States:
-// 0 = Closed Front Cover
-// 1 = Spread 1: Welcome Letter (Left) | South Indian Classics (Right)
-// 2 = Spread 2: Fusion Dosas & Daily Thalis (Left) | Pizza, Sandwich, Burger & Pasta (Right)
-// 3 = Spread 3: Indo-Chinese Manchurian & Rice (Left) | Chilli Paneer, Starters & Party Note (Right)
-// 4 = Closed Back Cover ("Thank You")
-
 const SOUTH_CLASSIC_IDS = new Set([
   "si-idli",
   "si-fried-idli",
@@ -73,16 +66,16 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
   const activeVariant = item.variants[selectedVariantIdx] ?? item.variants[0];
 
   return (
-    <div className="group border-b border-gold/15 py-2.5 last:border-b-0">
-      <div className="flex items-baseline justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0">
+    <div className="group border-b border-gold/15 py-1.5 last:border-b-0">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="flex items-center gap-1.5 min-w-0">
           <span
             title="100% Pure Veg"
             className="inline-flex h-3 w-3 shrink-0 items-center justify-center rounded-[2px] border border-emerald-400"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
           </span>
-          <h4 className="font-serif text-base font-semibold tracking-wide text-[#FAF1E4] group-hover:text-gold-light transition-colors truncate">
+          <h4 className="font-serif text-[14.5px] font-semibold tracking-wide text-[#FAF1E4] group-hover:text-gold-light transition-colors truncate">
             {item.name}
           </h4>
           {item.bestseller && (
@@ -90,8 +83,8 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0">
-          <span className="font-display text-sm font-bold text-gold-light sm:text-base">
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="font-display text-sm font-bold text-gold-light">
             {formatINR(activeVariant.price)}
           </span>
           <button
@@ -114,9 +107,9 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
         </div>
       </div>
 
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-2 pl-5">
+      <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 pl-4">
         {item.description && (
-          <p className="text-[11px] leading-snug text-sandstone-light/65 line-clamp-1">
+          <p className="text-[10px] leading-tight text-sandstone-light/65 line-clamp-1">
             {item.description}
           </p>
         )}
@@ -148,46 +141,181 @@ function SingleColMenuRow({ item }: { item: AlaCarteItem }) {
   );
 }
 
-/** Realistic Metallic Spiral Wire-O Rings connecting the two pages */
-function SpiralBindingSpine() {
+/** Realistic Metallic Spiral Wire-O Rings connecting the center spine */
+function SpiralRings({ position = "center" }: { position?: "center" | "left" | "right" }) {
+  const posClass =
+    position === "center"
+      ? "left-1/2 -translate-x-1/2"
+      : position === "left"
+        ? "-left-3.5"
+        : "-right-3.5";
+
   return (
     <div
       aria-hidden
-      className="pointer-events-none hidden lg:flex absolute inset-y-4 left-1/2 z-30 w-8 -translate-x-1/2 flex-col justify-evenly items-center"
+      className={`pointer-events-none absolute inset-y-4 z-40 flex w-7 flex-col justify-evenly items-center ${posClass}`}
     >
-      {Array.from({ length: 16 }).map((_, idx) => (
-        <div key={idx} className="relative flex w-full items-center justify-center">
-          {/* Left & Right punched paper holes */}
-          <span className="h-2.5 w-2.5 rounded-full bg-[#180704] shadow-inner ring-1 ring-gold/30" />
-          <span className="mx-1 h-2 flex-1 rounded-full bg-gradient-to-b from-[#DFBC7A] via-[#8F6A28] to-[#2B1508] shadow-[0_2px_4px_rgba(0,0,0,0.75)]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#180704] shadow-inner ring-1 ring-gold/30" />
-        </div>
+      {Array.from({ length: 15 }).map((_, idx) => (
+        <div
+          key={idx}
+          className="h-2 w-full rounded-full bg-gradient-to-b from-[#F0D395] via-[#9E7836] to-[#2B1508] shadow-[0_2px_4px_rgba(0,0,0,0.8)]"
+        />
       ))}
     </div>
   );
 }
 
-/** Ornate inner double-line corner frame matching classic printed restaurant menus */
-function PageBorderFrame({
+/** Ornate printed menu page shell with double-line gold corner frame */
+function MenuPageCanvas({
   children,
   pageNumber,
+  side = "right",
 }: {
   children: React.ReactNode;
   pageNumber: string;
+  side?: "left" | "right";
 }) {
   return (
-    <div className="relative flex h-full flex-col justify-between border border-gold/40 p-5 sm:p-7">
-      {/* Decorative Gold Corner Flourishes */}
-      <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/75" />
-      <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/75" />
-      <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/75" />
-      <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/75" />
+    <div
+      className={`relative flex h-full w-full flex-col justify-between p-3 text-ivory ${
+        side === "left"
+          ? "rounded-l-xl bg-gradient-to-br from-[#522914] via-[#42200F] to-[#34180B]"
+          : "rounded-r-xl bg-gradient-to-bl from-[#522914] via-[#42200F] to-[#34180B]"
+      }`}
+    >
+      {/* Subtle spine gutter shadow */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-y-0 z-10 w-7 ${
+          side === "left"
+            ? "right-0 bg-gradient-to-l from-black/35 to-transparent"
+            : "left-0 bg-gradient-to-r from-black/35 to-transparent"
+        }`}
+      />
 
-      <div className="flex-1">{children}</div>
+      <div className="relative flex h-full flex-col justify-between border border-gold/45 p-5 sm:p-6">
+        <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
+        <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
 
-      <div className="mt-4 flex items-center justify-between border-t border-gold/20 pt-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light/70">
-        <span>{BRAND_INFO.name}</span>
-        <span>{pageNumber}</span>
+        <div className="flex-1 overflow-y-auto no-scrollbar pr-0.5">
+          {children}
+        </div>
+
+        <div className="mt-3 flex items-center justify-between border-t border-gold/20 pt-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-light/70">
+          <span>{BRAND_INFO.name}</span>
+          <span>{pageNumber}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Embossed Front Cover Sheet (Exact same single-page physical dimensions!) */
+function FrontCoverLeaf({ onOpen }: { onOpen?: () => void }) {
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between rounded-r-2xl rounded-l-md border-2 border-gold/75 bg-gradient-to-br from-[#4D2412] via-[#35170B] to-[#1E0B05] p-5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
+      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-6">
+        <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
+        <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
+
+        <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light">
+          100% Pure Vegetarian • Nagpur
+        </p>
+
+        <div className="space-y-4">
+          <div className="flex justify-center">
+            <BrandLogo variant="dark" size={88} showWordmark={false} />
+          </div>
+          <div>
+            <h3 className="font-display text-3xl font-bold tracking-wide text-ivory sm:text-4xl">
+              {BRAND_INFO.name}
+            </h3>
+            <p className="mt-1 font-serif text-lg italic text-gold-light">
+              {BRAND_INFO.cateringBrandName} &amp; Daily Mega Kitchen
+            </p>
+          </div>
+          <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <p className="mx-auto max-w-xs text-xs leading-relaxed text-sandstone-light/80">
+            South Indian • Pizzas &amp; Burgers • Sandwiches • Pasta •
+            Indo-Chinese Wok • Royal Veg Thalis
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {onOpen && (
+            <button
+              type="button"
+              onClick={onOpen}
+              className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
+            >
+              <BookOpen className="h-4 w-4" />
+              Open Menu Book →
+            </button>
+          )}
+          <p className="text-[10px] text-sandstone-light/55">
+            FSSAI Lic. {BRAND_INFO.fssai}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Embossed Thank You Back Cover Sheet (Exact same single-page physical dimensions!) */
+function BackCoverLeaf({ onReopen }: { onReopen?: () => void }) {
+  return (
+    <div className="relative flex h-full w-full flex-col justify-between rounded-l-2xl rounded-r-md border-2 border-gold/75 bg-gradient-to-bl from-[#4D2412] via-[#35170B] to-[#1E0B05] p-5 text-center text-ivory shadow-[0_28px_65px_rgba(20,6,4,0.6)] sm:p-7">
+      <div className="relative flex h-full flex-col items-center justify-between border border-gold/55 p-6">
+        <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
+        <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
+        <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
+
+        <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-gold-light">
+          <HeartHandshake className="h-6 w-6" />
+        </div>
+
+        <div className="space-y-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light">
+            Dhanyawad • Thank You
+          </p>
+          <h3 className="font-display text-3xl font-bold text-ivory sm:text-4xl">
+            Thank You For Visiting
+          </h3>
+          <p className="font-serif text-base italic text-gold-light">
+            {BRAND_INFO.name} • {BRAND_INFO.cateringBrandName}
+          </p>
+          <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
+          <p className="text-xs leading-relaxed text-sandstone-light/80">
+            Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir, Nagpur – 440034
+            <br />
+            WhatsApp &amp; Orders: {BRAND_INFO.primaryPhone}
+          </p>
+        </div>
+
+        <div className="flex w-full max-w-xs flex-col gap-2.5">
+          <a
+            href="#party-caterers"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-3 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
+          >
+            Explore Party Catering
+            <ArrowDown className="h-4 w-4" />
+          </a>
+          {onReopen && (
+            <button
+              type="button"
+              onClick={onReopen}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-gold/45 bg-obsidian/70 px-5 py-2.5 text-xs font-semibold text-gold-light transition hover:border-gold"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Reopen Menu Book
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
@@ -196,22 +324,57 @@ function PageBorderFrame({
 export function AlaCarteMenuSection() {
   const { kitchenSettings, addToCart } = useStore();
   const runwayRef = useRef<HTMLDivElement>(null);
-  const [bookStep, setBookStep] = useState<number>(0); // 0=Front Cover, 1..3=Spreads, 4=Back Cover
-  const [flipDir, setFlipDir] = useState<1 | -1>(1);
+
+  // Desktop steps: 0=Closed Front Cover, 1=Spread1, 2=Spread2, 3=Spread3, 4=Closed Back Cover
+  const [settledStep, setSettledStep] = useState<number>(0);
+  const [turningInfo, setTurningInfo] = useState<{
+    from: number;
+    to: number;
+    dir: 1 | -1;
+    key: number;
+  } | null>(null);
+
+  // Mobile single-page state: 0..7
+  const [mobilePageIdx, setMobilePageIdx] = useState<number>(0);
+  const [mobileDir, setMobileDir] = useState<1 | -1>(1);
+
   const [searchQuery, setSearchQuery] = useState("");
   const manualLockUntil = useRef<number>(0);
+  const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const turnToStep = (next: number, isManual = true) => {
+  const triggerStepTurn = (next: number, isManual = true) => {
     const clamped = Math.max(0, Math.min(4, next));
-    if (clamped === bookStep) return;
+    if (clamped === settledStep && !turningInfo) return;
+    const currentDisplay = turningInfo ? turningInfo.to : settledStep;
+    if (clamped === currentDisplay) return;
+
     if (isManual) {
       manualLockUntil.current = Date.now() + 1400;
     }
-    setFlipDir(clamped > bookStep ? 1 : -1);
-    setBookStep(clamped);
+
+    if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+
+    const dir: 1 | -1 = clamped > currentDisplay ? 1 : -1;
+    setTurningInfo({
+      from: currentDisplay,
+      to: clamped,
+      dir,
+      key: Date.now(),
+    });
+
+    flipTimerRef.current = setTimeout(() => {
+      setSettledStep(clamped);
+      setTurningInfo(null);
+    }, 620);
   };
 
-  // Smooth desktop Scroll-Driven Book Sequence (Closed -> Spread 1 -> Spread 2 -> Spread 3 -> Back Cover)
+  useEffect(() => {
+    return () => {
+      if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+    };
+  }, []);
+
+  // Desktop Scroll-Driven Physical Page Turning
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -222,18 +385,26 @@ export function AlaCarteMenuSection() {
 
     const trigger = ScrollTrigger.create({
       trigger: runwayRef.current,
-      start: "top 30%",
-      end: "bottom 75%",
+      start: "top 28%",
+      end: "bottom 78%",
       onUpdate: (self) => {
         if (Date.now() < manualLockUntil.current) return;
         const p = self.progress;
         const target =
           p < 0.14 ? 0 : p < 0.36 ? 1 : p < 0.6 ? 2 : p < 0.84 ? 3 : 4;
-        setBookStep((prev) => {
-          if (prev !== target) {
-            setFlipDir(target > prev ? 1 : -1);
-          }
-          return target;
+        setSettledStep((currSettled) => {
+          setTurningInfo((currTurn) => {
+            const active = currTurn ? currTurn.to : currSettled;
+            if (active === target) return currTurn;
+            if (flipTimerRef.current) clearTimeout(flipTimerRef.current);
+            const dir: 1 | -1 = target > active ? 1 : -1;
+            flipTimerRef.current = setTimeout(() => {
+              setSettledStep(target);
+              setTurningInfo(null);
+            }, 620);
+            return { from: active, to: target, dir, key: Date.now() };
+          });
+          return currSettled;
         });
       },
     });
@@ -298,6 +469,259 @@ export function AlaCarteMenuSection() {
     },
   ];
 
+  // Helper to render ANY Left Half (steps 1..4) or Right Half (steps 0..3) at constant size
+  const renderLeftHalf = (step: number): React.ReactNode => {
+    if (step === 1) {
+      return (
+        <MenuPageCanvas pageNumber="Page 01" side="left">
+          <div className="flex h-full flex-col justify-center space-y-5 py-6 text-center sm:px-4">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold-light">
+              Namaste &amp; Welcome To
+            </p>
+            <h3 className="font-display text-3xl font-bold italic leading-snug text-gold-light sm:text-4xl">
+              A World of Pure-Veg Flavors
+            </h3>
+            <div className="mx-auto h-[1px] w-20 bg-gold/60" />
+            <p className="text-xs leading-relaxed text-sandstone-light/90 sm:text-sm">
+              We warmly welcome you to{" "}
+              <strong className="text-gold-light">{BRAND_INFO.name}</strong> (
+              {BRAND_INFO.cateringBrandName} &amp; Daily Mega Kitchen), where
+              every dish reflects authentic Indian warmth, hygiene, and
+              homestyle taste.
+            </p>
+            <p className="text-xs leading-relaxed text-sandstone-light/85 sm:text-sm">
+              From crisp butter-roasted Dosas to sizzling Indo-Chinese wok bowls
+              and daily Chakki Atta Thalis — everything is cooked fresh daily in{" "}
+              <strong className="text-ivory">100% Pure Sunflower Oil</strong> at
+              Sarvashree Nagar, Nagpur.
+            </p>
+            <p className="text-xs italic text-gold-light/85">
+              &ldquo;Prepared fresh, served with grace — Nikhil Yerguntwar&rdquo;
+            </p>
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    if (step === 2) {
+      return (
+        <MenuPageCanvas pageNumber="Page 03" side="left">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              Signature Fusion Dosas
+            </h3>
+            <span className="text-[10px] font-semibold uppercase text-saffron-light">
+              Chef&apos;s Special
+            </span>
+          </div>
+          <div className="mt-1">
+            {southFusion.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+
+          <div className="mt-4 flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              Daily Kitchen Thalis
+            </h3>
+            <span className="text-[10px] font-semibold uppercase text-emerald-300">
+              Lunch &amp; Dinner
+            </span>
+          </div>
+          <div className="mt-1 divide-y divide-gold/15">
+            {thaliHighlights.map((t) => (
+              <div
+                key={t.id}
+                className="flex items-center justify-between gap-2 py-2"
+              >
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[15px] font-semibold text-[#FAF1E4]">
+                    {t.name}
+                  </h4>
+                  <p className="text-[10.5px] text-sandstone-light/65 line-clamp-1">
+                    {t.desc}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-display text-sm font-bold text-gold-light">
+                    {formatINR(t.price)}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addToCart({
+                        key: `book-${t.id}`,
+                        id: t.id,
+                        name: t.name,
+                        variantLabel: "Daily Box",
+                        unitPrice: t.price,
+                        category: "Daily Thali",
+                      })
+                    }
+                    className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-bold text-gold-light hover:bg-gold hover:text-obsidian"
+                  >
+                    <Plus className="h-2.5 w-2.5" />
+                    ADD
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    if (step === 3) {
+      return (
+        <MenuPageCanvas pageNumber="Page 05" side="left">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              Indo-Chinese Wok
+            </h3>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-saffron-light">
+              Half / Full
+            </span>
+          </div>
+          <div className="mt-1">
+            {indoWokItems.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    if (step === 4) {
+      return <BackCoverLeaf onReopen={() => triggerStepTurn(1, true)} />;
+    }
+    return null;
+  };
+
+  const renderRightHalf = (step: number): React.ReactNode => {
+    if (step === 0) {
+      return <FrontCoverLeaf onOpen={() => triggerStepTurn(1, true)} />;
+    }
+    if (step === 1) {
+      return (
+        <MenuPageCanvas pageNumber="Page 02" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              South Indian Delights
+            </h3>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+              Fresh Tawa
+            </span>
+          </div>
+          <div className="mt-1">
+            {southClassics.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    if (step === 2) {
+      return (
+        <MenuPageCanvas pageNumber="Page 04" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              Pizza, Sandwich, Burger &amp; Pasta
+            </h3>
+          </div>
+          <div className="mt-1">
+            {fastFoodItems.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    if (step === 3) {
+      return (
+        <MenuPageCanvas pageNumber="Page 06" side="right">
+          <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
+            <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
+              Paneer &amp; Crispy Starters
+            </h3>
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
+              100% Pure Veg
+            </span>
+          </div>
+          <div className="mt-1">
+            {indoStarterItems.map((item) => (
+              <SingleColMenuRow key={item.id} item={item} />
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-4 text-center">
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold-light">
+              Hosting a Party or Family Event?
+            </p>
+            <p className="mt-1 font-serif text-lg font-bold text-ivory">
+              Book via {BRAND_INFO.cateringBrandName}
+            </p>
+            <p className="mt-1 text-xs text-sandstone-light/75">
+              Custom 25 to 1,500+ plate pure-veg buffets with live chaat, dosa
+              &amp; dessert counters.
+            </p>
+            <a
+              href="#party-caterers"
+              className="mt-3 inline-block rounded-full bg-gold-gradient px-4 py-1.5 text-[11px] font-bold text-obsidian"
+            >
+              Explore Party Packages ↓
+            </a>
+          </div>
+        </MenuPageCanvas>
+      );
+    }
+    return null;
+  };
+
+  // Compute desktop base left & base right during or after single-leaf turn
+  const displayStep = turningInfo ? turningInfo.to : settledStep;
+  const baseLeftStep =
+    turningInfo && turningInfo.dir === 1 ? turningInfo.from : displayStep;
+  const baseRightStep =
+    turningInfo && turningInfo.dir === -1 ? turningInfo.from : displayStep;
+
+  // Constant physical table centering: closed front cover pans left -25% so the right half sits centered;
+  // closed back cover pans right +25% so the left half sits centered; open spreads stay at 0%
+  const tablePanClass =
+    displayStep === 0 && !isSearching
+      ? "lg:-translate-x-1/4"
+      : displayStep === 4 && !isSearching
+        ? "lg:translate-x-1/4"
+        : "lg:translate-x-0";
+
+  // Mobile 8 sequential pages (same physical size, 1 column, makhan smooth!)
+  const mobilePages: { label: string; render: () => React.ReactNode }[] = [
+    {
+      label: "Cover",
+      render: () => (
+        <FrontCoverLeaf
+          onOpen={() => {
+            setMobileDir(1);
+            setMobilePageIdx(1);
+          }}
+        />
+      ),
+    },
+    { label: "01 Welcome", render: () => renderLeftHalf(1) },
+    { label: "02 South Indian", render: () => renderRightHalf(1) },
+    { label: "03 Dosas & Thalis", render: () => renderLeftHalf(2) },
+    { label: "04 Pizza & Pasta", render: () => renderRightHalf(2) },
+    { label: "05 Indo-Chinese", render: () => renderLeftHalf(3) },
+    { label: "06 Starters", render: () => renderRightHalf(3) },
+    {
+      label: "Thank You",
+      render: () => (
+        <BackCoverLeaf
+          onReopen={() => {
+            setMobileDir(-1);
+            setMobilePageIdx(1);
+          }}
+        />
+      ),
+    },
+  ];
+
   return (
     <section
       id="menu"
@@ -320,8 +744,8 @@ export function AlaCarteMenuSection() {
               </span>
             </h2>
             <p className="max-w-xl text-sm text-bronze/80">
-              Pure single-column classic menu pages — scroll down on desktop or
-              tap any page tab below to flip through the book.
+              Single-column printed menu pages — only the turning page flips
+              across the spiral rings at full physical book size.
             </p>
           </div>
 
@@ -330,549 +754,317 @@ export function AlaCarteMenuSection() {
             <input
               type="text"
               value={searchQuery}
-              onChange={(e) => {
-                setSearchQuery(e.target.value);
-                if (e.target.value.trim() && (bookStep === 0 || bookStep === 4)) {
-                  setBookStep(1);
-                }
-              }}
+              onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search dosa, paneer, pizza..."
               className="w-full rounded-full border border-bronze/20 bg-white py-2.5 pl-10 pr-4 text-xs text-bronze placeholder:text-bronze/45 focus:border-terracotta focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Clean Page Tabs */}
-        <div className="mt-6 flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-          {[
-            { step: 0, label: "Front Cover" },
-            { step: 1, label: "Pages 01–02 • Welcome & South Indian" },
-            { step: 2, label: "Pages 03–04 • Dosas, Pizza & Pasta" },
-            { step: 3, label: "Pages 05–06 • Indo-Chinese Wok" },
-            { step: 4, label: "Back Cover • Thank You" },
-          ].map((tab) => {
-            const active = !isSearching && bookStep === tab.step;
-            return (
-              <button
-                key={tab.step}
-                type="button"
-                onClick={() => {
-                  setSearchQuery("");
-                  turnToStep(tab.step, true);
-                }}
-                className={`shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition ${
-                  active
-                    ? "border-terracotta bg-terracotta text-ivory shadow-sm"
-                    : "border-bronze/20 bg-white/80 text-bronze/80 hover:border-terracotta"
-                }`}
-              >
-                {tab.label}
-              </button>
-            );
-          })}
+        {/* DESKTOP PHYSICAL 3D SINGLE-LEAF BOOK (lg+) */}
+        <div ref={runwayRef} className="relative mt-8 hidden lg:block lg:min-h-[195vh]">
+          <div className="sticky top-14 flex flex-col items-center justify-center">
+            {/* Desktop Chapter Pills */}
+            <div className="mb-5 flex flex-wrap justify-center gap-2">
+              {[
+                { step: 0, label: "Front Cover" },
+                { step: 1, label: "Pages 01–02 • Welcome & South Indian" },
+                { step: 2, label: "Pages 03–04 • Dosas, Pizza & Pasta" },
+                { step: 3, label: "Pages 05–06 • Indo-Chinese Wok" },
+                { step: 4, label: "Back Cover • Thank You" },
+              ].map((tab) => {
+                const active = !isSearching && displayStep === tab.step;
+                return (
+                  <button
+                    key={tab.step}
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery("");
+                      triggerStepTurn(tab.step, true);
+                    }}
+                    className={`rounded-full border px-4 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? "border-terracotta bg-terracotta text-ivory shadow-sm"
+                        : "border-bronze/20 bg-white/80 text-bronze/80 hover:border-terracotta"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Constant-Size Physical Book Stage (Never Shrinks on Close!) */}
+            <div
+              style={{ perspective: "2600px" }}
+              className={`relative w-full max-w-[1120px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${tablePanClass}`}
+            >
+              {isSearching ? (
+                /* Search Spread */
+                <div className="relative grid h-[650px] grid-cols-2 gap-0 rounded-2xl border-2 border-gold/70 bg-[#2A1107] p-2.5 shadow-[0_36px_85px_rgba(28,10,8,0.55)]">
+                  <SpiralRings position="center" />
+                  <MenuPageCanvas pageNumber="Search Left" side="left">
+                    <div className="border-b border-gold/30 pb-2">
+                      <h3 className="font-display text-xl font-bold text-gold-light">
+                        Search: &ldquo;{searchQuery}&rdquo;
+                      </h3>
+                    </div>
+                    <div className="mt-1">
+                      {searchResults
+                        .slice(0, Math.ceil(searchResults.length / 2))
+                        .map((item) => (
+                          <SingleColMenuRow key={item.id} item={item} />
+                        ))}
+                      {searchResults.length === 0 && (
+                        <p className="py-12 text-center text-xs text-sandstone-light/65">
+                          No dishes found matching &ldquo;{searchQuery}&rdquo;.
+                        </p>
+                      )}
+                    </div>
+                  </MenuPageCanvas>
+                  <MenuPageCanvas pageNumber="Search Right" side="right">
+                    <div className="border-b border-gold/30 pb-2">
+                      <h3 className="font-display text-xl font-bold text-gold-light">
+                        Matching Dishes ({searchResults.length})
+                      </h3>
+                    </div>
+                    <div className="mt-1">
+                      {searchResults
+                        .slice(Math.ceil(searchResults.length / 2))
+                        .map((item) => (
+                          <SingleColMenuRow key={item.id} item={item} />
+                        ))}
+                    </div>
+                  </MenuPageCanvas>
+                </div>
+              ) : (
+                /* Real Dual-Page Physical Book with Single-Leaf Turning Sheet */
+                <div
+                  style={{ transformStyle: "preserve-3d" }}
+                  className="relative grid h-[740px] w-full grid-cols-2"
+                >
+                  {/* Spiral Rings: Left edge on Front Cover, Center on Open Spreads, Right edge on Back Cover */}
+                  {displayStep === 0 ? (
+                    <SpiralRings position="center" />
+                  ) : displayStep === 4 ? (
+                    <SpiralRings position="center" />
+                  ) : (
+                    <SpiralRings position="center" />
+                  )}
+
+                  {/* BASE LEFT HALF (Static underneath) */}
+                  <div className="relative h-full w-full">
+                    {baseLeftStep >= 1 && (
+                      <div className="relative h-full w-full rounded-l-2xl bg-[#2A1107] p-2 pr-0 shadow-[0_32px_70px_rgba(24,8,4,0.5)]">
+                        {renderLeftHalf(baseLeftStep)}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* BASE RIGHT HALF (Static underneath) */}
+                  <div className="relative h-full w-full">
+                    {baseRightStep <= 3 && (
+                      <div className="relative h-full w-full rounded-r-2xl bg-[#2A1107] p-2 pl-0 shadow-[0_32px_70px_rgba(24,8,4,0.5)]">
+                        {renderRightHalf(baseRightStep)}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* SINGLE 3D FLIPPING PAGE LEAF (Only Right flips Forward, Only Left flips Backward!) */}
+                  {turningInfo && (
+                    <motion.div
+                      key={turningInfo.key}
+                      initial={{ rotateY: 0 }}
+                      animate={{
+                        rotateY: turningInfo.dir === 1 ? -180 : 180,
+                      }}
+                      transition={{
+                        duration: 0.62,
+                        ease: [0.35, 0.08, 0.25, 1],
+                      }}
+                      style={{
+                        transformStyle: "preserve-3d",
+                        transformOrigin:
+                          turningInfo.dir === 1
+                            ? "left center"
+                            : "right center",
+                      }}
+                      className={`pointer-events-none absolute top-0 z-30 h-full w-1/2 ${
+                        turningInfo.dir === 1 ? "left-1/2" : "left-0"
+                      }`}
+                    >
+                      {/* Front Face of Turning Leaf */}
+                      <div
+                        style={{ backfaceVisibility: "hidden" }}
+                        className="absolute inset-0 rounded-xl bg-[#2A1107] p-2 shadow-2xl"
+                      >
+                        {turningInfo.dir === 1
+                          ? renderRightHalf(turningInfo.from)
+                          : renderLeftHalf(turningInfo.from)}
+                      </div>
+
+                      {/* Back Face of Turning Leaf (Flipped 180deg) */}
+                      <div
+                        style={{
+                          backfaceVisibility: "hidden",
+                          transform: "rotateY(180deg)",
+                        }}
+                        className="absolute inset-0 rounded-xl bg-[#2A1107] p-2 shadow-2xl"
+                      >
+                        {turningInfo.dir === 1
+                          ? renderLeftHalf(turningInfo.to)
+                          : renderRightHalf(turningInfo.to)}
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              )}
+
+              {/* Prev / Next Controls Below Book */}
+              {!isSearching && (
+                <div className="mt-5 flex items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    disabled={displayStep === 0}
+                    onClick={() => triggerStepTurn(displayStep - 1, true)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-bronze/25 bg-white px-5 py-2.5 text-xs font-bold text-bronze shadow-sm transition hover:border-terracotta hover:text-terracotta disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                    Prev Page (Left Flip)
+                  </button>
+
+                  <span className="rounded-full bg-[#3A190C] px-4 py-1.5 text-[11px] font-bold text-gold-light">
+                    {displayStep === 0
+                      ? "Front Cover"
+                      : displayStep === 4
+                        ? "Back Cover (Thank You)"
+                        : `Open Spread ${displayStep} of 3`}
+                  </span>
+
+                  <button
+                    type="button"
+                    disabled={displayStep === 4}
+                    onClick={() => triggerStepTurn(displayStep + 1, true)}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-obsidian px-5 py-2.5 text-xs font-bold text-gold-light shadow-gold transition hover:bg-terracotta hover:text-ivory disabled:opacity-40"
+                  >
+                    Next Page (Right Flip)
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
-        {/* Scroll-Driven Book Runway */}
-        <div ref={runwayRef} className="relative mt-8 lg:min-h-[195vh]">
-          <div className="lg:sticky lg:top-16 flex flex-col items-center justify-center">
-            <AnimatePresence mode="wait">
-              {/* STATE 0: CLOSED FRONT HARDCOVER */}
-              {bookStep === 0 && !isSearching && (
-                <motion.div
-                  key="front-cover"
-                  initial={{ opacity: 0, rotateY: -22, scale: 0.94 }}
-                  animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotateY: -32, scale: 0.96 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ perspective: "1800px" }}
-                  className="relative mx-auto w-full max-w-[440px]"
+        {/* MOBILE SINGLE-PAGE 3D BOOK (< 1024px — Constant Size, Single Column, Makhan 60fps!) */}
+        <div className="mt-6 space-y-4 lg:hidden">
+          {!isSearching && (
+            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
+              {mobilePages.map((p, idx) => (
+                <button
+                  key={p.label}
+                  type="button"
+                  onClick={() => {
+                    setMobileDir(idx > mobilePageIdx ? 1 : -1);
+                    setMobilePageIdx(idx);
+                  }}
+                  className={`shrink-0 rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition ${
+                    idx === mobilePageIdx
+                      ? "border-terracotta bg-terracotta text-ivory"
+                      : "border-bronze/20 bg-white text-bronze/80"
+                  }`}
                 >
-                  {/* Realistic Paper Stack Edge */}
-                  <div
-                    aria-hidden
-                    className="absolute inset-y-3 -right-2.5 w-4 rounded-r-2xl border-y border-r border-bronze/40 bg-[repeating-linear-gradient(90deg,#f5e9d3_0px,#f5e9d3_2px,#d8c19d_2px,#d8c19d_3px)] shadow-md"
-                  />
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          )}
 
-                  <div className="relative overflow-hidden rounded-r-[1.8rem] rounded-l-xl border-2 border-gold/75 bg-gradient-to-br from-[#4D2412] via-[#35170B] to-[#1E0B05] p-6 text-center text-ivory shadow-[0_32px_75px_rgba(28,10,8,0.5)] sm:p-8">
-                    <div className="relative border border-gold/55 p-6 space-y-5">
-                      <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
-                      <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
-                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
-                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
-
-                      <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light">
-                        100% Pure Vegetarian • Nagpur
-                      </p>
-
-                      <div className="flex justify-center">
-                        <BrandLogo variant="dark" size={80} showWordmark={false} />
-                      </div>
-
-                      <div>
-                        <h3 className="font-display text-3xl font-bold tracking-wide text-ivory">
-                          {BRAND_INFO.name}
-                        </h3>
-                        <p className="mt-1 font-serif text-lg italic text-gold-light">
-                          {BRAND_INFO.cateringBrandName} &amp; Daily Mega Kitchen
-                        </p>
-                      </div>
-
-                      <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
-
-                      <p className="text-xs leading-relaxed text-sandstone-light/80">
-                        South Indian • Pizzas &amp; Burgers • Sandwiches •
-                        Pasta • Indo-Chinese Wok • Royal Veg Thalis
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => turnToStep(1, true)}
-                        className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
-                      >
-                        <BookOpen className="h-4 w-4" />
-                        Open Menu Book →
-                      </button>
-
-                      <p className="text-[10px] text-sandstone-light/55">
-                        FSSAI Lic. {BRAND_INFO.fssai}
-                      </p>
-                    </div>
+          <div
+            style={{ perspective: "1400px" }}
+            className="mx-auto w-full max-w-md"
+          >
+            {isSearching ? (
+              <div className="rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-2 shadow-obsidian">
+                <MenuPageCanvas pageNumber="Search Results" side="right">
+                  <div className="border-b border-gold/30 pb-2">
+                    <h3 className="font-display text-lg font-bold text-gold-light">
+                      Matches ({searchResults.length})
+                    </h3>
                   </div>
-                </motion.div>
-              )}
+                  <div className="mt-1">
+                    {searchResults.map((item) => (
+                      <SingleColMenuRow key={item.id} item={item} />
+                    ))}
+                    {searchResults.length === 0 && (
+                      <p className="py-10 text-center text-xs text-sandstone-light/65">
+                        No dishes found matching &ldquo;{searchQuery}&rdquo;.
+                      </p>
+                    )}
+                  </div>
+                </MenuPageCanvas>
+              </div>
+            ) : (
+              <div className="h-[600px] rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-2 shadow-obsidian">
+                <AnimatePresence mode="wait" custom={mobileDir}>
+                  <motion.div
+                    key={mobilePageIdx}
+                    custom={mobileDir}
+                    initial={{
+                      rotateY: mobileDir > 0 ? 45 : -45,
+                      opacity: 0.3,
+                    }}
+                    animate={{ rotateY: 0, opacity: 1 }}
+                    exit={{
+                      rotateY: mobileDir > 0 ? -45 : 45,
+                      opacity: 0.3,
+                    }}
+                    transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                    style={{
+                      transformOrigin:
+                        mobileDir > 0 ? "left center" : "right center",
+                    }}
+                    className="h-full"
+                  >
+                    {mobilePages[mobilePageIdx].render()}
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+            )}
 
-              {/* STATES 1..3: OPEN SPIRAL-BOUND TWO-PAGE MENU BOOK (NO PHOTOS, SINGLE COLUMN ONLY) */}
-              {((bookStep >= 1 && bookStep <= 3) || isSearching) && (
-                <motion.div
-                  key="open-book"
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
-                  className="relative w-full max-w-[1140px]"
+            {!isSearching && (
+              <div className="mt-4 flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  disabled={mobilePageIdx === 0}
+                  onClick={() => {
+                    setMobileDir(-1);
+                    setMobilePageIdx((p) => Math.max(0, p - 1));
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full border border-bronze/25 bg-white px-4 py-2 text-xs font-bold text-bronze disabled:opacity-40"
                 >
-                  {/* Hardcover Under-Board */}
-                  <div className="relative rounded-[1.5rem] border-2 border-gold/65 bg-[#2A1107] p-2 shadow-[0_36px_85px_rgba(28,10,8,0.55)] sm:p-3">
-                    {/* Center Metallic Spiral Wire-O Rings */}
-                    <SpiralBindingSpine />
-
-                    <div
-                      style={{ perspective: "2000px" }}
-                      className="relative overflow-hidden rounded-xl"
-                    >
-                      <AnimatePresence mode="wait" custom={flipDir}>
-                        <motion.div
-                          key={isSearching ? "search-spread" : `spread-${bookStep}`}
-                          custom={flipDir}
-                          initial={{
-                            rotateY: flipDir > 0 ? 40 : -40,
-                            opacity: 0.25,
-                          }}
-                          animate={{
-                            rotateY: 0,
-                            opacity: 1,
-                          }}
-                          exit={{
-                            rotateY: flipDir > 0 ? -40 : 40,
-                            opacity: 0.25,
-                          }}
-                          transition={{
-                            duration: 0.42,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          style={{
-                            transformOrigin: "center center",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4"
-                        >
-                          {/* SEARCH VIEW OVERRIDE */}
-                          {isSearching ? (
-                            <>
-                              <div className="rounded-lg bg-gradient-to-br from-[#4D2612] via-[#3F1E0E] to-[#32170A] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Search Index">
-                                  <div className="space-y-2 border-b border-gold/30 pb-3">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-light">
-                                      Menu Search
-                                    </p>
-                                    <h3 className="font-display text-2xl font-bold text-gold-light">
-                                      Results for &ldquo;{searchQuery}&rdquo;
-                                    </h3>
-                                  </div>
-                                  <div className="mt-2">
-                                    {searchResults
-                                      .slice(0, Math.ceil(searchResults.length / 2))
-                                      .map((item) => (
-                                        <SingleColMenuRow
-                                          key={item.id}
-                                          item={item}
-                                        />
-                                      ))}
-                                    {searchResults.length === 0 && (
-                                      <p className="py-10 text-center text-xs text-sandstone-light/65">
-                                        No dishes found matching &ldquo;
-                                        {searchQuery}&rdquo;.
-                                      </p>
-                                    )}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-
-                              <div className="rounded-lg bg-gradient-to-bl from-[#4D2612] via-[#3F1E0E] to-[#32170A] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Continued">
-                                  <div className="space-y-2 border-b border-gold/30 pb-3">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-gold-light">
-                                      100% Pure Veg
-                                    </p>
-                                    <h3 className="font-display text-2xl font-bold text-gold-light">
-                                      More Matching Dishes
-                                    </h3>
-                                  </div>
-                                  <div className="mt-2">
-                                    {searchResults
-                                      .slice(Math.ceil(searchResults.length / 2))
-                                      .map((item) => (
-                                        <SingleColMenuRow
-                                          key={item.id}
-                                          item={item}
-                                        />
-                                      ))}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-                            </>
-                          ) : bookStep === 1 ? (
-                            /* SPREAD 1: WELCOME LETTER (LEFT) | SOUTH INDIAN CLASSICS (RIGHT) */
-                            <>
-                              {/* Left Page: Pure Editorial Hospitality Welcome (Matches Reference Photo!) */}
-                              <div className="rounded-lg bg-gradient-to-br from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 01">
-                                  <div className="flex h-full flex-col justify-center space-y-5 py-4 text-center sm:px-4">
-                                    <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-gold-light">
-                                      Namaste &amp; Welcome To
-                                    </p>
-                                    <h3 className="font-display text-3xl font-bold italic leading-snug text-gold-light sm:text-4xl">
-                                      A World of Pure-Veg Flavors
-                                    </h3>
-                                    <div className="mx-auto h-[1px] w-20 bg-gold/60" />
-
-                                    <p className="text-xs leading-relaxed text-sandstone-light/90 sm:text-sm">
-                                      We warmly welcome you to{" "}
-                                      <strong className="text-gold-light">
-                                        {BRAND_INFO.name}
-                                      </strong>{" "}
-                                      ({BRAND_INFO.cateringBrandName} &amp; Daily
-                                      Mega Kitchen), where every dish reflects
-                                      authentic Indian warmth, hygiene, and
-                                      homestyle taste.
-                                    </p>
-                                    <p className="text-xs leading-relaxed text-sandstone-light/85 sm:text-sm">
-                                      From crisp butter-roasted Dosas to
-                                      sizzling Indo-Chinese wok bowls and daily
-                                      Chakki Atta Thalis — everything is cooked
-                                      fresh daily in{" "}
-                                      <strong className="text-ivory">
-                                        100% Pure Sunflower Oil
-                                      </strong>{" "}
-                                      at Sarvashree Nagar, Nagpur.
-                                    </p>
-                                    <p className="text-xs italic text-gold-light/85">
-                                      &ldquo;Prepared fresh, served with grace —
-                                      Nikhil Yerguntwar&rdquo;
-                                    </p>
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-
-                              {/* Right Page: South Indian Delights (Single Column) */}
-                              <div className="rounded-lg bg-gradient-to-bl from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 02">
-                                  <div className="flex items-baseline justify-between border-b border-gold/35 pb-2.5">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light sm:text-2xl">
-                                      South Indian Delights
-                                    </h3>
-                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
-                                      Fresh Tawa
-                                    </span>
-                                  </div>
-                                  <div className="mt-1">
-                                    {southClassics.map((item) => (
-                                      <SingleColMenuRow
-                                        key={item.id}
-                                        item={item}
-                                      />
-                                    ))}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-                            </>
-                          ) : bookStep === 2 ? (
-                            /* SPREAD 2: FUSION DOSAS & THALIS (LEFT) | PIZZA, SANDWICH, BURGER & PASTA (RIGHT) */
-                            <>
-                              <div className="rounded-lg bg-gradient-to-br from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 03">
-                                  <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
-                                      Signature Fusion Dosas
-                                    </h3>
-                                    <span className="text-[10px] font-semibold uppercase text-saffron-light">
-                                      Chef&apos;s Special
-                                    </span>
-                                  </div>
-                                  <div className="mt-1">
-                                    {southFusion.map((item) => (
-                                      <SingleColMenuRow
-                                        key={item.id}
-                                        item={item}
-                                      />
-                                    ))}
-                                  </div>
-
-                                  <div className="mt-4 flex items-baseline justify-between border-b border-gold/35 pb-2">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
-                                      Daily Kitchen Thalis
-                                    </h3>
-                                    <span className="text-[10px] font-semibold uppercase text-emerald-300">
-                                      Lunch &amp; Dinner
-                                    </span>
-                                  </div>
-                                  <div className="mt-1 divide-y divide-gold/15">
-                                    {thaliHighlights.map((t) => (
-                                      <div
-                                        key={t.id}
-                                        className="flex items-center justify-between gap-3 py-2.5"
-                                      >
-                                        <div className="min-w-0">
-                                          <h4 className="font-serif text-base font-semibold text-[#FAF1E4]">
-                                            {t.name}
-                                          </h4>
-                                          <p className="text-[11px] text-sandstone-light/65 line-clamp-1">
-                                            {t.desc}
-                                          </p>
-                                        </div>
-                                        <div className="flex items-center gap-2.5 shrink-0">
-                                          <span className="font-display text-sm font-bold text-gold-light sm:text-base">
-                                            {formatINR(t.price)}
-                                          </span>
-                                          <button
-                                            type="button"
-                                            onClick={() =>
-                                              addToCart({
-                                                key: `book-${t.id}`,
-                                                id: t.id,
-                                                name: t.name,
-                                                variantLabel: "Daily Box",
-                                                unitPrice: t.price,
-                                                category: "Daily Thali",
-                                              })
-                                            }
-                                            className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-bold text-gold-light hover:bg-gold hover:text-obsidian"
-                                          >
-                                            <Plus className="h-2.5 w-2.5" />
-                                            ADD
-                                          </button>
-                                        </div>
-                                      </div>
-                                    ))}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-
-                              {/* Right Page: Pizza, Sandwich, Burger & Pasta (Single Column) */}
-                              <div className="rounded-lg bg-gradient-to-bl from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 04">
-                                  <div className="flex items-baseline justify-between border-b border-gold/35 pb-2">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
-                                      Pizza, Sandwich, Burger &amp; Pasta
-                                    </h3>
-                                  </div>
-                                  <div className="mt-1">
-                                    {fastFoodItems.map((item) => (
-                                      <SingleColMenuRow
-                                        key={item.id}
-                                        item={item}
-                                      />
-                                    ))}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-                            </>
-                          ) : (
-                            /* SPREAD 3: INDO-CHINESE WOK (LEFT) | STARTERS & HARI FOOD CATERERS (RIGHT) */
-                            <>
-                              <div className="rounded-lg bg-gradient-to-br from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 05">
-                                  <div className="flex items-baseline justify-between border-b border-gold/35 pb-2.5">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
-                                      Indo-Chinese Wok
-                                    </h3>
-                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-saffron-light">
-                                      Half / Full
-                                    </span>
-                                  </div>
-                                  <div className="mt-1">
-                                    {indoWokItems.map((item) => (
-                                      <SingleColMenuRow
-                                        key={item.id}
-                                        item={item}
-                                      />
-                                    ))}
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-
-                              <div className="rounded-lg bg-gradient-to-bl from-[#522914] via-[#42200F] to-[#34180B] p-3 text-ivory shadow-inner">
-                                <PageBorderFrame pageNumber="Page 06">
-                                  <div className="flex items-baseline justify-between border-b border-gold/35 pb-2.5">
-                                    <h3 className="font-display text-xl font-bold uppercase tracking-wider text-gold-light">
-                                      Paneer &amp; Crispy Starters
-                                    </h3>
-                                    <span className="text-[10px] font-semibold uppercase tracking-widest text-emerald-300">
-                                      100% Pure Veg
-                                    </span>
-                                  </div>
-                                  <div className="mt-1">
-                                    {indoStarterItems.map((item) => (
-                                      <SingleColMenuRow
-                                        key={item.id}
-                                        item={item}
-                                      />
-                                    ))}
-                                  </div>
-
-                                  <div className="mt-6 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-4 text-center">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold-light">
-                                      Hosting a Party or Family Event?
-                                    </p>
-                                    <p className="mt-1 font-serif text-lg font-bold text-ivory">
-                                      Book via {BRAND_INFO.cateringBrandName}
-                                    </p>
-                                    <p className="mt-1 text-xs text-sandstone-light/75">
-                                      Custom 25 to 1,500+ plate pure-veg buffets
-                                      with live chaat, dosa &amp; dessert
-                                      counters.
-                                    </p>
-                                    <a
-                                      href="#party-caterers"
-                                      className="mt-3 inline-block rounded-full bg-gold-gradient px-4 py-1.5 text-[11px] font-bold text-obsidian"
-                                    >
-                                      Explore Party Packages ↓
-                                    </a>
-                                  </div>
-                                </PageBorderFrame>
-                              </div>
-                            </>
-                          )}
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-
-                    {/* Clean Bottom Book Turn Controls */}
-                    <div className="mt-3 flex items-center justify-between gap-3 px-2 py-1 text-ivory">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery("");
-                          turnToStep(bookStep - 1, true);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-full border border-gold/40 bg-[#1B0806] px-4 py-2 text-xs font-bold text-gold-light transition hover:bg-gold hover:text-obsidian"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                        {bookStep === 1 ? "Front Cover" : "Previous Spread"}
-                      </button>
-
-                      <div className="hidden sm:flex items-center gap-2 text-xs font-semibold text-sandstone-light/80">
-                        <span>
-                          Spread {Math.min(3, Math.max(1, bookStep))} of 3
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setSearchQuery("");
-                          turnToStep(bookStep + 1, true);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
-                      >
-                        {bookStep === 3 ? "Close Menu Book" : "Turn Page"}
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              {/* STATE 4: CLOSED BACK COVER ("THANK YOU") */}
-              {bookStep === 4 && !isSearching && (
-                <motion.div
-                  key="back-cover"
-                  initial={{ opacity: 0, rotateY: 24, scale: 0.94 }}
-                  animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                  exit={{ opacity: 0, rotateY: 32, scale: 0.96 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ perspective: "1800px" }}
-                  className="relative mx-auto w-full max-w-[440px]"
+                  <ChevronLeft className="h-4 w-4" />
+                  Prev
+                </button>
+                <span className="text-xs font-bold text-bronze">
+                  {mobilePageIdx + 1} / {mobilePages.length}
+                </span>
+                <button
+                  type="button"
+                  disabled={mobilePageIdx === mobilePages.length - 1}
+                  onClick={() => {
+                    setMobileDir(1);
+                    setMobilePageIdx((p) =>
+                      Math.min(mobilePages.length - 1, p + 1)
+                    );
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-obsidian px-4 py-2 text-xs font-bold text-gold-light disabled:opacity-40"
                 >
-                  <div
-                    aria-hidden
-                    className="absolute inset-y-3 -left-2.5 w-4 rounded-l-2xl border-y border-l border-bronze/40 bg-[repeating-linear-gradient(90deg,#f5e9d3_0px,#f5e9d3_2px,#d8c19d_2px,#d8c19d_3px)] shadow-md"
-                  />
-
-                  <div className="relative overflow-hidden rounded-l-[1.8rem] rounded-r-xl border-2 border-gold/75 bg-gradient-to-br from-[#4D2412] via-[#35170B] to-[#1E0B05] p-6 text-center text-ivory shadow-[0_32px_75px_rgba(28,10,8,0.5)] sm:p-8">
-                    <div className="relative border border-gold/55 p-6 space-y-5">
-                      <span className="pointer-events-none absolute left-1.5 top-1.5 h-3 w-3 border-l border-t border-gold/80" />
-                      <span className="pointer-events-none absolute right-1.5 top-1.5 h-3 w-3 border-r border-t border-gold/80" />
-                      <span className="pointer-events-none absolute bottom-1.5 left-1.5 h-3 w-3 border-b border-l border-gold/80" />
-                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 h-3 w-3 border-b border-r border-gold/80" />
-
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-gold/50 bg-gold/15 text-gold-light">
-                        <HeartHandshake className="h-6 w-6" />
-                      </div>
-
-                      <div>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light">
-                          Dhanyawad • Thank You
-                        </p>
-                        <h3 className="mt-1 font-display text-3xl font-bold text-ivory">
-                          Thank You For Visiting
-                        </h3>
-                        <p className="mt-1 font-serif text-base italic text-gold-light">
-                          {BRAND_INFO.name} • {BRAND_INFO.cateringBrandName}
-                        </p>
-                      </div>
-
-                      <div className="mx-auto h-[1px] w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
-
-                      <p className="text-xs leading-relaxed text-sandstone-light/80">
-                        Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir,
-                        Nagpur – 440034
-                        <br />
-                        WhatsApp &amp; Orders: {BRAND_INFO.primaryPhone}
-                      </p>
-
-                      <div className="flex flex-col gap-2.5 pt-1">
-                        <a
-                          href="#party-caterers"
-                          className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-3 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
-                        >
-                          Explore Party Catering
-                          <ArrowDown className="h-4 w-4" />
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => turnToStep(1, true)}
-                          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-gold/45 bg-obsidian/70 px-5 py-2.5 text-xs font-semibold text-gold-light transition hover:border-gold"
-                        >
-                          <RotateCcw className="h-3.5 w-3.5" />
-                          Reopen Menu Book
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  Next Page
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
