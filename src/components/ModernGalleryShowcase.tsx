@@ -75,11 +75,17 @@ export function ModernGalleryShowcase({
                 Culinary Moments
               </span>
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-sandstone-light/75 sm:text-base">
-              A live auto-scrolling architectural showcase of our Sarvashree
-              Nagar Daily Mega Kitchen, heritage wall mural, and grand royal
-              banquets.
-            </p>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold text-sandstone-light/85">
+              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
+                Sarvashree Nagar Kitchen
+              </span>
+              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
+                Signature Platters
+              </span>
+              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
+                1,500+ Plate Banquets
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

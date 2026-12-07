@@ -147,21 +147,11 @@ export function PartyEventsSection() {
                   </span>{" "}
                   — Parties &amp; Events
                 </h2>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ivory/55">
-                  Dedicated Sub-Brand for Celebrations, House Parties &amp;
-                  Grand Events
+                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-ivory/65">
+                  Birthdays • Corporate • House Poojas • Weddings (25–1,500+ Plates)
                 </p>
               </div>
             </div>
-
-            <p className="max-w-2xl text-sm leading-relaxed text-ivory/75 sm:text-base">
-              Ordering for a birthday, house party, pooja, corporate meet, or
-              wedding? Book exclusively through{" "}
-              <strong className="text-gold-light">
-                {BRAND_INFO.cateringBrandName}
-              </strong>{" "}
-              for effortless 25-to-1,500+ plate pure-veg hospitality.
-            </p>
           </div>
 
           <a
@@ -196,14 +186,11 @@ export function PartyEventsSection() {
                   <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-emerald-400">
                     {format.guestRange}
                   </p>
-                  <h3 className="mt-1 font-serif text-2xl font-bold text-ivory">
+                  <h3 className="mt-1 font-serif text-xl sm:text-2xl font-bold text-ivory">
                     {format.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-ivory/65">
-                    {format.description}
-                  </p>
 
-                  <div className="mt-4 border-y border-gold/15 py-3">
+                  <div className="mt-3 border-y border-gold/15 py-2.5">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-ivory/50">
                       Starts From
                     </span>
@@ -217,8 +204,8 @@ export function PartyEventsSection() {
                     </div>
                   </div>
 
-                  <ul className="mt-4 space-y-1.5 text-xs text-ivory/80">
-                    {format.highlights.map((h) => (
+                  <ul className="mt-3 space-y-1 text-xs text-ivory/80">
+                    {format.highlights.slice(0, 2).map((h) => (
                       <li key={h} className="flex items-start gap-2">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-saffron" />
                         <span>{h}</span>

@@ -259,10 +259,8 @@ export function VirtualThali3DShowcase() {
             </span>
           </h2>
 
-          <p className="text-sm leading-relaxed text-ivory/75 sm:text-base">
-            Watch our signature dishes spring alive from the brass platter as
-            you scroll — freshly cooked in pure sunflower oil &amp; MP Sharbati
-            chakki atta.
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ivory/70">
+            Tap any course to inspect • Pure Sunflower Oil &amp; Chakki Atta
           </p>
 
           {/* Interactive Ingredient Pills */}

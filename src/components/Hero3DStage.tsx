@@ -201,14 +201,17 @@ export function Hero3DStage() {
             &amp; Royal Catering.
           </h1>
 
-          <p className="hero-editorial-in max-w-lg text-sm leading-relaxed text-ivory/80 sm:text-lg">
-            Crafted fresh every morning in Sarvashree Nagar with{" "}
-            <span className="text-ivory font-semibold">Pure Sunflower Oil</span>{" "}
-            and{" "}
-            <span className="text-ivory font-semibold">Fresh Chakki Atta</span>.
-            Homestyle ₹{kitchenSettings.standardThaliPrice} Tiffins, PG Plans,
-            and Grand 1,000+ Plate Celebrations.
-          </p>
+          <div className="hero-editorial-in flex flex-wrap gap-2 text-xs font-semibold">
+            <span className="rounded-full border border-gold/35 bg-obsidian-card px-3 py-1 text-gold-light">
+              ₹{kitchenSettings.standardThaliPrice} Daily Tiffin
+            </span>
+            <span className="rounded-full border border-emerald-400/35 bg-emerald-herb/20 px-3 py-1 text-emerald-300">
+              Pure Sunflower Oil &amp; Chakki Atta
+            </span>
+            <span className="rounded-full border border-saffron/35 bg-saffron/15 px-3 py-1 text-saffron-light">
+              25 – 1,500+ Plate Catering
+            </span>
+          </div>
 
           {/* Clean Hairline Today's Special Banner */}
           <div className="hero-editorial-in border-l-2 border-gold pl-4 py-1">

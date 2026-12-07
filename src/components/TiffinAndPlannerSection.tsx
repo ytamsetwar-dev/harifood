@@ -114,11 +114,17 @@ export function TiffinAndPlannerSection() {
               Ghar Ka Khana,{" "}
               <span className="gold-text-gradient italic">Delivered Hot.</span>
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-ivory/70 sm:text-base">
-              Designed for Nagpur students, PG hostels, families &amp; corporate
-              teams. Try our ₹{kitchenSettings.trialThaliPrice} trial meal
-              before subscribing.
-            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
+              <span className="rounded-full border border-gold/30 bg-obsidian-card px-3 py-1 text-gold-light">
+                PG &amp; Hostel Monthly Plans
+              </span>
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-herb/20 px-3 py-1 text-emerald-300">
+                ₹{kitchenSettings.trialThaliPrice} 1st Trial Meal
+              </span>
+              <span className="rounded-full border border-ivory/15 bg-obsidian-card px-3 py-1 text-ivory/80">
+                1-Tap Meal Pause
+              </span>
+            </div>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-herb/20 px-4 py-2 text-xs font-semibold text-emerald-300">
             <Sparkles className="h-3.5 w-3.5" />
@@ -532,11 +538,8 @@ export function TiffinAndPlannerSection() {
                   <p className="mt-1 text-[11px] font-semibold text-saffron-light">
                     {box.badge}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ivory/65">
-                    {box.description}
-                  </p>
                   <ul className="mt-3 space-y-1">
-                    {box.highlights.map((h) => (
+                    {box.highlights.slice(0, 2).map((h) => (
                       <li
                         key={h}
                         className="flex items-center gap-1.5 text-[11px] text-ivory/80"

@@ -12,7 +12,10 @@ import {
   Clock,
   Crown,
   FileDown,
+  Flame,
+  LayoutGrid,
   MapPin,
+  PackageCheck,
   RotateCcw,
   Sparkles,
   Users,
@@ -38,6 +41,94 @@ const EVENT_TYPES = [
   "Birthday Party",
   "Corporate / Govt Meeting",
   "Small Get-Together",
+];
+
+interface LiveBuffetStall {
+  id: string;
+  station: string;
+  label: string;
+  sub: string;
+  addonPerPlate: number;
+  staffCount: number;
+  sqft: number;
+  core?: boolean;
+}
+
+const BUFFET_FLOOR_STALLS: LiveBuffetStall[] = [
+  {
+    id: "welcome-bar",
+    station: "Zone 01 • Entry",
+    label: "Welcome Drink & Soup Bar",
+    sub: "Blue Lagoon / Mint Mojito + Sweet Corn",
+    addonPerPlate: 0,
+    staffCount: 2,
+    sqft: 55,
+    core: true,
+  },
+  {
+    id: "live-chaat",
+    station: "Zone 02 • Live Crowd",
+    label: "Live Chaat & Pani Puri",
+    sub: "Dahi Puri, Tikki Chaat & Mint Water",
+    addonPerPlate: 28,
+    staffCount: 2,
+    sqft: 70,
+  },
+  {
+    id: "live-dosa",
+    station: "Zone 03 • Hot Tawa",
+    label: "Live Benne & Masala Dosa",
+    sub: "Crisp butter dosa live on iron tawa",
+    addonPerPlate: 32,
+    staffCount: 2,
+    sqft: 65,
+  },
+  {
+    id: "chafing-main",
+    station: "Zone 04 • Center Stage",
+    label: "Royal Hammered-Brass Main Line",
+    sub: "Paneer, Veg, Dal Makhani, Pulao & Bar",
+    addonPerPlate: 0,
+    staffCount: 5,
+    sqft: 180,
+    core: true,
+  },
+  {
+    id: "live-roti",
+    station: "Zone 05 • Hot Breads",
+    label: "Live Chakki Fulka & Tandoor",
+    sub: "Piping hot butter fulkas & baby naan",
+    addonPerPlate: 0,
+    staffCount: 2,
+    sqft: 65,
+    core: true,
+  },
+  {
+    id: "dessert-paan",
+    station: "Zone 06 • Grand Finale",
+    label: "Hot Gulab Jamun & Paan Bar",
+    sub: "Kesar Gulab Jamun + Ice Cream / Banarasi Paan",
+    addonPerPlate: 24,
+    staffCount: 2,
+    sqft: 60,
+  },
+];
+
+const TASTING_BOX_DISHES = [
+  "Shahi Paneer Gravy",
+  "Dal Makhani",
+  "Paneer Tikka / Crispy Veg",
+  "Benne Masala Dosa",
+  "Saffron Jeera Pulao",
+  "4 Butter Chakki Fulkas",
+  "Hot Kesar Gulab Jamun",
+  "Dry Veg Seasonal",
+];
+
+const TASTING_SLOTS = [
+  "This Saturday • 1 PM",
+  "This Saturday • 7:30 PM",
+  "This Sunday • 1 PM",
 ];
 
 function estimateCateringBudget(tier: CateringTierId, plates: number): number {
@@ -86,15 +177,15 @@ function PackageTierCard({
   pkg: CateringPackage;
   onSelectInCalculator: (tier: CateringTierId) => void;
 }) {
-  const [expanded, setExpanded] = useState(pkg.id === "standard");
+  const [expanded, setExpanded] = useState(false);
   const isPlatinum = pkg.id === "platinum";
 
   return (
     <Tilt3DCard
       maxTilt={6}
-      className={`gold-shimmer-border flex flex-col justify-between rounded-3xl p-6 transition-all duration-500 hover:-translate-y-2 ${
+      className={`gold-shimmer-border flex flex-col justify-between rounded-3xl p-5 sm:p-6 transition-all duration-300 hover:-translate-y-1.5 ${
         isPlatinum
-          ? "relative bg-gradient-to-b from-[#3E130D] via-[#270B08] to-[#1A0705] shadow-gold lg:-translate-y-3"
+          ? "relative bg-gradient-to-b from-[#3E130D] via-[#270B08] to-[#1A0705] shadow-gold lg:-translate-y-2"
           : "bg-[#260B08]"
       }`}
     >
@@ -107,7 +198,7 @@ function PackageTierCard({
                 : "border border-gold/35 bg-gold/10 text-gold-light"
             }`}
           >
-            <Crown className={`h-3 w-3 ${isPlatinum ? "animate-pulse" : ""}`} />
+            <Crown className="h-3 w-3" />
             {pkg.tierBadge}
           </span>
           <span className="text-[11px] font-semibold text-emerald-400">
@@ -115,15 +206,15 @@ function PackageTierCard({
           </span>
         </div>
 
-        <h3 className="mt-4 font-display text-2xl font-bold text-ivory sm:text-3xl">
+        <h3 className="mt-3.5 font-display text-2xl font-bold text-ivory sm:text-3xl">
           {pkg.name}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-ivory/65">
+        <p className="mt-0.5 text-xs text-ivory/65 line-clamp-1">
           {pkg.tagline}
         </p>
 
         {/* Exact Brochure 500 / 700 / 1000 Plate Pricing */}
-        <div className="mt-5 grid grid-cols-3 gap-2 rounded-2xl border border-gold/25 bg-[#1B0705] p-3 text-center">
+        <div className="mt-4 grid grid-cols-3 gap-2 rounded-2xl border border-gold/25 bg-[#1B0705] p-3 text-center">
           <div>
             <span className="block text-[10px] font-semibold uppercase text-ivory/55">
               500 Plates
@@ -150,51 +241,60 @@ function PackageTierCard({
           </div>
         </div>
 
-        {/* Dish Categories */}
-        <div className="mt-5 space-y-2.5">
-          {(expanded ? pkg.categories : pkg.categories.slice(0, 5)).map(
-            (cat) => (
+        {/* Scannable Visual Category Tags */}
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {pkg.categories.map((cat) => (
+            <span
+              key={cat.title}
+              className="rounded-full border border-gold/20 bg-[#1D0806] px-2.5 py-1 text-[10.5px] font-semibold text-ivory/80"
+            >
+              {cat.title}
+            </span>
+          ))}
+        </div>
+
+        {expanded && (
+          <div className="mt-3 max-h-52 space-y-2 overflow-y-auto pr-1">
+            {pkg.categories.map((cat) => (
               <div
                 key={cat.title}
-                className="rounded-xl border border-gold/15 bg-[#1D0806]/85 px-3 py-2"
+                className="rounded-xl border border-gold/15 bg-[#1D0806]/90 px-3 py-2"
               >
-                <p className="text-[11px] font-bold uppercase tracking-wider text-gold-light">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-gold-light">
                   {cat.title}
                 </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-ivory/80">
+                <p className="mt-0.5 text-[11px] leading-snug text-ivory/75">
                   {cat.items}
                 </p>
               </div>
-            )
-          )}
-        </div>
-
-        {pkg.categories.length > 5 && (
-          <button
-            type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-light hover:underline"
-          >
-            {expanded ? (
-              <>
-                Show fewer categories <ChevronUp className="h-3.5 w-3.5" />
-              </>
-            ) : (
-              <>
-                View all {pkg.categories.length} menu categories{" "}
-                <ChevronDown className="h-3.5 w-3.5" />
-              </>
-            )}
-          </button>
+            ))}
+          </div>
         )}
+
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-light hover:underline"
+        >
+          {expanded ? (
+            <>
+              Hide full dish list <ChevronUp className="h-3.5 w-3.5" />
+            </>
+          ) : (
+            <>
+              Peek {pkg.categories.length} menu courses{" "}
+              <ChevronDown className="h-3.5 w-3.5" />
+            </>
+          )}
+        </button>
       </div>
 
       <button
         type="button"
         onClick={() => onSelectInCalculator(pkg.id)}
-        className="mt-6 w-full rounded-xl bg-gold-gradient py-3 text-xs font-bold text-obsidian shadow-gold transition hover:brightness-110"
+        className="mt-5 w-full rounded-xl bg-gold-gradient py-3 text-xs font-bold text-obsidian shadow-gold transition hover:brightness-110"
       >
-        Customize {pkg.name} &amp; Download PDF ↓
+        Customize &amp; Design Buffet ↓
       </button>
     </Tilt3DCard>
   );
@@ -208,8 +308,29 @@ export function CateringSection() {
   const [eventDate, setEventDate] = useState<string>("");
   const [customerName, setCustomerName] = useState<string>("");
   const [venueArea, setVenueArea] = useState<string>("Dighori / Sarvashree Nagar, Nagpur");
-  const [showDishCustomizer, setShowDishCustomizer] = useState<boolean>(true);
+  const [showDishCustomizer, setShowDishCustomizer] = useState<boolean>(false);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState<boolean>(false);
+
+  // Interactive Buffet & Live Stall Floor Visualizer State
+  const [activeStalls, setActiveStalls] = useState<string[]>([
+    "welcome-bar",
+    "live-chaat",
+    "chafing-main",
+    "live-roti",
+    "dessert-paan",
+  ]);
+
+  // Royal Tasting Box (₹399 — Adjusted 100% on Booking) State
+  const [tastingPicks, setTastingPicks] = useState<string[]>([
+    "Shahi Paneer Gravy",
+    "Dal Makhani",
+    "Paneer Tikka / Crispy Veg",
+    "Saffron Jeera Pulao",
+    "4 Butter Chakki Fulkas",
+    "Hot Kesar Gulab Jamun",
+  ]);
+  const [tastingSlot, setTastingSlot] = useState<string>(TASTING_SLOTS[0]);
+  const [tastingName, setTastingName] = useState<string>("");
 
   const [selectedDishMap, setSelectedDishMap] = useState<
     Record<string, Set<string>>
@@ -219,10 +340,65 @@ export function CateringSection() {
     setSelectedDishMap(buildInitialSelections(tier));
   }, [tier]);
 
+  const stallAddonsTotal = useMemo(() => {
+    const extraPerPlate = BUFFET_FLOOR_STALLS.filter(
+      (s) => !s.core && activeStalls.includes(s.id)
+    ).reduce((acc, s) => acc + s.addonPerPlate, 0);
+    return extraPerPlate * plates;
+  }, [activeStalls, plates]);
+
   const estimatedBudget = useMemo(
-    () => estimateCateringBudget(tier, plates),
-    [tier, plates]
+    () => estimateCateringBudget(tier, plates) + stallAddonsTotal,
+    [tier, plates, stallAddonsTotal]
   );
+
+  const floorMetrics = useMemo(() => {
+    const selectedObjects = BUFFET_FLOOR_STALLS.filter((s) =>
+      activeStalls.includes(s.id)
+    );
+    const counters = selectedObjects.length;
+    const staff =
+      selectedObjects.reduce((a, b) => a + b.staffCount, 0) +
+      Math.max(2, Math.floor(plates / 120));
+    const sqft =
+      selectedObjects.reduce((a, b) => a + b.sqft, 0) +
+      Math.round(plates * 1.15);
+    const freeBufferPlates = plates >= 500 ? Math.round(plates * 0.1) : 0;
+    return { counters, staff, sqft, freeBufferPlates };
+  }, [activeStalls, plates]);
+
+  const toggleStall = (stall: LiveBuffetStall) => {
+    if (stall.core) return;
+    setActiveStalls((prev) =>
+      prev.includes(stall.id)
+        ? prev.filter((id) => id !== stall.id)
+        : [...prev, stall.id]
+    );
+  };
+
+  const toggleTastingDish = (dish: string) => {
+    setTastingPicks((prev) => {
+      if (prev.includes(dish)) {
+        return prev.length > 2 ? prev.filter((d) => d !== dish) : prev;
+      }
+      if (prev.length >= 6) {
+        return [...prev.slice(1), dish];
+      }
+      return [...prev, dish];
+    });
+  };
+
+  const handleBookTastingBox = () => {
+    void dispatchWhatsAppLead({
+      leadType: "catering",
+      customerName: tastingName.trim() || undefined,
+      zone: selectedZone,
+      estimatedValue: 399,
+      details: `Royal Tasting Box ₹399 • ${tastingSlot} • ${tastingPicks.join(", ")}`,
+      source: "royal_tasting_box_funnel",
+      message: `Namaste *${BRAND_INFO.cateringBrandName}* / Nikhil Sir! 🙏\nI want to book the *₹399 Royal Tasting Box at Home* (100% Adjustable on Final Event Booking):\n• *Guest:* ${tastingName.trim() || "Family Host"}\n• *Slot:* ${tastingSlot}\n• *Zone:* ${selectedZone}, Nagpur\n• *Est. Future Event:* ${plates} Plates (${tierLabel})\n• *Selected 6 Sample Dishes:* ${tastingPicks.join(", ")}\n\nPlease confirm dispatch timing!`,
+    });
+  };
 
   const hasBufferBonus = plates >= 500;
 
@@ -326,8 +502,14 @@ export function CateringSection() {
 
   const handleSendCateringQuote = () => {
     const bufferNote = hasBufferBonus
-      ? "10% complimentary extra food buffer eligible (500+ plates)"
+      ? `10% complimentary extra food buffer (+${floorMetrics.freeBufferPlates} plates free)`
       : "Standard custom batch preparation";
+
+    const chosenStallNames = BUFFET_FLOOR_STALLS.filter((s) =>
+      activeStalls.includes(s.id)
+    )
+      .map((s) => s.label)
+      .join(", ");
 
     const menuSummary = selectedCategories
       .slice(0, 8)
@@ -344,9 +526,9 @@ export function CateringSection() {
       customerName: customerName || undefined,
       zone: venueArea || selectedZone,
       estimatedValue: estimatedBudget,
-      details: `${tierLabel} • ${plates} Plates • ${totalSelectedDishes} Dishes • ${eventType}${eventDate ? ` • ${eventDate}` : ""}`,
+      details: `${tierLabel} • ${plates} Plates • ${floorMetrics.counters} Live Counters • ${eventType}`,
       source: "catering_custom_menu_builder",
-      message: `Namaste *${BRAND_INFO.cateringBrandName}* (${BRAND_INFO.name}) / Nikhil Sir! 🙏\nI built a Custom Catering Menu Proposal:\n• *Client:* ${customerName || "Guest"}\n• *Event:* ${eventType}\n• *Package:* ${tierLabel}\n• *Guest Count:* ${plates} Plates\n• *Date:* ${eventDate || "To be finalized"} (${dateStatus?.label || "Check availability"})\n• *Venue / Area:* ${venueArea || selectedZone}\n• *Estimated Total:* ${formatINR(estimatedBudget)}\n• *Selected Dishes (${totalSelectedDishes}):*\n${menuSummary}${extraCatNote}\n\n• *Note:* ${bufferNote}\nPlease confirm tasting & booking slot.`,
+      message: `Namaste *${BRAND_INFO.cateringBrandName}* (${BRAND_INFO.name}) / Nikhil Sir! 🙏\nI designed a Live Buffet & Menu Proposal:\n• *Client:* ${customerName || "Guest"}\n• *Event:* ${eventType}\n• *Package:* ${tierLabel}\n• *Guest Count:* ${plates} Plates\n• *Live Stalls (${floorMetrics.counters}):* ${chosenStallNames}\n• *Floor Need:* ~${floorMetrics.sqft} sq.ft (${floorMetrics.staff} Uniformed Staff)\n• *Date:* ${eventDate || "To be finalized"} (${dateStatus?.label || "Check availability"})\n• *Venue / Area:* ${venueArea || selectedZone}\n• *Estimated Total:* ${formatINR(estimatedBudget)}\n• *Selected Dishes (${totalSelectedDishes}):*\n${menuSummary}${extraCatNote}\n\n• *Bonus:* ${bufferNote}\nPlease confirm tasting & booking slot.`,
     });
   };
 
@@ -361,20 +543,25 @@ export function CateringSection() {
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7 space-y-3">
             <p className="text-xs font-bold uppercase tracking-[0.25em] text-terracotta">
-              {BRAND_INFO.cateringBrandName} • Grand Weddings &amp; Banquets
+              {BRAND_INFO.cateringBrandName} • Nagpur Events
             </p>
             <h2 className="font-display text-3xl font-bold text-bronze sm:text-4xl lg:text-5xl">
-              Royal Catering Packages{" "}
+              Royal Catering{" "}
               <span className="text-terracotta italic font-semibold">
-                (25 to 1,500+ Plates)
+                (25 – 1,500+ Plates)
               </span>
             </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-bronze/80 sm:text-base">
-              Complete turnkey pure-vegetarian hospitality managed personally by{" "}
-              <strong className="text-terracotta">Nikhil Yerguntwar</strong>{" "}
-              with custom dish selection, live date check &amp; instant branded
-              PDF quotation.
-            </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-xs font-bold text-bronze">
+              <span className="rounded-full bg-white/75 px-3 py-1 border border-bronze/20">
+                100% Pure Veg
+              </span>
+              <span className="rounded-full bg-white/75 px-3 py-1 border border-bronze/20">
+                +10% Extra Food Free (500+ Plates)
+              </span>
+              <span className="rounded-full bg-terracotta px-3 py-1 text-ivory">
+                Managed by {BRAND_INFO.managingDirector}
+              </span>
+            </div>
           </div>
 
           <div className="lg:col-span-5">
@@ -410,6 +597,215 @@ export function CateringSection() {
               onSelectInCalculator={handleSelectFromCard}
             />
           ))}
+        </div>
+
+        {/* UNIQUE NAGPUR FEATURE: Interactive Buffet & Live Stall Visualizer + ₹399 Royal Tasting Box Funnel */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Interactive Buffet & Live Stall Floor Visualizer */}
+          <div
+            id="catering-visualizer"
+            className="lg:col-span-7 rounded-[2rem] border border-gold/45 bg-gradient-to-br from-[#2B0C08] to-[#170604] p-5 sm:p-7 text-ivory shadow-obsidian"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/20 pb-3.5">
+              <div>
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-saffron-light">
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  First in Nagpur • Live Floor Blueprint
+                </span>
+                <h3 className="mt-0.5 font-display text-2xl font-bold text-ivory">
+                  Interactive Buffet &amp; Stall Designer
+                </h3>
+              </div>
+              <span className="rounded-full border border-gold/45 bg-gold/15 px-3 py-1 text-xs font-bold text-gold-light">
+                {plates} Guests Active
+              </span>
+            </div>
+
+            {/* Live Venue Telemetry */}
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              <div className="rounded-xl border border-gold/20 bg-obsidian/80 p-3">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-ivory/50">
+                  Live Counters
+                </p>
+                <p className="mt-0.5 font-display text-xl font-bold text-gold-light">
+                  {floorMetrics.counters} Stalls
+                </p>
+              </div>
+              <div className="rounded-xl border border-gold/20 bg-obsidian/80 p-3">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-ivory/50">
+                  Service Staff
+                </p>
+                <p className="mt-0.5 font-display text-xl font-bold text-ivory">
+                  {floorMetrics.staff} Crew
+                </p>
+              </div>
+              <div className="rounded-xl border border-gold/20 bg-obsidian/80 p-3">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-ivory/50">
+                  Venue Space
+                </p>
+                <p className="mt-0.5 font-display text-xl font-bold text-saffron-light">
+                  ~{floorMetrics.sqft} sq.ft
+                </p>
+              </div>
+              <div className="rounded-xl border border-emerald-400/30 bg-emerald-herb/20 p-3">
+                <p className="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
+                  Free Buffer
+                </p>
+                <p className="mt-0.5 font-display text-xl font-bold text-emerald-200">
+                  {floorMetrics.freeBufferPlates > 0
+                    ? `+${floorMetrics.freeBufferPlates} Plates`
+                    : "At 500+"}
+                </p>
+              </div>
+            </div>
+
+            {/* Clickable 6-Zone Counter Grid */}
+            <p className="mt-4 text-[11px] font-semibold text-sandstone-light/80">
+              Tap optional live counters below to add/swap on your wedding/event setup:
+            </p>
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {BUFFET_FLOOR_STALLS.map((stall) => {
+                const isActive = activeStalls.includes(stall.id);
+                return (
+                  <button
+                    key={stall.id}
+                    type="button"
+                    onClick={() => toggleStall(stall)}
+                    className={`group flex items-start justify-between gap-2 rounded-2xl border p-3.5 text-left transition ${
+                      isActive
+                        ? "border-gold bg-gradient-to-br from-gold/20 to-[#200906] shadow-[0_8px_24px_rgba(200,157,84,0.16)]"
+                        : "border-ivory/10 bg-obsidian/55 opacity-60 hover:opacity-100 hover:border-gold/40"
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <span className="text-[9.5px] font-bold uppercase tracking-widest text-saffron-light">
+                        {stall.station}
+                      </span>
+                      <p className="mt-0.5 font-serif text-base font-bold text-ivory">
+                        {stall.label}
+                      </p>
+                      <p className="text-[10.5px] text-sandstone-light/70 line-clamp-1">
+                        {stall.sub}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-1 shrink-0">
+                      <span
+                        className={`flex h-5 w-5 items-center justify-center rounded-full border ${
+                          isActive
+                            ? "border-gold bg-gold text-obsidian"
+                            : "border-ivory/30"
+                        }`}
+                      >
+                        {isActive && <Check className="h-3 w-3" />}
+                      </span>
+                      <span className="text-[9.5px] font-bold text-gold-light">
+                        {stall.core
+                          ? "Included"
+                          : stall.addonPerPlate > 0
+                            ? `+₹${stall.addonPerPlate}/pl`
+                            : "Live"}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Book ₹399 Royal Tasting Box at Home Funnel */}
+          <div
+            id="tasting-box"
+            className="lg:col-span-5 flex flex-col justify-between rounded-[2rem] border-2 border-gold/55 bg-gradient-to-b from-[#3A140C] via-[#220A06] to-[#160504] p-5 sm:p-7 text-ivory shadow-gold"
+          >
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-herb/25 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300 border border-emerald-400/35">
+                    <Flame className="h-3 w-3" />
+                    Taste Before Booking
+                  </span>
+                  <h3 className="mt-2 font-display text-2xl font-bold text-ivory sm:text-3xl">
+                    Royal Tasting Box
+                  </h3>
+                </div>
+                <div className="text-right shrink-0">
+                  <span className="block font-display text-3xl font-bold text-gold-light">
+                    ₹399
+                  </span>
+                  <span className="block text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
+                    100% Adjustable*
+                  </span>
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-gold/25 bg-obsidian/70 px-3 py-2 text-[11px] font-semibold text-sandstone-light">
+                Pick any <strong className="text-gold-light">6 sample dishes</strong> delivered hot to your home — ₹399 adjusted in final event bill!
+              </div>
+
+              {/* 6-Dish Selector Pills */}
+              <div className="flex flex-wrap gap-1.5">
+                {TASTING_BOX_DISHES.map((dish) => {
+                  const picked = tastingPicks.includes(dish);
+                  return (
+                    <button
+                      key={dish}
+                      type="button"
+                      onClick={() => toggleTastingDish(dish)}
+                      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                        picked
+                          ? "border-gold bg-gold text-obsidian shadow-sm"
+                          : "border-ivory/15 bg-obsidian text-ivory/75 hover:border-gold/50"
+                      }`}
+                    >
+                      {picked && <Check className="h-3 w-3" />}
+                      {dish}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Slot & Name */}
+              <div className="space-y-2">
+                <span className="block text-[10px] font-bold uppercase tracking-wider text-ivory/60">
+                  Select Tasting Slot ({tastingPicks.length}/6 picked)
+                </span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {TASTING_SLOTS.map((slot) => (
+                    <button
+                      key={slot}
+                      type="button"
+                      onClick={() => setTastingSlot(slot)}
+                      className={`rounded-xl border px-2 py-2 text-[10px] font-bold transition ${
+                        tastingSlot === slot
+                          ? "border-saffron bg-saffron/20 text-ivory"
+                          : "border-ivory/12 bg-obsidian text-ivory/65"
+                      }`}
+                    >
+                      {slot}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <input
+                type="text"
+                value={tastingName}
+                onChange={(e) => setTastingName(e.target.value)}
+                placeholder="Your Name / Family Event (Optional)"
+                className="w-full rounded-xl border border-ivory/15 bg-obsidian px-3 py-2 text-xs text-ivory placeholder:text-ivory/35 focus:border-gold focus:outline-none"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleBookTastingBox}
+              className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient py-3.5 text-xs font-bold text-obsidian shadow-gold transition hover:scale-[1.01]"
+            >
+              <PackageCheck className="h-4 w-4" />
+              Book ₹399 Royal Tasting Box →
+            </button>
+          </div>
         </div>
 
         {/* Interactive Build Your Catering Menu & Branded PDF Proposal Builder */}
@@ -788,19 +1184,15 @@ export function CateringSection() {
                   </div>
                 )}
 
-                <div className="space-y-2 border-t border-dashed border-gold/20 pt-3 text-xs text-ivory/70">
-                  <p className="font-bold uppercase tracking-wider text-ivory/90">
-                    Official Terms
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
-                    50% advance at booking; full balance prior to event start.
-                  </p>
-                  <p className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
-                    10% complimentary extra food buffer on 500 / 1000 plate
-                    orders.
-                  </p>
+                <div className="flex flex-wrap gap-2 border-t border-dashed border-gold/20 pt-3 text-[11px] font-semibold text-ivory/75">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-obsidian px-2.5 py-1 border border-gold/20">
+                    <CheckCircle2 className="h-3 w-3 text-gold" />
+                    50% Booking Advance
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-obsidian px-2.5 py-1 border border-gold/20">
+                    <CheckCircle2 className="h-3 w-3 text-gold" />
+                    +10% Buffer Free (500+)
+                  </span>
                 </div>
               </div>
 

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import {
   ArrowDown,
   BookOpen,
+  Bookmark,
   ChevronLeft,
   ChevronRight,
   HeartHandshake,
@@ -14,6 +15,8 @@ import {
   RotateCcw,
   Search,
   Sparkles,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { ALA_CARTE_MENU, AlaCarteItem, BRAND_INFO } from "@/data/menuData";
 import { useStore } from "@/context/StoreContext";
@@ -23,6 +26,81 @@ import {
   HeritageFrieze,
 } from "@/components/HeritageFrieze";
 import { formatINR } from "@/lib/whatsapp";
+import { playPaperTurnSound, unlockPaperAudio } from "@/lib/paperSound";
+
+type BookmarkId =
+  | "all"
+  | "chef"
+  | "under100"
+  | "south"
+  | "fastfood"
+  | "chinese";
+
+const SILK_BOOKMARKS: {
+  id: BookmarkId;
+  label: string;
+  ribbonClass: string;
+  desktopStep: number;
+  mobileIdx: number;
+}[] = [
+  {
+    id: "all",
+    label: "Full Menu",
+    ribbonClass: "bg-[#3A190C] border-gold/40 text-gold-light",
+    desktopStep: 1,
+    mobileIdx: 2,
+  },
+  {
+    id: "chef",
+    label: "Chef's Best",
+    ribbonClass: "bg-[#8A2312] border-gold text-[#FAF1E4]",
+    desktopStep: 1,
+    mobileIdx: 3,
+  },
+  {
+    id: "under100",
+    label: "Under ₹100",
+    ribbonClass: "bg-[#1E6B43] border-emerald-300/70 text-ivory",
+    desktopStep: 1,
+    mobileIdx: 2,
+  },
+  {
+    id: "south",
+    label: "South Indian",
+    ribbonClass: "bg-[#A86A1A] border-gold-light text-obsidian",
+    desktopStep: 1,
+    mobileIdx: 2,
+  },
+  {
+    id: "fastfood",
+    label: "Pizza & Pasta",
+    ribbonClass: "bg-[#6E1A14] border-gold/80 text-ivory",
+    desktopStep: 2,
+    mobileIdx: 4,
+  },
+  {
+    id: "chinese",
+    label: "Indo-Chinese",
+    ribbonClass: "bg-[#4B110E] border-saffron text-saffron-light",
+    desktopStep: 3,
+    mobileIdx: 6,
+  },
+];
+
+function getBookmarkMatch(
+  item: AlaCarteItem,
+  bookmark: BookmarkId
+): "match" | "dim" | "neutral" {
+  if (bookmark === "all") return "neutral";
+  const minPrice = Math.min(...item.variants.map((v) => v.price));
+  const hit =
+    (bookmark === "chef" && Boolean(item.bestseller)) ||
+    (bookmark === "under100" && minPrice <= 100) ||
+    (bookmark === "south" && item.category === "south-indian") ||
+    (bookmark === "fastfood" && item.category === "pizza-fastfood") ||
+    (bookmark === "chinese" && item.category === "indo-chinese");
+  return hit ? "match" : "dim";
+}
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,19 +141,28 @@ const INDO_STARTER_IDS = new Set([
 function SingleColMenuRow({
   item,
   compact = false,
+  highlightState = "neutral",
 }: {
   item: AlaCarteItem;
   compact?: boolean;
+  highlightState?: "match" | "dim" | "neutral";
 }) {
   const { addToCart } = useStore();
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
   const activeVariant = item.variants[selectedVariantIdx] ?? item.variants[0];
 
+  const stateClasses =
+    highlightState === "match"
+      ? "border-l-2 border-l-gold bg-gold/15 px-2 -mx-1 rounded-r-lg shadow-[inset_0_0_18px_rgba(200,157,84,0.12)]"
+      : highlightState === "dim"
+        ? "opacity-45"
+        : "";
+
   return (
     <div
-      className={`group border-b border-gold/15 last:border-b-0 ${
+      className={`group border-b border-gold/15 last:border-b-0 transition-opacity duration-200 ${
         compact ? "py-1 sm:py-1.5" : "py-1.5"
-      }`}
+      } ${stateClasses}`}
     >
       <div className="flex items-baseline justify-between gap-2">
         <div className="flex items-center gap-1.5 min-w-0">
@@ -355,6 +442,21 @@ export function AlaCarteMenuSection() {
   } | null>(null);
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [activeBookmark, setActiveBookmark] = useState<BookmarkId>("all");
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const soundEnabledRef = useRef<boolean>(true);
+  soundEnabledRef.current = soundEnabled;
+
+  // Interactive Corner-Drag Curl State
+  const [desktopDrag, setDesktopDrag] = useState<{
+    dir: 1 | -1;
+    progress: number;
+  } | null>(null);
+  const [mobileDrag, setMobileDrag] = useState<{
+    dir: 1 | -1;
+    progress: number;
+  } | null>(null);
+
   const manualLockUntil = useRef<number>(0);
   const mobileManualLockUntil = useRef<number>(0);
   const flipTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -363,11 +465,18 @@ export function AlaCarteMenuSection() {
   const mobileActiveIdxRef = useRef<number>(0);
   const turnSeqRef = useRef<number>(0);
 
+  const playFlipIfEnabled = (dir: 1 | -1) => {
+    if (soundEnabledRef.current) {
+      playPaperTurnSound(dir);
+    }
+  };
+
   const triggerStepTurn = (next: number, isManual = true) => {
     const clamped = Math.max(0, Math.min(4, next));
     if (clamped === desktopActiveStepRef.current) return;
 
     if (isManual) {
+      unlockPaperAudio();
       manualLockUntil.current = Date.now() + 1200;
     }
 
@@ -376,6 +485,7 @@ export function AlaCarteMenuSection() {
     const prev = desktopActiveStepRef.current;
     desktopActiveStepRef.current = clamped;
     const dir: 1 | -1 = clamped > prev ? 1 : -1;
+    playFlipIfEnabled(dir);
 
     setTurningInfo({
       from: prev,
@@ -395,6 +505,7 @@ export function AlaCarteMenuSection() {
     if (clamped === mobileActiveIdxRef.current) return;
 
     if (isManual) {
+      unlockPaperAudio();
       mobileManualLockUntil.current = Date.now() + 950;
     }
 
@@ -403,6 +514,7 @@ export function AlaCarteMenuSection() {
     const prev = mobileActiveIdxRef.current;
     mobileActiveIdxRef.current = clamped;
     const dir: 1 | -1 = clamped > prev ? 1 : -1;
+    playFlipIfEnabled(dir);
 
     setMobileTurning({
       from: prev,
@@ -415,6 +527,151 @@ export function AlaCarteMenuSection() {
       setMobileSettled(clamped);
       setMobileTurning(null);
     }, 360);
+  };
+
+  const handleBookmarkSelect = (bm: (typeof SILK_BOOKMARKS)[number]) => {
+    unlockPaperAudio();
+    setSearchQuery("");
+    setActiveBookmark(bm.id);
+    triggerStepTurn(bm.desktopStep, true);
+    triggerMobileTurn(bm.mobileIdx, true);
+  };
+
+  // Interactive Corner-Drag Curl Physics (Desktop)
+  const startDesktopCornerDrag = (
+    e: React.PointerEvent,
+    dir: 1 | -1
+  ) => {
+    const curr = turningInfo ? turningInfo.to : settledStep;
+    if ((dir === 1 && curr >= 4) || (dir === -1 && curr <= 0)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    unlockPaperAudio();
+
+    const startX = e.clientX;
+    let latestProgress = 0.08;
+    setDesktopDrag({ dir, progress: latestProgress });
+
+    const onMove = (ev: PointerEvent) => {
+      const dx = ev.clientX - startX;
+      const raw = dir === 1 ? -dx / 300 : dx / 300;
+      latestProgress = Math.min(0.95, Math.max(0.04, raw + 0.08));
+      setDesktopDrag({ dir, progress: latestProgress });
+    };
+
+    const finish = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      setDesktopDrag(null);
+      if (latestProgress >= 0.24) {
+        triggerStepTurn(curr + dir, true);
+      }
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+  };
+
+  // Interactive Corner-Drag & Horizontal Touch Curl Physics (Mobile)
+  const mobileTouchStart = useRef<{
+    x: number;
+    y: number;
+    mode: "pending" | "horizontal" | "vertical";
+    dir: 1 | -1;
+    progress: number;
+  } | null>(null);
+
+  const startMobileCornerDrag = (e: React.PointerEvent, dir: 1 | -1) => {
+    const curr = mobileTurning ? mobileTurning.to : mobileSettled;
+    if ((dir === 1 && curr >= 8) || (dir === -1 && curr <= 0)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    unlockPaperAudio();
+
+    const startX = e.clientX;
+    let latestProgress = 0.08;
+    setMobileDrag({ dir, progress: latestProgress });
+
+    const onMove = (ev: PointerEvent) => {
+      const dx = ev.clientX - startX;
+      const raw = dir === 1 ? -dx / 210 : dx / 210;
+      latestProgress = Math.min(0.94, Math.max(0.05, raw + 0.08));
+      setMobileDrag({ dir, progress: latestProgress });
+    };
+
+    const finish = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", finish);
+      window.removeEventListener("pointercancel", finish);
+      setMobileDrag(null);
+      if (latestProgress >= 0.2) {
+        triggerMobileTurn(curr + dir, true);
+      }
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", finish);
+    window.addEventListener("pointercancel", finish);
+  };
+
+  const handleMobileTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    if (!t) return;
+    mobileTouchStart.current = {
+      x: t.clientX,
+      y: t.clientY,
+      mode: "pending",
+      dir: 1,
+      progress: 0,
+    };
+  };
+
+  const handleMobileTouchMove = (e: React.TouchEvent) => {
+    const st = mobileTouchStart.current;
+    const t = e.touches[0];
+    if (!st || !t) return;
+    const dx = t.clientX - st.x;
+    const dy = t.clientY - st.y;
+
+    if (st.mode === "pending") {
+      if (Math.abs(dy) > Math.abs(dx) * 1.1 && Math.abs(dy) > 8) {
+        st.mode = "vertical";
+        return;
+      }
+      if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        const dir: 1 | -1 = dx < 0 ? 1 : -1;
+        const curr = mobileTurning ? mobileTurning.to : mobileSettled;
+        if ((dir === 1 && curr >= 8) || (dir === -1 && curr <= 0)) {
+          st.mode = "vertical";
+          return;
+        }
+        st.mode = "horizontal";
+        st.dir = dir;
+        unlockPaperAudio();
+      }
+    }
+
+    if (st.mode === "horizontal") {
+      const progress = Math.min(0.94, Math.max(0.04, Math.abs(dx) / 210));
+      st.progress = progress;
+      setMobileDrag({ dir: st.dir, progress });
+    }
+  };
+
+  const handleMobileTouchEnd = () => {
+    const st = mobileTouchStart.current;
+    mobileTouchStart.current = null;
+    if (st?.mode === "horizontal") {
+      const curr = mobileTurning ? mobileTurning.to : mobileSettled;
+      setMobileDrag(null);
+      if (st.progress >= 0.2) {
+        triggerMobileTurn(curr + st.dir, true);
+      }
+    } else if (mobileDrag) {
+      setMobileDrag(null);
+    }
   };
 
   useEffect(() => {
@@ -456,6 +713,7 @@ export function AlaCarteMenuSection() {
             dir,
             key: ++turnSeqRef.current,
           });
+          playFlipIfEnabled(dir);
 
           flipTimerRef.current = setTimeout(() => {
             setSettledStep(target);
@@ -523,6 +781,7 @@ export function AlaCarteMenuSection() {
         dir,
         key: ++turnSeqRef.current,
       });
+      playFlipIfEnabled(dir);
 
       mobileFlipTimerRef.current = setTimeout(() => {
         setMobileSettled(target);
@@ -623,24 +882,31 @@ export function AlaCarteMenuSection() {
               Namaste &amp; Welcome To
             </p>
             <h3 className="font-display text-3xl font-bold italic leading-snug text-gold-light sm:text-4xl">
-              A World of Pure-Veg Flavors
+              Pure-Veg Royal Flavors
             </h3>
             <div className="mx-auto h-[1px] w-20 bg-gold/60" />
-            <p className="text-xs leading-relaxed text-sandstone-light/90 sm:text-sm">
-              We warmly welcome you to{" "}
-              <strong className="text-gold-light">{BRAND_INFO.name}</strong> (
-              {BRAND_INFO.cateringBrandName} &amp; Daily Mega Kitchen), where
-              every dish reflects authentic Indian warmth, hygiene, and
-              homestyle taste.
-            </p>
-            <p className="text-xs leading-relaxed text-sandstone-light/85 sm:text-sm">
-              From crisp butter-roasted Dosas to sizzling Indo-Chinese wok bowls
-              and daily Chakki Atta Thalis — everything is cooked fresh daily in{" "}
-              <strong className="text-ivory">100% Pure Sunflower Oil</strong> at
-              Sarvashree Nagar, Nagpur.
-            </p>
+            <div className="mx-auto grid max-w-xs grid-cols-2 gap-2.5 text-left">
+              {[
+                { k: "100% Pure Veg", v: "Dedicated Kitchen" },
+                { k: "Pure Sunflower Oil", v: "Zero Reuse Batch" },
+                { k: "MP Chakki Atta", v: "Soft Hot Fulkas" },
+                { k: "Sarvashree Nagar", v: "Nagpur • Since Day 1" },
+              ].map((badge) => (
+                <div
+                  key={badge.k}
+                  className="rounded-xl border border-gold/25 bg-[#2A1107]/75 px-3 py-2"
+                >
+                  <p className="text-[11px] font-bold text-gold-light">
+                    {badge.k}
+                  </p>
+                  <p className="text-[9.5px] text-sandstone-light/70">
+                    {badge.v}
+                  </p>
+                </div>
+              ))}
+            </div>
             <p className="text-xs italic text-gold-light/85">
-              &ldquo;Prepared fresh, served with grace — Nikhil Yerguntwar&rdquo;
+              &ldquo;Prepared fresh daily — {BRAND_INFO.managingDirector}&rdquo;
             </p>
           </div>
         </MenuPageCanvas>
@@ -659,7 +925,11 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {southFusion.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
 
@@ -672,43 +942,58 @@ export function AlaCarteMenuSection() {
             </span>
           </div>
           <div className="mt-1 divide-y divide-gold/15">
-            {thaliHighlights.map((t) => (
-              <div
-                key={t.id}
-                className="flex items-center justify-between gap-2 py-2"
-              >
-                <div className="min-w-0">
-                  <h4 className="font-serif text-[15px] font-semibold text-[#FAF1E4]">
-                    {t.name}
-                  </h4>
-                  <p className="text-[10.5px] text-sandstone-light/65 line-clamp-1">
-                    {t.desc}
-                  </p>
+            {thaliHighlights.map((t) => {
+              const thaliMatched =
+                activeBookmark === "all"
+                  ? "neutral"
+                  : (activeBookmark === "under100" && t.price <= 100) ||
+                      (activeBookmark === "chef" && t.id === "deluxe-thali")
+                    ? "match"
+                    : "dim";
+              return (
+                <div
+                  key={t.id}
+                  className={`flex items-center justify-between gap-2 py-2 transition-opacity ${
+                    thaliMatched === "match"
+                      ? "border-l-2 border-l-gold bg-gold/15 px-2 -mx-1 rounded-r-lg"
+                      : thaliMatched === "dim"
+                        ? "opacity-45"
+                        : ""
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <h4 className="font-serif text-[15px] font-semibold text-[#FAF1E4]">
+                      {t.name}
+                    </h4>
+                    <p className="text-[10.5px] text-sandstone-light/65 line-clamp-1">
+                      {t.desc}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="font-display text-sm font-bold text-gold-light">
+                      {formatINR(t.price)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        addToCart({
+                          key: `book-${t.id}`,
+                          id: t.id,
+                          name: t.name,
+                          variantLabel: "Daily Box",
+                          unitPrice: t.price,
+                          category: "Daily Thali",
+                        })
+                      }
+                      className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-bold text-gold-light hover:bg-gold hover:text-obsidian"
+                    >
+                      <Plus className="h-2.5 w-2.5" />
+                      ADD
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-display text-sm font-bold text-gold-light">
-                    {formatINR(t.price)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      addToCart({
-                        key: `book-${t.id}`,
-                        id: t.id,
-                        name: t.name,
-                        variantLabel: "Daily Box",
-                        unitPrice: t.price,
-                        category: "Daily Thali",
-                      })
-                    }
-                    className="inline-flex items-center gap-0.5 rounded-full border border-gold/50 bg-gold/15 px-2.5 py-0.5 text-[10px] font-bold text-gold-light hover:bg-gold hover:text-obsidian"
-                  >
-                    <Plus className="h-2.5 w-2.5" />
-                    ADD
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </MenuPageCanvas>
       );
@@ -726,7 +1011,11 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {indoWokItems.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
         </MenuPageCanvas>
@@ -755,7 +1044,11 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {southClassics.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
         </MenuPageCanvas>
@@ -771,7 +1064,11 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {fastFoodItems.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
         </MenuPageCanvas>
@@ -790,26 +1087,26 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {indoStarterItems.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
 
-          <div className="mt-6 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-4 text-center">
+          <div className="mt-5 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-4 text-center">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold-light">
-              Hosting a Party or Family Event?
+              Events &amp; Parties (25–1,500+ Plates)
             </p>
             <p className="mt-1 font-serif text-lg font-bold text-ivory">
-              Book via {BRAND_INFO.cateringBrandName}
-            </p>
-            <p className="mt-1 text-xs text-sandstone-light/75">
-              Custom 25 to 1,500+ plate pure-veg buffets with live chaat, dosa
-              &amp; dessert counters.
+              {BRAND_INFO.cateringBrandName}
             </p>
             <a
               href="#party-caterers"
               className="mt-3 inline-block rounded-full bg-gold-gradient px-4 py-1.5 text-[11px] font-bold text-obsidian"
             >
-              Explore Party Packages ↓
+              Design Live Buffet →
             </a>
           </div>
         </MenuPageCanvas>
@@ -818,19 +1115,32 @@ export function AlaCarteMenuSection() {
     return null;
   };
 
-  // Compute desktop base left & base right during or after single-leaf turn
+  // Compute desktop base left & base right during or after single-leaf turn or corner-drag
   const displayStep = turningInfo ? turningInfo.to : settledStep;
-  const baseLeftStep =
-    turningInfo && turningInfo.dir === 1 ? turningInfo.from : displayStep;
-  const baseRightStep =
-    turningInfo && turningInfo.dir === -1 ? turningInfo.from : displayStep;
+  const activeStep = desktopDrag
+    ? displayStep
+    : displayStep;
+  const baseLeftStep = desktopDrag
+    ? desktopDrag.dir === -1
+      ? Math.max(0, displayStep - 1)
+      : displayStep
+    : turningInfo && turningInfo.dir === 1
+      ? turningInfo.from
+      : displayStep;
+  const baseRightStep = desktopDrag
+    ? desktopDrag.dir === 1
+      ? Math.min(4, displayStep + 1)
+      : displayStep
+    : turningInfo && turningInfo.dir === -1
+      ? turningInfo.from
+      : displayStep;
 
   // Constant physical table centering: closed front cover pans left -25% so the right half sits centered;
   // closed back cover pans right +25% so the left half sits centered; open spreads stay at 0%
   const tablePanClass =
-    displayStep === 0 && !isSearching
+    displayStep === 0 && !desktopDrag && !isSearching
       ? "lg:-translate-x-1/4"
-      : displayStep === 4 && !isSearching
+      : displayStep === 4 && !desktopDrag && !isSearching
         ? "lg:translate-x-1/4"
         : "lg:translate-x-0";
 
@@ -859,7 +1169,12 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {southClassics.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} compact />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                compact
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
         </MenuPageCanvas>
@@ -880,7 +1195,12 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {mobilePizzaSandwichItems.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} compact />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                compact
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
         </MenuPageCanvas>
@@ -900,16 +1220,16 @@ export function AlaCarteMenuSection() {
           </div>
           <div className="mt-1">
             {mobileBurgerPastaItems.map((item) => (
-              <SingleColMenuRow key={item.id} item={item} />
+              <SingleColMenuRow
+                key={item.id}
+                item={item}
+                highlightState={getBookmarkMatch(item, activeBookmark)}
+              />
             ))}
           </div>
           <div className="mt-4 rounded-xl border border-gold/35 bg-[#2A1107]/85 p-3 text-center">
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
-              Freshly Prepared Per Order
-            </p>
-            <p className="mt-1 text-[11px] text-sandstone-light/80">
-              Cooked crisp in 100% pure sunflower oil &amp; real mozzarella at
-              our Sarvashree Nagar kitchen.
+              100% Pure Sunflower Oil • Fresh Mozzarella
             </p>
           </div>
         </MenuPageCanvas>
@@ -933,12 +1253,12 @@ export function AlaCarteMenuSection() {
       <HeritageFrieze />
 
       <div className="mx-auto w-full max-w-[1520px] px-4 pt-16 pb-10 sm:px-8 lg:px-12 sm:pt-24">
-        {/* Heading + Quick Search */}
-        <div className="flex flex-col justify-between gap-5 border-b border-bronze/20 pb-7 lg:flex-row lg:items-end">
+        {/* Heading + Quick Search + Paper Flip Sound Toggle */}
+        <div className="flex flex-col justify-between gap-4 border-b border-bronze/20 pb-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-terracotta/30 bg-white/75 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-terracotta">
               <BookOpen className="h-3.5 w-3.5" />
-              Printed Restaurant Menu Book
+              3D Spiral Menu Book
             </div>
             <h2 className="font-display text-4xl font-bold tracking-tight text-bronze sm:text-5xl">
               Explore Our{" "}
@@ -946,22 +1266,81 @@ export function AlaCarteMenuSection() {
                 Spiral Menu Book
               </span>
             </h2>
-            <p className="max-w-xl text-sm text-bronze/80">
-              Single-column printed menu pages — only the turning page flips
-              across the spiral rings at full physical book size.
-            </p>
+            <div className="flex flex-wrap gap-2 text-[11px] font-semibold text-bronze/75">
+              <span className="rounded-full bg-white/75 px-2.5 py-0.5 border border-bronze/15">
+                Drag Corner to Curl ↙
+              </span>
+              <span className="rounded-full bg-white/75 px-2.5 py-0.5 border border-bronze/15">
+                Scroll Auto-Flip
+              </span>
+              <span className="rounded-full bg-white/75 px-2.5 py-0.5 border border-bronze/15">
+                Silk Mood Bookmarks
+              </span>
+            </div>
           </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bronze/45" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search dosa, paneer, pizza..."
-              className="w-full rounded-full border border-bronze/20 bg-white py-2.5 pl-10 pr-4 text-xs text-bronze placeholder:text-bronze/45 focus:border-terracotta focus:outline-none"
-            />
+          <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+            <button
+              type="button"
+              onClick={() => {
+                unlockPaperAudio();
+                const next = !soundEnabled;
+                setSoundEnabled(next);
+                if (next) playPaperTurnSound(1);
+              }}
+              aria-label="Toggle Crisp Paper Turn Sound"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2.5 text-xs font-bold transition ${
+                soundEnabled
+                  ? "border-terracotta bg-terracotta text-ivory shadow-sm"
+                  : "border-bronze/20 bg-white text-bronze/70"
+              }`}
+            >
+              {soundEnabled ? (
+                <Volume2 className="h-3.5 w-3.5" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" />
+              )}
+              <span>{soundEnabled ? "Paper Sound ON" : "Muted"}</span>
+            </button>
+
+            <div className="relative flex-1 lg:w-64">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-bronze/45" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search dosa, paneer, pizza..."
+                className="w-full rounded-full border border-bronze/20 bg-white py-2.5 pl-10 pr-4 text-xs text-bronze placeholder:text-bronze/45 focus:border-terracotta focus:outline-none"
+              />
+            </div>
           </div>
+        </div>
+
+        {/* Interactive Mood / Filter Silk Bookmarks Ribbon */}
+        <div className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          <span className="inline-flex shrink-0 items-center gap-1 text-[10px] font-bold uppercase tracking-[0.2em] text-terracotta">
+            <Bookmark className="h-3.5 w-3.5" />
+            Silk Bookmarks:
+          </span>
+          {SILK_BOOKMARKS.map((bm) => {
+            const active = activeBookmark === bm.id && !isSearching;
+            return (
+              <button
+                key={bm.id}
+                type="button"
+                onClick={() => handleBookmarkSelect(bm)}
+                className={`relative shrink-0 rounded-t-lg rounded-b-sm border px-3.5 py-1.5 text-xs font-bold transition-transform ${
+                  bm.ribbonClass
+                } ${
+                  active
+                    ? "-translate-y-0.5 ring-2 ring-terracotta shadow-md"
+                    : "opacity-85 hover:opacity-100 hover:-translate-y-0.5"
+                }`}
+              >
+                {bm.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* DESKTOP PHYSICAL 3D SINGLE-LEAF BOOK (lg+) */}
@@ -1080,8 +1459,90 @@ export function AlaCarteMenuSection() {
                     )}
                   </div>
 
+                  {/* Interactive Real-Time Corner-Drag Folded Corner Handles (Desktop) */}
+                  {!desktopDrag && !turningInfo && displayStep < 4 && (
+                    <button
+                      type="button"
+                      onPointerDown={(e) => startDesktopCornerDrag(e, 1)}
+                      aria-label="Drag bottom-right corner to turn next page"
+                      style={{ touchAction: "none" }}
+                      className="group absolute bottom-2 right-2 z-40 flex h-16 w-16 cursor-grab items-end justify-end overflow-hidden rounded-br-xl active:cursor-grabbing"
+                    >
+                      <span
+                        aria-hidden
+                        className="h-14 w-14 translate-x-7 translate-y-7 rotate-45 border-l-2 border-t-2 border-gold bg-gradient-to-br from-[#F5E2BA] via-[#C89D54] to-[#522914] shadow-[0_0_18px_rgba(200,157,84,0.65)] transition-transform duration-200 group-hover:scale-110"
+                      />
+                      <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded bg-obsidian/85 px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wider text-gold-light opacity-85 group-hover:opacity-100">
+                        Curl ↙
+                      </span>
+                    </button>
+                  )}
+                  {!desktopDrag && !turningInfo && displayStep > 0 && (
+                    <button
+                      type="button"
+                      onPointerDown={(e) => startDesktopCornerDrag(e, -1)}
+                      aria-label="Drag bottom-left corner to turn previous page"
+                      style={{ touchAction: "none" }}
+                      className="group absolute bottom-2 left-2 z-40 flex h-16 w-16 cursor-grab items-end justify-start overflow-hidden rounded-bl-xl active:cursor-grabbing"
+                    >
+                      <span
+                        aria-hidden
+                        className="h-14 w-14 -translate-x-7 translate-y-7 -rotate-45 border-r-2 border-t-2 border-gold bg-gradient-to-bl from-[#F5E2BA] via-[#C89D54] to-[#522914] shadow-[0_0_18px_rgba(200,157,84,0.65)] transition-transform duration-200 group-hover:scale-110"
+                      />
+                    </button>
+                  )}
+
+                  {/* LIVE CORNERS-DRAG CURLING LEAF OVERLAY (Desktop Real-Time Physics) */}
+                  {desktopDrag && (
+                    <div
+                      style={{
+                        transformStyle: "preserve-3d",
+                        transformOrigin:
+                          desktopDrag.dir === 1
+                            ? "left center"
+                            : "right center",
+                        transform: `rotateY(${
+                          desktopDrag.dir === 1
+                            ? -desktopDrag.progress * 172
+                            : desktopDrag.progress * 172
+                        }deg)`,
+                      }}
+                      className={`pointer-events-none absolute top-0 z-40 h-full w-1/2 ${
+                        desktopDrag.dir === 1 ? "left-1/2" : "left-0"
+                      }`}
+                    >
+                      <div
+                        style={{ backfaceVisibility: "hidden" }}
+                        className="absolute inset-0 overflow-hidden rounded-xl bg-[#2A1107] p-2 shadow-[0_30px_70px_rgba(0,0,0,0.65)]"
+                      >
+                        {desktopDrag.dir === 1
+                          ? renderRightHalf(activeStep)
+                          : renderLeftHalf(activeStep)}
+                        {/* Dynamic Paper Curl Lighting Band */}
+                        <div
+                          aria-hidden
+                          style={{
+                            opacity: Math.sin(desktopDrag.progress * Math.PI) * 0.55,
+                          }}
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/50 via-[#F5E2BA]/25 to-transparent"
+                        />
+                      </div>
+                      <div
+                        style={{
+                          backfaceVisibility: "hidden",
+                          transform: "rotateY(180deg)",
+                        }}
+                        className="absolute inset-0 overflow-hidden rounded-xl bg-[#2A1107] p-2 shadow-2xl"
+                      >
+                        {desktopDrag.dir === 1
+                          ? renderLeftHalf(Math.min(4, activeStep + 1))
+                          : renderRightHalf(Math.max(0, activeStep - 1))}
+                      </div>
+                    </div>
+                  )}
+
                   {/* SINGLE 3D FLIPPING PAGE LEAF (Only Right flips Forward, Only Left flips Backward!) */}
-                  {turningInfo && (
+                  {turningInfo && !desktopDrag && (
                     <motion.div
                       key={turningInfo.key}
                       initial={{ rotateY: 0 }}
@@ -1227,7 +1688,11 @@ export function AlaCarteMenuSection() {
                 </div>
               ) : (
                 <div
-                  style={{ transformStyle: "preserve-3d" }}
+                  style={{ transformStyle: "preserve-3d", touchAction: "pan-y" }}
+                  onTouchStart={handleMobileTouchStart}
+                  onTouchMove={handleMobileTouchMove}
+                  onTouchEnd={handleMobileTouchEnd}
+                  onTouchCancel={handleMobileTouchEnd}
                   className="relative h-[485px] sm:h-[530px] rounded-2xl border-2 border-gold/65 bg-[#2A1107] p-1.5 shadow-[0_24px_55px_rgba(24,8,4,0.45)]"
                 >
                   {/* Realistic Left Spiral Wire-O Rings visible on Mobile too */}
@@ -1235,15 +1700,71 @@ export function AlaCarteMenuSection() {
 
                   {/* Static Base Page Underneath */}
                   <div className="relative h-full w-full overflow-hidden rounded-xl">
-                    {mobileTurning
-                      ? mobileTurning.dir === 1
-                        ? mobilePages[mobileTurning.to].render()
-                        : mobilePages[mobileTurning.from].render()
-                      : mobilePages[mobileSettled].render()}
+                    {mobileDrag
+                      ? mobileDrag.dir === 1
+                        ? mobilePages[
+                            Math.min(8, mobileDisplayIdx + 1)
+                          ].render()
+                        : mobilePages[mobileDisplayIdx].render()
+                      : mobileTurning
+                        ? mobileTurning.dir === 1
+                          ? mobilePages[mobileTurning.to].render()
+                          : mobilePages[mobileTurning.from].render()
+                        : mobilePages[mobileSettled].render()}
                   </div>
 
+                  {/* Live Mobile Horizontal / Corner-Drag Peel Leaf */}
+                  {mobileDrag && (
+                    <div
+                      style={{
+                        transformOrigin: "left center",
+                        transform: `rotateY(${
+                          mobileDrag.dir === 1
+                            ? -mobileDrag.progress * 105
+                            : -(1 - mobileDrag.progress) * 105
+                        }deg) translateZ(0)`,
+                        opacity:
+                          mobileDrag.dir === 1
+                            ? 1 - mobileDrag.progress * 0.45
+                            : 0.35 + mobileDrag.progress * 0.65,
+                        backfaceVisibility: "hidden",
+                        willChange: "transform, opacity",
+                      }}
+                      className="pointer-events-none absolute inset-1.5 z-30 overflow-hidden rounded-xl shadow-2xl"
+                    >
+                      {mobileDrag.dir === 1
+                        ? mobilePages[mobileDisplayIdx].render()
+                        : mobilePages[
+                            Math.max(0, mobileDisplayIdx - 1)
+                          ].render()}
+                      <div
+                        aria-hidden
+                        style={{
+                          opacity: Math.sin(mobileDrag.progress * Math.PI) * 0.45,
+                        }}
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/45 via-[#F5E2BA]/20 to-transparent"
+                      />
+                    </div>
+                  )}
+
+                  {/* Mobile Folded Dog-Ear Curl Corner Handle */}
+                  {!mobileDrag && !mobileTurning && mobileDisplayIdx < 8 && (
+                    <button
+                      type="button"
+                      onPointerDown={(e) => startMobileCornerDrag(e, 1)}
+                      aria-label="Drag corner to curl page"
+                      style={{ touchAction: "none" }}
+                      className="absolute bottom-1.5 right-1.5 z-40 flex h-12 w-12 items-end justify-end overflow-hidden rounded-br-xl"
+                    >
+                      <span
+                        aria-hidden
+                        className="h-10 w-10 translate-x-5 translate-y-5 rotate-45 border-l-2 border-t-2 border-gold bg-gradient-to-br from-[#F5E2BA] via-[#C89D54] to-[#522914] shadow-md"
+                      />
+                    </button>
+                  )}
+
                   {/* Single GPU-Composited 3D Flipping Leaf (Non-blocking, zero lag!) */}
-                  {mobileTurning && (
+                  {mobileTurning && !mobileDrag && (
                     <motion.div
                       key={mobileTurning.key}
                       initial={

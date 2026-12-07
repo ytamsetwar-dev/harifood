@@ -130,7 +130,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-gallery-marquee,
   .animate-dish-marquee-left,
-  .animate-dish-marquee-right {
+  .animate-dish-marquee-right,
+  .animate-kitchen-steam {
     animation: none;
   }
+}
+
+/* Zero-JS GPU Kitchen Steam Wisps for 4s Reel */
+@keyframes kitchenSteam {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.92);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.42;
+  }
+  80% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(10px, -54px, 0) scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-kitchen-steam {
+  animation: kitchenSteam 3.6s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-kitchen-steam-delayed {
+  animation: kitchenSteam 4.2s ease-out 1.4s infinite;
+  will-change: transform, opacity;
 }
