@@ -99,24 +99,24 @@ export function KitchenStorySection() {
         {/* Architectural Split: Real Kitchen Wall Mural + Mega Kitchen + Numbered List */}
         <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-5">
-            {/* Actual Sarvashree Nagar Kitchen Wall Mural */}
+            {/* Actual Sarvashree Nagar Daily Mega Kitchen & LED Heritage Counter */}
             <div className="overflow-hidden rounded-3xl border-2 border-terracotta/50 bg-terracotta-dark shadow-obsidian">
-              <div className="relative aspect-[16/7]">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11]">
                 <img
                   src="/images/kitchen-wall.jpg"
-                  alt="Hari Food Hospitality Real Kitchen Wall Mural in Sarvashree Nagar Nagpur"
+                  alt="Hari Food Hospitality Actual Daily Mega Kitchen and Counter in Sarvashree Nagar Nagpur"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover object-center"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-transparent to-transparent" />
                 <div className="absolute inset-x-4 bottom-3 flex items-center justify-between gap-2 text-ivory">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sandstone-light">
                     <MapPin className="h-3.5 w-3.5 text-saffron" />
-                    Our Actual Kitchen Wall • Sarvashree Nagar, Nagpur
+                    Our Real Daily Mega Kitchen • Sarvashree Nagar, Nagpur
                   </span>
                   <span className="rounded-full bg-terracotta px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sandstone-light border border-gold/40">
-                    Heritage Soul
+                    Real Kitchen
                   </span>
                 </div>
               </div>

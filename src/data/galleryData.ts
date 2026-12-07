@@ -12,9 +12,9 @@ export interface GalleryExhibit {
 export const GALLERY_EXHIBITS: GalleryExhibit[] = [
   {
     id: "real-kitchen-wall",
-    title: "The Signature Heritage Kitchen Wall",
+    title: "Sarvashree Nagar Daily Mega Kitchen",
     subtitle:
-      "Hand-crafted Rajasthani sandstone & terracotta mural inside our Sarvashree Nagar Daily Mega Kitchen.",
+      "Our real spotless stainless-steel kitchen, illuminated LED brand counter, and Rajasthani sandstone heritage mural.",
     category: "kitchen",
     tag: "Real Kitchen • Nagpur",
     image: "/images/kitchen-wall.jpg",
