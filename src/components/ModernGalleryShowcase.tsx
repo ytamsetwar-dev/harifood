@@ -53,48 +53,31 @@ export function ModernGalleryShowcase({
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-gradient-to-b from-[#3A100B] via-[#270A07] to-[#1D0705] pt-20 pb-20 text-ivory sm:pt-28"
+      className="relative overflow-hidden bg-[#110806] pt-16 pb-20 text-[#FAF6EE] sm:pt-24"
     >
-      {/* Zero-Cost CSS Sandstone Glow */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[8%] top-20 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(228,186,134,0.14)_0%,transparent_70%)]"
-      />
-
-      <div className="relative mx-auto w-full max-w-[1520px] px-4 sm:px-8 lg:px-12 space-y-10">
+      <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-8">
         {/* Editorial Exhibition Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-gold/20 pb-8 lg:flex-row lg:items-end">
-          <div className="space-y-3">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.24em] text-sandstone">
-              <Camera className="h-3.5 w-3.5 text-saffron-light" />
-              Visual Exhibition • Real Kitchen &amp; Events
+        <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
+          <div className="space-y-2">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#D6B06A]">
+              <Camera className="h-3.5 w-3.5" />
+              Real Events &amp; Kitchen Gallery
             </p>
-            <h2 className="font-display text-4xl font-bold tracking-tight text-ivory sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-5xl">
               Crafted Spaces &amp;{" "}
               <span className="gold-text-gradient italic font-semibold">
-                Culinary Moments
+                Celebrations
               </span>
             </h2>
-            <div className="flex flex-wrap gap-2 text-xs font-semibold text-sandstone-light/85">
-              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
-                Sarvashree Nagar Kitchen
-              </span>
-              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
-                Signature Platters
-              </span>
-              <span className="rounded-full border border-gold/25 bg-[#200806] px-3 py-1">
-                1,500+ Plate Banquets
-              </span>
-            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {!isFullPage && (
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-5 py-3 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
+                className="inline-flex items-center gap-2 rounded-full border border-[#D6B06A]/45 px-5 py-2.5 text-xs font-semibold text-[#E5C585] transition hover:bg-[#D6B06A] hover:text-[#110806]"
               >
-                Explore Full Gallery Page
+                Full Gallery Page
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             )}
@@ -146,11 +129,8 @@ export function ModernGalleryShowcase({
           </div>
         </div>
 
-        {/* 1. Cinema Spotlight Frame (Zero Gaps, Interactive Feature) */}
-        <Tilt3DCard
-          maxTilt={3}
-          className="gold-shimmer-border overflow-hidden rounded-[2rem] bg-[#180504] shadow-obsidian"
-        >
+        {/* 1. Cinema Spotlight Frame */}
+        <div className="overflow-hidden rounded-2xl border border-[#D6B06A]/20 bg-[#170C09] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div
               role="button"
@@ -213,7 +193,7 @@ export function ModernGalleryShowcase({
               </div>
             </div>
           </div>
-        </Tilt3DCard>
+        </div>
       </div>
 
       {/* 2. Ultra-Smooth 60fps CSS Auto-Scrolling Exhibition Filmstrip (Full Width) */}

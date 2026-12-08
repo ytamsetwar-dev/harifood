@@ -15,8 +15,8 @@ import { BrandLogo } from "@/components/BrandLogo";
 
 export function Footer() {
   return (
-    <footer className="relative bg-gradient-to-b from-[#45110B] via-[#2A0A07] to-[#180504] pb-24 text-ivory md:pb-12">
-      <div className="mx-auto w-full max-w-[1520px] px-4 pt-14 sm:px-8 lg:px-12">
+    <footer className="bg-[#110806] pb-24 text-[#FAF6EE] md:pb-12 border-t border-[#D6B06A]/15">
+      <div className="mx-auto w-full max-w-[1380px] px-5 pt-14 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
@@ -90,18 +90,13 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-sandstone-light/80">
               <li>
-                <a href="/#catering" className="hover:text-gold-light">
-                  Wedding &amp; Event Catering (500–1,500+)
+                <a href="/#catering-menus" className="hover:text-gold-light">
+                  Banquets, Short Menus &amp; Snacks
                 </a>
               </li>
               <li>
-                <a href="/#short-snacks-menus" className="hover:text-gold-light">
-                  Short Menus, Snacks &amp; Veg Trays
-                </a>
-              </li>
-              <li>
-                <a href="/#catering-visualizer" className="hover:text-gold-light">
-                  Interactive Buffet &amp; ₹399 Tasting Box
+                <a href="/#catering-calculator" className="hover:text-gold-light">
+                  Event Quote &amp; Live Stalls Studio
                 </a>
               </li>
               <li>

@@ -11,53 +11,38 @@ import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars"
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
 import { PauseMealModal } from "@/components/PauseMealModal";
 import { Footer } from "@/components/Footer";
-import { AmbientGoldCanvas } from "@/components/AmbientGoldCanvas";
-import {
-  CATERING_CHAPTERS,
-  ScrollProgressRibbon,
-} from "@/components/ScrollProgressRibbon";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-obsidian text-ivory">
-      {/* 60fps 3D Projected Golden Saffron & Ember Atmosphere */}
-      <AmbientGoldCanvas />
-
-      {/* Scroll Progress Line & Right-Edge Catering Chapter Navigator */}
-      <ScrollProgressRibbon chapters={CATERING_CHAPTERS} />
-
-      {/* Main Navigation */}
+    <div className="relative min-h-screen bg-[#110806] text-[#FAF6EE]">
       <Navbar />
 
-      <main className="relative z-20">
-        {/* Luxury Pure-Veg Catering in Nagpur Hero */}
+      <main>
+        {/* Minimal Luxury Pure-Veg Catering Hero */}
         <Hero3DStage />
 
-        {/* Dedicated Party & Event Wing: Hari Food Caterers */}
+        {/* Clean 4-Format Celebration Hairline Strip */}
         <PartyEventsSection />
 
-        {/* Short Menus (15-100 Pax), Snacks (₹200-₹250) & 9 Box-Packed Veg Trays */}
+        {/* Unified Catering Menus: Banquets, Short Menu, Snacks & Box Trays */}
         <CateringShortMenusSection />
 
-        {/* Grand 500–1,500+ Plate Packages, Live Buffet Visualizer & ₹399 Tasting Box */}
+        {/* Calm Split Event Quote, Live Stalls & ₹399 Tasting Box Studio */}
         <CateringSection />
 
-        {/* 4s Live Kitchen Steam Reel & FSSAI Hygiene Trust Pillars */}
+        {/* Unobstructed Real Kitchen Photo & 4 Hygiene Pillars */}
         <KitchenStorySection />
 
-        {/* Architectural Banquet & Mega Kitchen Gallery */}
+        {/* Real Events & Mega Kitchen Gallery */}
         <ModernGalleryShowcase />
 
-        {/* Nagpur Event Venue Coverage, Daily Tiffin Link & Review Booster */}
+        {/* Nagpur Venue Dispatch Coverage, Daily Tiffin Link & Reviews */}
         <GrowthRetentionSection variant="catering" />
       </main>
 
       <Footer />
 
-      {/* Executive Floating Order Bag Drawer & Mobile Bottom Navigation */}
       <MobileNavigationAndCart />
-
-      {/* Floating Digital Waiter Bot & Subscriber Pause Modal */}
       <WaiterBotDrawer />
       <PauseMealModal />
     </div>

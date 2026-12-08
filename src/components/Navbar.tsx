@@ -2,131 +2,78 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  Menu,
-  PauseCircle,
-  Phone,
-  ShieldCheck,
-  ShoppingBag,
-  Sparkles,
-  X,
-} from "lucide-react";
+import { Menu, Phone, ShoppingBag, UtensilsCrossed, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BRAND_INFO } from "@/data/menuData";
 import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
-  { href: "/#catering", label: "Banquet Packages" },
-  { href: "/#short-snacks-menus", label: "Short & Snacks" },
-  { href: "/#catering-visualizer", label: "Live Buffet" },
-  { href: "/tiffin", label: "Daily Tiffin & Menu" },
+  { href: "/#catering-menus", label: "Catering Menus" },
+  { href: "/#catering-calculator", label: "Quote Calculator" },
   { href: "/gallery", label: "Gallery" },
+  { href: "/tiffin", label: "Daily Tiffin & PG" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const { totalItems, setPauseModalOpen, setWaiterBotOpen, setMobileCartOpen } =
-    useStore();
+  const { totalItems, setMobileCartOpen } = useStore();
 
   return (
-    <header className="relative z-40 border-b border-gold/25 bg-gradient-to-r from-[#160806] via-[#260D09] to-[#160806] lg:backdrop-blur-xl">
-      {/* Subtle Top Ornamental Gold Hairline */}
-      <div
-        aria-hidden
-        className="h-[1px] w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent"
-      />
-
-      <div className="mx-auto flex w-full max-w-[1640px] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-10 xl:px-12">
-        {/* Brand Identity (Guaranteed Single Line) */}
-        <Link
-          href="/"
-          className="shrink-0 whitespace-nowrap focus:outline-none"
-        >
-          <BrandLogo variant="dark" size={46} showWordmark />
+    <header className="sticky top-0 z-40 border-b border-[#D6B06A]/15 bg-[#110806]/95">
+      <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12">
+        <Link href="/" className="shrink-0 focus:outline-none">
+          <BrandLogo variant="dark" size={42} showWordmark />
         </Link>
 
-        {/* Center Floating Royal Pill Navigation Dock */}
+        {/* Clean Calm Desktop Links */}
         <nav
           aria-label="Primary Navigation"
-          onMouseLeave={() => setHoveredIdx(null)}
-          className="hidden lg:flex items-center gap-1 rounded-full border border-gold/30 bg-[#1B0907]/90 p-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+          className="hidden lg:flex items-center gap-8"
         >
-          {NAV_LINKS.map((link, idx) => {
-            const isHovered = hoveredIdx === idx;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                className="relative whitespace-nowrap rounded-full px-3.5 xl:px-4 py-1.5 text-xs font-semibold tracking-wide text-ivory/85 transition-colors hover:text-obsidian"
-              >
-                {isHovered && (
-                  <motion.span
-                    layoutId="navRoyalPill"
-                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-gold-gradient shadow-gold"
-                  />
-                )}
-                <span className="relative z-10 inline-flex items-center gap-1.5">
-                  {link.href === "/tiffin" && (
-                    <Sparkles
-                      className={`h-3 w-3 transition-colors ${
-                        isHovered ? "text-obsidian" : "text-saffron-light"
-                      }`}
-                    />
-                  )}
-                  {link.label}
-                </span>
-              </Link>
-            );
-          })}
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap text-xs font-medium tracking-wide text-[#FAF6EE]/80 transition-colors hover:text-[#E5C585]"
+            >
+              {link.label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Right Crisp Single-Line Action Cluster */}
-        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <Link
-            href="/tiffin"
-            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/35 bg-[#220B08] px-3.5 py-2 text-xs font-semibold text-sandstone-light transition hover:border-gold hover:bg-gold/15"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-saffron-light shrink-0" />
-            <span>Tiffin &amp; PG</span>
-          </Link>
-
-          <Link
-            href="/admin"
-            className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-ivory/15 bg-[#220B08]/70 px-3.5 py-2 text-xs font-medium text-ivory/85 transition hover:border-gold/55 hover:text-gold-light"
-          >
-            <ShieldCheck className="h-3.5 w-3.5 text-gold shrink-0" />
-            <span>Admin</span>
-          </Link>
-
+        {/* Right Clean Action Cluster */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={`tel:${BRAND_INFO.primaryPhone.replace(/\s+/g, "")}`}
-            className="hidden 2xl:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/35 bg-[#2B0E0A] px-3.5 py-2 text-xs font-semibold text-gold-light transition hover:border-gold hover:bg-gold/15"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#D6B06A]/30 px-3.5 py-2 text-xs font-medium text-[#E5C585] transition hover:border-[#D6B06A]"
           >
-            <Phone className="h-3.5 w-3.5 shrink-0" />
+            <Phone className="h-3.5 w-3.5" />
             <span>{BRAND_INFO.primaryPhone}</span>
           </a>
 
-          <button
-            type="button"
-            onClick={() => setMobileCartOpen(true)}
-            className="relative inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
-            aria-label="Open Order Bag"
-          >
-            <ShoppingBag className="h-3.5 w-3.5 shrink-0" />
-            <span className="hidden sm:inline">Order Bag</span>
-            <span className="inline-flex h-4 min-w-[16px] items-center justify-center rounded-full bg-obsidian px-1 text-[10px] font-bold text-gold-light">
-              {totalItems}
-            </span>
-          </button>
+          {totalItems > 0 ? (
+            <button
+              type="button"
+              onClick={() => setMobileCartOpen(true)}
+              className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-[#110806] shadow-gold"
+              aria-label="Open Order Bag"
+            >
+              <ShoppingBag className="h-3.5 w-3.5" />
+              <span>Bag ({totalItems})</span>
+            </button>
+          ) : (
+            <a
+              href="/#catering-calculator"
+              className="hidden md:inline-flex items-center rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-[#110806] shadow-gold transition hover:brightness-105"
+            >
+              Get Quote
+            </a>
+          )}
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex lg:hidden items-center justify-center rounded-full border border-gold/30 bg-[#220B08] p-2 text-gold-light"
+            className="inline-flex lg:hidden items-center justify-center rounded-full border border-[#D6B06A]/30 p-2 text-[#E5C585]"
             aria-label="Toggle Menu"
           >
             {mobileOpen ? (
@@ -138,47 +85,37 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
+      {/* Minimal Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-gold/20 bg-[#1B0907] px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-2">
+        <div className="border-t border-[#D6B06A]/15 bg-[#150A07] px-5 py-4 lg:hidden">
+          <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-ivory/90 hover:bg-gold/15 hover:text-gold-light"
+                className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-[#FAF6EE]/90 hover:bg-white/5 hover:text-[#E5C585]"
               >
-                {link.label}
+                <span>{link.label}</span>
+                {link.href === "/tiffin" && (
+                  <UtensilsCrossed className="h-3.5 w-3.5 text-[#D6B06A]" />
+                )}
               </Link>
             ))}
-            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gold/15">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  setPauseModalOpen(true);
-                }}
-                className="rounded-xl border border-gold/35 px-3 py-2.5 text-xs font-semibold text-gold-light"
+            <div className="mt-2 border-t border-[#D6B06A]/15 pt-3 flex gap-2">
+              <a
+                href="/#catering-calculator"
+                onClick={() => setMobileOpen(false)}
+                className="flex-1 rounded-full bg-gold-gradient py-2.5 text-center text-xs font-bold text-[#110806]"
               >
-                Pause Today&apos;s Tiffin
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  setWaiterBotOpen(true);
-                }}
-                className="rounded-xl bg-gold-gradient px-3 py-2.5 text-xs font-bold text-obsidian"
-              >
-                Ask Waiter Bot
-              </button>
+                Get Event Quote
+              </a>
               <Link
                 href="/admin"
                 onClick={() => setMobileOpen(false)}
-                className="col-span-2 rounded-xl border border-ivory/15 px-3 py-2.5 text-center text-xs font-semibold text-ivory/85"
+                className="rounded-full border border-[#D6B06A]/30 px-4 py-2.5 text-xs font-medium text-[#FAF6EE]/80"
               >
-                Owner Kitchen Admin (/admin)
+                Admin
               </Link>
             </div>
           </div>

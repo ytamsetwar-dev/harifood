@@ -69,9 +69,12 @@ export function WaiterBotDrawer() {
       ctaLabel: "Open Catering Calculator",
       onCta: () => {
         setWaiterBotOpen(false);
-        document
-          .getElementById("catering-calculator")
-          ?.scrollIntoView({ behavior: "smooth" });
+        const calc = document.getElementById("catering-calculator");
+        if (calc) {
+          calc.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.location.href = "/#catering-calculator";
+        }
       },
     },
     {
@@ -104,16 +107,14 @@ export function WaiterBotDrawer() {
 
   return (
     <>
-      {/* Desktop & Tablet Floating Concierge Launcher */}
+      {/* Desktop & Tablet Subtle Floating Concierge Pill */}
       <button
         type="button"
         onClick={() => setWaiterBotOpen(true)}
-        className="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 rounded-full border border-gold/60 bg-obsidian px-4 py-3 text-xs font-bold text-gold-light shadow-gold transition hover:scale-105"
+        className="hidden md:flex fixed bottom-5 right-5 z-40 items-center gap-2 rounded-full border border-[#D6B06A]/40 bg-[#110806]/95 px-4 py-2.5 text-xs font-semibold text-[#E5C585] shadow-lg transition hover:border-[#D6B06A]"
       >
-        <span className="relative flex h-7 w-7 items-center justify-center rounded-full bg-gold-gradient text-obsidian">
-          <Bot className="h-4 w-4" />
-        </span>
-        <span className="pr-1">Digital Waiter Bot</span>
+        <Bot className="h-4 w-4 text-[#D6B06A]" />
+        <span>Concierge</span>
       </button>
 
       <AnimatePresence>

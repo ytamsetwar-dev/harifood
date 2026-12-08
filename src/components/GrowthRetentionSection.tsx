@@ -15,10 +15,6 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { BRAND_INFO, DELIVERY_ZONES } from "@/data/menuData";
-import {
-  Heritage3DCaravanBorder,
-  HeritageFrieze,
-} from "@/components/HeritageFrieze";
 import { useStore } from "@/context/StoreContext";
 import { dispatchWhatsAppLead } from "@/lib/whatsapp";
 import { logWebsiteLead } from "@/lib/supabase";
@@ -106,10 +102,9 @@ export function GrowthRetentionSection({
   return (
     <section
       id="zones"
-      className="relative bg-gradient-to-b from-[#FAF1E4] to-[#F2DEC1] text-bronze"
+      className="bg-[#FAF6EE] text-[#1F1714] border-b border-[#1F1714]/10 py-16 sm:py-24"
     >
-      <HeritageFrieze />
-      <div className="mx-auto w-full max-w-[1520px] px-4 py-16 sm:px-8 lg:px-12 sm:py-24 space-y-10">
+      <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* 1. Dighori & Nagpur Delivery Zone Checker */}
           <div className="lg:col-span-7 rounded-3xl border border-ivory-border bg-white p-6 shadow-sm sm:p-8">
@@ -394,9 +389,6 @@ export function GrowthRetentionSection({
           </div>
         </div>
       </div>
-
-      <Heritage3DCaravanBorder />
-      <HeritageFrieze flip />
     </section>
   );
 }

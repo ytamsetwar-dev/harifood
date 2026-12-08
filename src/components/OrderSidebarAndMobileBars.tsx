@@ -320,44 +320,44 @@ export function MobileNavigationAndCart() {
       {/* Mobile Sticky Bottom Navigation Bar (< 768px) */}
       <nav
         aria-label="Mobile Food App Navigation"
-        className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-[#160806]/95 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-[#D6B06A]/20 bg-[#110806]/95 md:hidden"
       >
-        <div className="grid grid-cols-5 py-2 text-center text-[10px] font-semibold text-ivory/75">
+        <div className="grid grid-cols-5 py-2 text-center text-[10px] font-medium text-[#FAF6EE]/80">
           <Link
             href="/"
-            className="flex flex-col items-center gap-1 hover:text-gold-light"
+            className="flex flex-col items-center gap-1 hover:text-[#E5C585]"
           >
-            <Home className="h-4 w-4 text-gold" />
-            <span>Catering</span>
+            <Home className="h-4 w-4 text-[#D6B06A]" />
+            <span>Home</span>
           </Link>
           <a
-            href="/#short-snacks-menus"
-            className="flex flex-col items-center gap-1 hover:text-gold-light"
+            href="/#catering-menus"
+            className="flex flex-col items-center gap-1 hover:text-[#E5C585]"
           >
-            <UtensilsCrossed className="h-4 w-4 text-gold" />
-            <span>Short Menu</span>
+            <UtensilsCrossed className="h-4 w-4 text-[#D6B06A]" />
+            <span>Menus</span>
           </a>
           <a
-            href="/#catering"
-            className="flex flex-col items-center gap-1 hover:text-gold-light"
+            href="/#catering-calculator"
+            className="flex flex-col items-center gap-1 hover:text-[#E5C585]"
           >
-            <CalendarRange className="h-4 w-4 text-gold" />
-            <span>Banquet</span>
+            <CalendarRange className="h-4 w-4 text-[#D6B06A]" />
+            <span>Quote</span>
           </a>
           <Link
             href="/tiffin"
-            className="flex flex-col items-center gap-1 hover:text-gold-light"
+            className="flex flex-col items-center gap-1 hover:text-[#E5C585]"
           >
-            <ShoppingBag className="h-4 w-4 text-gold" />
-            <span>Daily Tiffin</span>
+            <ShoppingBag className="h-4 w-4 text-[#D6B06A]" />
+            <span>Tiffin</span>
           </Link>
           <button
             type="button"
             onClick={() => setWaiterBotOpen(true)}
-            className="flex flex-col items-center gap-1 text-saffron-light"
+            className="flex flex-col items-center gap-1 text-[#E5C585]"
           >
             <Bot className="h-4 w-4" />
-            <span>Waiter Bot</span>
+            <span>Concierge</span>
           </button>
         </div>
       </nav>
