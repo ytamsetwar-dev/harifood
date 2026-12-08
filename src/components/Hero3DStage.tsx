@@ -99,12 +99,11 @@ export function Hero3DStage() {
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-editorial-in", {
-        y: 22,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.09,
+        y: 14,
+        duration: 0.65,
+        stagger: 0.08,
         ease: "power3.out",
-        clearProps: "transform",
+        clearProps: "all",
       });
 
       // Only run continuous scroll parallax on desktop to keep mobile 60fps

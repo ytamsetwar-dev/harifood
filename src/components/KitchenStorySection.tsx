@@ -1,8 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useEffect, useState } from "react";
 import { CheckCircle2, Flame, MapPin, Pause, Play } from "lucide-react";
 import { BRAND_INFO, KITCHEN_PILLARS } from "@/data/menuData";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -10,8 +8,6 @@ import {
   Heritage3DCaravanBorder,
   HeritageFrieze,
 } from "@/components/HeritageFrieze";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const REEL_FRAMES = [
   {
@@ -32,7 +28,6 @@ const REEL_FRAMES = [
 ];
 
 export function KitchenStorySection() {
-  const sectionRef = useRef<HTMLElement>(null);
   const [reelIdx, setReelIdx] = useState(0);
   const [reelPaused, setReelPaused] = useState(false);
 
@@ -44,34 +39,9 @@ export function KitchenStorySection() {
     return () => clearInterval(id);
   }, [reelPaused]);
 
-  useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReduced) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".kitchen-pillar-row", {
-        y: 20,
-        opacity: 0,
-        duration: 0.65,
-        stagger: 0.1,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".kitchen-pillar-list",
-          start: "top 85%",
-          once: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <section
       id="kitchen"
-      ref={sectionRef}
       className="relative bg-gradient-to-b from-[#FAF1E4] via-[#F4E3CA] to-[#EBD2AE] text-bronze"
     >
       {/* Top Terracotta & Gold Rajasthani Block-Print Frieze */}

@@ -179,9 +179,9 @@ export function VirtualThali3DShowcase() {
           {
             x: item.startX,
             y: item.startY,
-            scale: 0.55,
-            opacity: 0.15,
-            rotation: -item.endRotate * 1.5,
+            scale: 0.72,
+            opacity: 0.9,
+            rotation: -item.endRotate * 1.3,
           },
           {
             x: item.endX,
@@ -349,9 +349,9 @@ export function VirtualThali3DShowcase() {
           {/* Central Bouncing Platter */}
           <motion.div
             ref={centerPlatterRef}
-            initial={{ scale: 0.85, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.35 }}
+            initial={{ scale: 0.92 }}
+            whileInView={{ scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ type: "spring", stiffness: 170, damping: 16 }}
             className="relative z-10 h-60 w-60 rounded-full border-[3px] border-gold/80 bg-obsidian shadow-[0_32px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(200,157,84,0.22)] sm:h-80 sm:w-80"
           >
@@ -413,9 +413,9 @@ export function VirtualThali3DShowcase() {
                   key={ing.id}
                   type="button"
                   onClick={() => setSelectedId(ing.id)}
-                  initial={{ opacity: 0, y: 18, scale: 0.94 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  initial={{ y: 12, scale: 0.95 }}
+                  whileInView={{ y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.1 }}
                   transition={{
                     type: "spring",
                     stiffness: 200,
