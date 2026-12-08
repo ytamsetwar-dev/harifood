@@ -17,10 +17,10 @@ import { BRAND_INFO } from "@/data/menuData";
 import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
-  { href: "/#tiffin", label: "Tiffin & PG" },
-  { href: "/#menu", label: "Signature Menu" },
-  { href: "/#party-caterers", label: "Hari Food Caterers" },
-  { href: "/#catering", label: "Banquet Tiers" },
+  { href: "/#catering", label: "Banquet Packages" },
+  { href: "/#short-snacks-menus", label: "Short & Snacks" },
+  { href: "/#catering-visualizer", label: "Live Buffet" },
+  { href: "/tiffin", label: "Daily Tiffin & Menu" },
   { href: "/gallery", label: "Gallery" },
 ];
 
@@ -70,7 +70,7 @@ export function Navbar() {
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5">
-                  {link.href === "/#party-caterers" && (
+                  {link.href === "/tiffin" && (
                     <Sparkles
                       className={`h-3 w-3 transition-colors ${
                         isHovered ? "text-obsidian" : "text-saffron-light"
@@ -86,14 +86,13 @@ export function Navbar() {
 
         {/* Right Crisp Single-Line Action Cluster */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-          <button
-            type="button"
-            onClick={() => setPauseModalOpen(true)}
-            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/30 bg-[#220B08] px-3.5 py-2 text-xs font-semibold text-sandstone-light transition hover:border-gold hover:bg-gold/15"
+          <Link
+            href="/tiffin"
+            className="hidden md:inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gold/35 bg-[#220B08] px-3.5 py-2 text-xs font-semibold text-sandstone-light transition hover:border-gold hover:bg-gold/15"
           >
-            <PauseCircle className="h-3.5 w-3.5 text-saffron-light shrink-0" />
-            <span>Pause Meal</span>
-          </button>
+            <Sparkles className="h-3.5 w-3.5 text-saffron-light shrink-0" />
+            <span>Tiffin &amp; PG</span>
+          </Link>
 
           <Link
             href="/admin"

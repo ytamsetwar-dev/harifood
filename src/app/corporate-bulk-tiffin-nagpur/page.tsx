@@ -24,7 +24,7 @@ export default function CorporateBulkTiffinPage() {
       subheadline="Punctual, spill-proof pure vegetarian meal boxes and executive trays for 25 to 500+ guests. Trusted by offices, coaching centers, hospitals, and government departments across Nagpur."
       heroImage="/images/hero-banner-4k.jpg"
       primaryCtaLabel="View Full Bulk & Box Options"
-      primaryCtaHref="/#tiffin"
+      primaryCtaHref="/tiffin#tiffin"
       secondaryWhatsAppText="Namaste Hari Food Hospitality! 🙏 We need an official Corporate / Bulk Tiffin quote in Nagpur (25+ Pax)."
       secondaryEstimatedValue={3750}
       secondaryLeadType="bulk_box"

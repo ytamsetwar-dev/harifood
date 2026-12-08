@@ -22,12 +22,12 @@ export function Footer() {
           <div className="md:col-span-5 space-y-4">
             <BrandLogo variant="dark" size={58} showWordmark />
             <p className="max-w-md text-xs leading-relaxed text-sandstone-light/80">
-              {BRAND_INFO.kitchenName}. Pure-vegetarian homestyle tiffin mess,
-              PG student meal plans, corporate boxes, fast food &amp;{" "}
               <strong className="text-gold-light">
                 {BRAND_INFO.cateringBrandName}
               </strong>{" "}
-              for weddings &amp; parties across Nagpur.
+              ({BRAND_INFO.name}) — Best Pure-Veg Wedding, Birthday, Corporate &amp;
+              Short-Menu Catering Services in Nagpur (15 to 1,500+ Plates), backed
+              by our Sarvashree Nagar Daily Mega Kitchen.
             </p>
             <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-herb/25 px-3.5 py-2 text-xs font-semibold text-emerald-300">
               <ShieldCheck className="h-4 w-4" />
@@ -90,19 +90,29 @@ export function Footer() {
             </p>
             <ul className="space-y-2 text-sandstone-light/80">
               <li>
-                <a href="/#tiffin" className="hover:text-gold-light">
-                  Daily Thali &amp; PG Monthly Plans
+                <a href="/#catering" className="hover:text-gold-light">
+                  Wedding &amp; Event Catering (500–1,500+)
                 </a>
               </li>
               <li>
-                <a href="/#menu" className="hover:text-gold-light">
-                  South Indian &amp; Indo-Chinese Menu
+                <a href="/#short-snacks-menus" className="hover:text-gold-light">
+                  Short Menus, Snacks &amp; Veg Trays
                 </a>
               </li>
               <li>
-                <a href="/#party-caterers" className="hover:text-gold-light">
-                  {BRAND_INFO.cateringBrandName} (Parties &amp; Events)
+                <a href="/#catering-visualizer" className="hover:text-gold-light">
+                  Interactive Buffet &amp; ₹399 Tasting Box
                 </a>
+              </li>
+              <li>
+                <Link href="/tiffin" className="text-gold-light font-semibold hover:underline">
+                  Daily Tiffin, PG Mess &amp; Menu Book (/tiffin)
+                </Link>
+              </li>
+              <li>
+                <Link href="/veg-catering-nagpur" className="hover:text-gold-light">
+                  Pure Veg Catering Nagpur Guide
+                </Link>
               </li>
               <li>
                 <Link href="/gallery" className="hover:text-gold-light">
@@ -124,26 +134,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/pg-hostel-mess-sarvashree-nagar"
-                  className="hover:text-gold-light"
-                >
-                  PG Mess Sarvashree Nagar
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/veg-catering-nagpur"
-                  className="hover:text-gold-light"
-                >
-                  Pure Veg Catering Nagpur
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/corporate-bulk-tiffin-nagpur"
                   className="hover:text-gold-light"
                 >
-                  Corporate Bulk Tiffins
+                  Corporate Bulk Boxes
                 </Link>
               </li>
               <li>

@@ -1,22 +1,21 @@
 import React from "react";
-import { CutoffCountdownBanner } from "@/components/CutoffCountdownBanner";
 import { Navbar } from "@/components/Navbar";
 import { Hero3DStage } from "@/components/Hero3DStage";
-import { MovingDishCarousel } from "@/components/MovingDishCarousel";
-import { VirtualThali3DShowcase } from "@/components/VirtualThali3DShowcase";
-import { KitchenStorySection } from "@/components/KitchenStorySection";
-import { TiffinAndPlannerSection } from "@/components/TiffinAndPlannerSection";
-import { AlaCarteMenuSection } from "@/components/AlaCarteMenuSection";
 import { PartyEventsSection } from "@/components/PartyEventsSection";
+import { CateringShortMenusSection } from "@/components/CateringShortMenusSection";
 import { CateringSection } from "@/components/CateringSection";
-import { GrowthRetentionSection } from "@/components/GrowthRetentionSection";
+import { KitchenStorySection } from "@/components/KitchenStorySection";
 import { ModernGalleryShowcase } from "@/components/ModernGalleryShowcase";
+import { GrowthRetentionSection } from "@/components/GrowthRetentionSection";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
 import { PauseMealModal } from "@/components/PauseMealModal";
 import { Footer } from "@/components/Footer";
 import { AmbientGoldCanvas } from "@/components/AmbientGoldCanvas";
-import { ScrollProgressRibbon } from "@/components/ScrollProgressRibbon";
+import {
+  CATERING_CHAPTERS,
+  ScrollProgressRibbon,
+} from "@/components/ScrollProgressRibbon";
 
 export default function HomePage() {
   return (
@@ -24,45 +23,33 @@ export default function HomePage() {
       {/* 60fps 3D Projected Golden Saffron & Ember Atmosphere */}
       <AmbientGoldCanvas />
 
-      {/* Scroll Progress Line & Right-Edge Chapter Navigator */}
-      <ScrollProgressRibbon />
-
-      {/* Live Kitchen Cut-Off Countdown Banner */}
-      <CutoffCountdownBanner />
+      {/* Scroll Progress Line & Right-Edge Catering Chapter Navigator */}
+      <ScrollProgressRibbon chapters={CATERING_CHAPTERS} />
 
       {/* Main Navigation */}
       <Navbar />
 
       <main className="relative z-20">
-        {/* 4K Backdrop + Interactive 3D Revolving Dish Carousel Hero */}
+        {/* Luxury Pure-Veg Catering in Nagpur Hero */}
         <Hero3DStage />
-
-        {/* Scroll-Driven 3D Kinetic Dishes in Motion */}
-        <MovingDishCarousel />
-
-        {/* Interactive 3D Exploded Brass Thali & Katori Anatomy */}
-        <VirtualThali3DShowcase />
-
-        {/* Classic Editorial Kitchen Hygiene Story (Ivory & Gold) */}
-        <KitchenStorySection />
-
-        {/* Full-Width Daily Tiffin, Build-Your-Own Thali, Weekly Planner & Bulk Boxes */}
-        <TiffinAndPlannerSection />
-
-        {/* Classic Editorial 2-Column À La Carte Tasting Menu */}
-        <AlaCarteMenuSection />
 
         {/* Dedicated Party & Event Wing: Hari Food Caterers */}
         <PartyEventsSection />
 
-        {/* Grand Catering Packages & Interactive Plate Calculator */}
+        {/* Short Menus (15-100 Pax), Snacks (₹200-₹250) & 9 Box-Packed Veg Trays */}
+        <CateringShortMenusSection />
+
+        {/* Grand 500–1,500+ Plate Packages, Live Buffet Visualizer & ₹399 Tasting Box */}
         <CateringSection />
 
-        {/* Modern 3D Architectural Kitchen & Banquet Gallery */}
+        {/* 4s Live Kitchen Steam Reel & FSSAI Hygiene Trust Pillars */}
+        <KitchenStorySection />
+
+        {/* Architectural Banquet & Mega Kitchen Gallery */}
         <ModernGalleryShowcase />
 
-        {/* Nagpur Delivery Zones, Pause/Referral & Review Booster */}
-        <GrowthRetentionSection />
+        {/* Nagpur Event Venue Coverage, Daily Tiffin Link & Review Booster */}
+        <GrowthRetentionSection variant="catering" />
       </main>
 
       <Footer />

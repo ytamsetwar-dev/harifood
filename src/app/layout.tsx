@@ -14,22 +14,23 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://harifoodhospitality.com"),
   title: {
     default:
-      "Hari Food Hospitality | Best Pure Veg Tiffin & Catering in Dighori, Nagpur",
-    template: "%s | Hari Food Hospitality Nagpur",
+      "Best Catering Services in Nagpur | Hari Food Hospitality — Pure Veg Wedding & Event Caterers",
+    template: "%s | Hari Food Hospitality — Best Catering Services in Nagpur",
   },
   description:
-    "Hari Food Hospitality (Hariom Catering — Daily Mega Kitchen & Hari Food Caterers) at Sarvashree Nagar, Dighori, Nagpur. FSSAI 21526055000258 certified 100% Pure Veg Daily Tiffins from ₹80, PG Monthly Plans, Fresh Fast Food & Wedding Catering (25–1500+ Plates).",
+    "Looking for the best catering services in Nagpur? Hari Food Hospitality (Hari Food Caterers & Hari Om Catering) offers 100% Pure Veg Wedding Banquets (500–1,500+ Plates), Short Party Combos (₹10,000–₹28,000), Event Snacks Catering (₹200–₹250/pax), Box-Packed Executive Veg Trays, Live Chaat/Dosa Counters & FSSAI 21526055000258 certified hospitality across Nagpur.",
   keywords: [
-    "Hari Food Hospitality",
-    "harifoodhospitality.com",
+    "Best Catering Services in Nagpur",
+    "Top Pure Veg Caterers in Nagpur",
+    "Wedding Caterers in Nagpur",
+    "Hari Food Hospitality Nagpur",
     "Hari Food Caterers Nagpur",
     "Hari Om Catering Nagpur",
-    "Daily Mega Kitchen Dighori",
-    "Best Tiffin Service in Dighori Nagpur",
-    "PG Hostel Mess Sarvashree Nagar Nagpur",
-    "Pure Veg Catering Nagpur",
-    "Corporate Bulk Tiffin Nagpur",
-    "Nikhil Yerguntwar Catering",
+    "Party Catering Services Nagpur",
+    "Corporate Catering in Nagpur",
+    "Snacks Catering 25 to 200 People Nagpur",
+    "Box Packed Veg Tray Catering Nagpur",
+    "Nikhil Yerguntwar Catering Nagpur",
   ],
   alternates: {
     canonical: "/",
@@ -44,17 +45,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://harifoodhospitality.com",
-    siteName: "Hari Food Hospitality",
+    siteName: "Hari Food Hospitality — Best Catering Services in Nagpur",
     title:
-      "Hari Food Hospitality — Daily Mega Kitchen & Hari Food Caterers, Nagpur",
+      "Best Pure-Veg Catering Services in Nagpur — Hari Food Hospitality & Hari Food Caterers",
     description:
-      "100% Pure Veg FSSAI Certified Kitchen in Sarvashree Nagar / Dighori, Nagpur. ₹80 Daily Thali, ₹99 PG Trial Meal, Fresh Dosas & Indo-Chinese, and 25–1500+ Plate Catering.",
+      "Book Nagpur's top-rated 100% Pure Veg Catering for Weddings (500–1,500+ Plates), Short Party Menus (15–100 Pax from ₹10k), Event Snacks (₹200–₹250/pax), and Live Chaat/Dosa Banquets.",
     images: [
+      {
+        url: "/images/grand-catering.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Best Pure Veg Wedding & Banquet Catering Services in Nagpur — Hari Food Hospitality",
+      },
       {
         url: "/images/hero-banner-4k.jpg",
         width: 1200,
         height: 630,
-        alt: "Hari Food Hospitality Pure Veg Royal Feast & Daily Mega Kitchen Nagpur",
+        alt: "Hari Food Caterers Royal Buffet Spread in Nagpur",
       },
       {
         url: "/images/hari-logo.png",
@@ -66,10 +73,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Hari Food Hospitality | Pure Veg Daily Mega Kitchen & Catering Nagpur",
+    title:
+      "Best Catering Services in Nagpur | Hari Food Hospitality (25–1500+ Plates)",
     description:
-      "₹80 Daily Tiffin, ₹99 PG Trial Meal, and 25–1500+ Plate Pure Veg Catering in Dighori / Sarvashree Nagar, Nagpur. Order directly on WhatsApp +91 9145097535.",
-    images: ["/images/hero-banner-4k.jpg"],
+      "100% Pure Veg Weddings, Birthdays, Short Party Combos (₹10k–₹28k), Snacks (₹200–₹250/pax) & Live Buffet Setup in Nagpur. WhatsApp +91 9145097535.",
+    images: ["/images/grand-catering.jpg"],
   },
   robots: {
     index: true,
@@ -88,32 +96,33 @@ const JSON_LD_SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": ["FoodEstablishment", "CateringService", "LocalBusiness"],
+      "@type": ["CateringService", "FoodEstablishment", "LocalBusiness"],
       "@id": "https://harifoodhospitality.com/#organization",
-      name: "Hari Food Hospitality",
+      name: "Hari Food Hospitality — Best Catering Services in Nagpur",
       alternateName: [
-        "Hari Om Catering",
-        "Hari Food Caterers",
-        "Daily Mega Kitchen",
+        "Hari Food Caterers Nagpur",
+        "Hari Om Catering Nagpur",
         "Hariom Caterers Nagpur",
+        "Best Pure Veg Caterers in Nagpur",
       ],
       url: "https://harifoodhospitality.com",
       logo: "https://harifoodhospitality.com/images/hari-logo.png",
       image: [
+        "https://harifoodhospitality.com/images/grand-catering.jpg",
         "https://harifoodhospitality.com/images/hero-banner-4k.jpg",
-        "https://harifoodhospitality.com/images/hero-thali.jpg",
         "https://harifoodhospitality.com/images/kitchen-wall.jpg",
       ],
       description:
-        "100% Pure Vegetarian FSSAI Certified Daily Mega Kitchen & Grand Catering Service in Sarvashree Nagar / Dighori, Nagpur. Offering daily tiffin boxes, PG hostel meal plans, fresh South Indian & Indo-Chinese dishes, corporate boxes, and 25 to 1500+ plate event catering.",
+        "Rated among the best 100% Pure Vegetarian Catering Services in Nagpur. Specializing in 500–1,500+ plate Wedding Banquets, Short Party Menus (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/person), Box-Packed Corporate Trays, Live Chaat/Dosa Stalls, and FSSAI certified hygienic preparation.",
       telephone: "+919145097535",
-      priceRange: "₹₹",
+      priceRange: "₹₹–₹₹₹",
       servesCuisine: [
         "Pure Vegetarian Indian",
-        "North Indian",
-        "South Indian",
+        "Royal Wedding Banquet",
+        "North Indian & Rajasthani",
+        "Vidarbha & Maharashtrian",
+        "South Indian Live Tawa",
         "Indo-Chinese",
-        "Maharashtrian",
       ],
       founder: {
         "@type": "Person",
@@ -135,17 +144,63 @@ const JSON_LD_SCHEMA = {
         longitude: 79.1336,
       },
       areaServed: [
+        "Nagpur",
         "Sarvashree Nagar",
         "Dighori",
         "Dighori Naka",
         "Hudkeshwar Road",
         "Umred Road",
-        "Narsala",
-        "Besa",
         "Manewada",
+        "Besa",
+        "Pratap Nagar",
+        "Dharampeth",
+        "Wardha Road",
+        "Civil Lines Nagpur",
         "Sakardara",
-        "Nagpur",
+        "Narsala",
       ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Nagpur Pure Veg Catering & Event Packages",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            name: "Short Party Menu (15–100 Guests)",
+            price: "10000",
+            priceCurrency: "INR",
+          },
+          {
+            "@type": "Offer",
+            name: "Event Snacks Catering (50–200 People)",
+            price: "200",
+            priceCurrency: "INR",
+          },
+          {
+            "@type": "Offer",
+            name: "Event Snacks Catering (25–50 People)",
+            price: "250",
+            priceCurrency: "INR",
+          },
+          {
+            "@type": "Offer",
+            name: "Basic Wedding Catering (500 Plates)",
+            price: "150000",
+            priceCurrency: "INR",
+          },
+          {
+            "@type": "Offer",
+            name: "Standard Royal Catering (500 Plates)",
+            price: "230000",
+            priceCurrency: "INR",
+          },
+          {
+            "@type": "Offer",
+            name: "Platinum Ultra-Luxury Banquet (500 Plates)",
+            price: "275000",
+            priceCurrency: "INR",
+          },
+        ],
+      },
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -175,6 +230,27 @@ const JSON_LD_SCHEMA = {
         name: "FSSAI License Number",
         value: "21526055000258",
       },
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Which is the best 100% pure-veg catering service in Nagpur?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Hari Food Hospitality (Hari Food Caterers & Hari Om Catering) in Sarvashree Nagar, Nagpur is FSSAI licensed (21526055000258) and trusted for weddings, birthdays, corporate events, short party combos (15–100 guests), and snacks catering (25–200 guests) with pure sunflower oil and a +10% complimentary food buffer on 500+ plate bookings.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are snacks catering & short party catering rates in Nagpur?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Snacks catering is ₹250 per person for 25–50 people and ₹200 per person for 50–200 people (with complimentary mineral water bottles). Fixed Short Menu party combos start at ₹10,000 for 15–25 guests up to ₹28,000 for 71–100 guests.",
+          },
+        },
+      ],
     },
   ],
 };

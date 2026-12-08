@@ -24,7 +24,7 @@ export default function PgHostelMessPage() {
       subheadline="Tired of oily hostel food? Switch to Hari Food Hospitality Daily Mega Kitchen — rotating Monday–Sunday Ghar Ka Khana menus, 1-tap meal pause when you travel home, and our HARI-FRIEND20 hostel referral reward."
       heroImage="/images/mega-kitchen.jpg"
       primaryCtaLabel="View Mon–Sun Weekly Mess Menu"
-      primaryCtaHref="/#tiffin"
+      primaryCtaHref="/tiffin#tiffin"
       secondaryWhatsAppText="Namaste Hari Food Hospitality! 🙏 I am a PG / Hostel student looking for the ₹99 Trial Meal & Monthly Mess Plan in Sarvashree Nagar."
       secondaryEstimatedValue={99}
       secondaryLeadType="tiffin"

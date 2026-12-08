@@ -12,22 +12,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/veg-catering-nagpur`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/tiffin`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.92,
+    },
+    {
       url: `${baseUrl}/tiffin-service-dighori-nagpur`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.95,
+      priority: 0.88,
     },
     {
       url: `${baseUrl}/pg-hostel-mess-sarvashree-nagar`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/veg-catering-nagpur`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.95,
+      priority: 0.88,
     },
     {
       url: `${baseUrl}/corporate-bulk-tiffin-nagpur`,

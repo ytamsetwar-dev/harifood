@@ -3,19 +3,35 @@
 import React, { useEffect, useState } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 
-const CHAPTERS = [
-  { id: "top", label: "01 Royal Stage" },
-  { id: "thali-3d", label: "02 Royal Thali" },
-  { id: "kitchen", label: "03 Mega Kitchen" },
-  { id: "tiffin", label: "04 Tiffin & PG" },
-  { id: "menu", label: "05 Signature Menu" },
-  { id: "party-caterers", label: "06 Hari Food Caterers" },
-  { id: "catering", label: "07 Banquet Tiers" },
-  { id: "gallery", label: "08 Kitchen Gallery" },
-  { id: "zones", label: "09 Nagpur Zones" },
+export interface ChapterItem {
+  id: string;
+  label: string;
+}
+
+export const CATERING_CHAPTERS: ChapterItem[] = [
+  { id: "top", label: "01 Catering Hub" },
+  { id: "party-caterers", label: "02 Party Formats" },
+  { id: "short-snacks-menus", label: "03 Short & Snacks" },
+  { id: "catering", label: "04 Banquet Tiers" },
+  { id: "catering-visualizer", label: "05 Live Buffet" },
+  { id: "kitchen", label: "06 Mega Kitchen" },
+  { id: "gallery", label: "07 Event Gallery" },
+  { id: "zones", label: "08 Nagpur Zones" },
 ];
 
-export function ScrollProgressRibbon() {
+export const TIFFIN_CHAPTERS: ChapterItem[] = [
+  { id: "top", label: "01 Daily Tiffin" },
+  { id: "thali-3d", label: "02 Royal Thali" },
+  { id: "tiffin", label: "03 PG & Planner" },
+  { id: "menu", label: "04 Spiral Book" },
+  { id: "zones", label: "05 Delivery Zones" },
+];
+
+export function ScrollProgressRibbon({
+  chapters = CATERING_CHAPTERS,
+}: {
+  chapters?: ChapterItem[];
+}) {
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 140,
@@ -23,7 +39,7 @@ export function ScrollProgressRibbon() {
     restDelta: 0.001,
   });
 
-  const [activeId, setActiveId] = useState("top");
+  const [activeId, setActiveId] = useState(chapters[0]?.id || "top");
 
   useEffect(() => {
     if (window.innerWidth < 1280) return;
@@ -32,10 +48,10 @@ export function ScrollProgressRibbon() {
     const evaluate = () => {
       rafId = 0;
       const mid = window.scrollY + window.innerHeight * 0.4;
-      for (let i = CHAPTERS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(CHAPTERS[i].id);
+      for (let i = chapters.length - 1; i >= 0; i--) {
+        const el = document.getElementById(chapters[i].id);
         if (el && el.offsetTop <= mid) {
-          setActiveId((prev) => (prev === CHAPTERS[i].id ? prev : CHAPTERS[i].id));
+          setActiveId((prev) => (prev === chapters[i].id ? prev : chapters[i].id));
           break;
         }
       }
@@ -51,7 +67,7 @@ export function ScrollProgressRibbon() {
       window.removeEventListener("scroll", onScroll);
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [chapters]);
 
   return (
     <>
@@ -67,7 +83,7 @@ export function ScrollProgressRibbon() {
         aria-label="Section Chapters"
         className="fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 xl:flex flex-col items-end gap-3"
       >
-        {CHAPTERS.map((chap) => {
+        {chapters.map((chap) => {
           const active = chap.id === activeId;
           return (
             <a

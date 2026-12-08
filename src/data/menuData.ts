@@ -942,3 +942,231 @@ export const KITCHEN_PILLARS = [
     metric: "Freshly Ground Daily",
   },
 ];
+
+// --- CATERING SHORT MENU, EXECUTIVE BOX TRAYS & SNACKS MENUS ---
+
+export interface ShortMenuSlab {
+  id: string;
+  personsLabel: string;
+  minPersons: number;
+  maxPersons: number;
+  price: number;
+}
+
+export const SHORT_MENU_SLABS: ShortMenuSlab[] = [
+  { id: "slab-15-25", personsLabel: "15 – 25 Persons", minPersons: 15, maxPersons: 25, price: 10000 },
+  { id: "slab-26-50", personsLabel: "26 – 50 Persons", minPersons: 26, maxPersons: 50, price: 18000 },
+  { id: "slab-51-70", personsLabel: "51 – 70 Persons", minPersons: 51, maxPersons: 70, price: 23000 },
+  { id: "slab-71-100", personsLabel: "71 – 100 Persons", minPersons: 71, maxPersons: 100, price: 28000 },
+];
+
+export interface ShortMenuOption {
+  number: number;
+  title: string;
+  items: string;
+  tag: string;
+}
+
+export const SHORT_MENU_OPTIONS: ShortMenuOption[] = [
+  {
+    number: 1,
+    title: "Punjabi Chole Feast",
+    items: "Chola Bhatura, Dahi Wada, Gulab Jamun, Veg Pulao",
+    tag: "Party Favorite",
+  },
+  {
+    number: 2,
+    title: "Mumbai Chowpatty Combo",
+    items: "Pav Bhaji, Tawa Pulao, Boondi Raita, Rasgulla",
+    tag: "Crowd Pleaser",
+  },
+  {
+    number: 3,
+    title: "South Indian Delight",
+    items: "Masala Dosa, Sambar, Chutney, Dahi Bhat, One Sweet",
+    tag: "Light & Crisp",
+  },
+  {
+    number: 4,
+    title: "Indo-Chinese Wok Party",
+    items: "Veg Noodles, Veg Manchurian, Veg Fried Rice, Ice Cream",
+    tag: "Youth Favorite",
+  },
+  {
+    number: 5,
+    title: "Shahi Paratha & Biryani",
+    items: "Stuff Paratha, Veg Biryani, Dahi Wada, One Sweet",
+    tag: "Rich Spread",
+  },
+  {
+    number: 6,
+    title: "Nagpur Vidarbha Traditional",
+    items: "Baigan Bharta, Bhakri, Gola Bhat, Kadhi, Jalebi",
+    tag: "Regional Hit",
+  },
+  {
+    number: 7,
+    title: "Classic Comfort Thali",
+    items: "Seasonal Veg (Non-Paneer), Dal Fry, Rice, Fulka, One Sweet",
+    tag: "Home Style",
+  },
+  {
+    number: 8,
+    title: "Royal Chaat Carnival",
+    items: "Pani Puri, Dahi Papdi, Ragda Pattice & One Sweet",
+    tag: "Live Stalls",
+  },
+  {
+    number: 9,
+    title: "Kids & Cafe Fusion",
+    items: "Mini Pizza, Pasta (Red + White), Tawa Pulao, Ice Cream",
+    tag: "Birthday Special",
+  },
+  {
+    number: 10,
+    title: "Satvik Upavas Special",
+    items: "Rajgira Puri, Jeera Aloo, Bhagar, Aamti, Batata Shira",
+    tag: "Fasting Menu",
+  },
+];
+
+export interface BoxPackedTray {
+  id: string;
+  name: string;
+  price: number;
+  items: string;
+  badge?: string;
+}
+
+export const BOX_PACKED_TRAYS: BoxPackedTray[] = [
+  {
+    id: "tray-special-veg",
+    name: "Special Veg Tray (Box Packed)",
+    price: 360,
+    badge: "Royal Executive",
+    items:
+      "4 Fulka, Veg Pulao, Paneer Veg, Seasonal Veg (Non-Paneer), Dal Fry, Pickle, Onion, Lemon, Sprouts, 2 Pc Sweets, Dahi Katori, Papad, Cut Fruits",
+  },
+  {
+    id: "tray-veg",
+    name: "Veg Tray (Box Packed)",
+    price: 340,
+    badge: "Most Ordered",
+    items:
+      "2 Paratha / 3 Fulka, Veg Pulao, Paneer Veg, Seasonal Veg (Non-Paneer), Dal Fry, 2 Pc Sweets or Cut Fruits, Pickle, Onion, Lemon, Papad",
+  },
+  {
+    id: "tray-vardhadi",
+    name: "Vardhadi Veg Tray (Box Packed)",
+    price: 250,
+    badge: "Nagpur Special",
+    items:
+      "2 Bhakri, Jhunka, Masala Bhat, Baigan Bharta, Thecha, Onion, Lemon, Papad, Chirota (2 Pc)",
+  },
+  {
+    id: "tray-mini-veg",
+    name: "Mini Veg Tray",
+    price: 200,
+    items:
+      "2 Fulka, Veg Pulao, Paneer Veg, Seasonal Veg (Non-Paneer), Dal Fry, 1 Pc Sweet, Pickle, Onion, Lemon",
+  },
+  {
+    id: "tray-economy-veg",
+    name: "Economy Veg Tray",
+    price: 150,
+    badge: "Value Corporate",
+    items:
+      "2 Fulka, Veg Pulao, Paneer Veg, Seasonal Veg (Non-Paneer), Dal Fry, 1 Pc Sweet, Pickle, Onion, Lemon",
+  },
+  {
+    id: "tray-upavas",
+    name: "Upavas Tray (Box Packed)",
+    price: 300,
+    badge: "Vrat / Pooja",
+    items:
+      "Sabudana Khichadi, Aloo Bhaji, Thalipeeth, 1 Pc Sweet, Dahi Chutney, Dahi",
+  },
+  {
+    id: "tray-mini-upavas",
+    name: "Mini Upavas Tray (Box Packed)",
+    price: 250,
+    items:
+      "Sabudana Khichadi, Aloo Bhaji, 1 Thalipeeth, 1 Pc Sweet, Dahi Chutney, Dahi",
+  },
+  {
+    id: "tray-diet",
+    name: "Diet Tray",
+    price: 250,
+    badge: "Low-Oil Clean",
+    items:
+      "2 Small Bhakri, Unpolished Rice, Jeera Dal, 1 Green Leafy Veg, 1 Normal Veg, Soaked Sprouts, Methi & Garlic, Lemon, Papaya or Pineapple",
+  },
+  {
+    id: "tray-executive",
+    name: "Executive Tray",
+    price: 120,
+    badge: "Meeting Starter",
+    items:
+      "2 Small Fulka, Plain Basmati Rice, Normal Veg, Dal Fry, Koshimbir, 1 Pc Sweet, Onion, Lemon, Pickle",
+  },
+];
+
+export interface SnacksTier {
+  id: string;
+  peopleLabel: string;
+  minPeople: number;
+  maxPeople: number;
+  ratePerPerson: number;
+}
+
+export const SNACKS_TIERS: SnacksTier[] = [
+  {
+    id: "snacks-25-50",
+    peopleLabel: "25 to 50 People",
+    minPeople: 25,
+    maxPeople: 50,
+    ratePerPerson: 250,
+  },
+  {
+    id: "snacks-50-200",
+    peopleLabel: "50 to 200 People",
+    minPeople: 50,
+    maxPeople: 200,
+    ratePerPerson: 200,
+  },
+];
+
+export interface SnacksComboOption {
+  number: number;
+  title: string;
+  items: string;
+}
+
+export const SNACKS_COMBO_OPTIONS: SnacksComboOption[] = [
+  {
+    number: 1,
+    title: "South Indian & Tea Breakfast",
+    items: "Idli, Wada, Sambar, Chutney, Tea, Coffee, Bread-Butter",
+  },
+  {
+    number: 2,
+    title: "Mumbai Street & Upma Combo",
+    items: "Upma, Vadapav, Lasan Chutney, Tea, Coffee",
+  },
+  {
+    number: 3,
+    title: "Paratha & Grilled Sandwich",
+    items: "Aloo Paratha, Veg Sandwich, Tea, Coffee",
+  },
+  {
+    number: 4,
+    title: "Nagpur Classic Poha & Rassa",
+    items: "Aloo Poha, Chana Rassa, Batata Vada, Tea, Coffee",
+  },
+  {
+    number: 5,
+    title: "Pure Upavas / Fasting Hi-Tea",
+    items:
+      "Bhagar, Aamti, Sabudana Vada or Upvas Thalipeeth, Dahi Chutney, Tea, Coffee",
+  },
+];

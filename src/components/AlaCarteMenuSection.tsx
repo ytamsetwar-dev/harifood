@@ -396,7 +396,7 @@ function BackCoverLeaf({ onReopen }: { onReopen?: () => void }) {
 
         <div className="flex w-full max-w-xs flex-col gap-2.5">
           <a
-            href="#party-caterers"
+            href="/#party-caterers"
             className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-6 py-3 text-xs font-bold text-obsidian shadow-gold transition hover:scale-105"
           >
             Explore Party Catering
@@ -1103,7 +1103,7 @@ export function AlaCarteMenuSection() {
               {BRAND_INFO.cateringBrandName}
             </p>
             <a
-              href="#party-caterers"
+              href="/#catering-visualizer"
               className="mt-3 inline-block rounded-full bg-gold-gradient px-4 py-1.5 text-[11px] font-bold text-obsidian"
             >
               Design Live Buffet →

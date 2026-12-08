@@ -126,7 +126,7 @@ export default function QrScanPage() {
                 Repeat Tiffin →
               </button>
               <Link
-                href="/#menu"
+                href="/tiffin#menu"
                 className="inline-flex items-center justify-center gap-1 rounded-xl border border-gold/40 bg-obsidian py-3 text-xs font-bold text-gold-light"
               >
                 <UtensilsCrossed className="h-3.5 w-3.5" />

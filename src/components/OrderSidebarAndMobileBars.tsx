@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   Bot,
@@ -322,34 +323,34 @@ export function MobileNavigationAndCart() {
         className="fixed inset-x-0 bottom-0 z-40 border-t border-gold/25 bg-[#160806]/95 md:hidden"
       >
         <div className="grid grid-cols-5 py-2 text-center text-[10px] font-semibold text-ivory/75">
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="flex flex-col items-center gap-1 hover:text-gold-light"
           >
             <Home className="h-4 w-4 text-gold" />
-            <span>Home</span>
-          </a>
+            <span>Catering</span>
+          </Link>
           <a
-            href="#menu"
+            href="/#short-snacks-menus"
             className="flex flex-col items-center gap-1 hover:text-gold-light"
           >
             <UtensilsCrossed className="h-4 w-4 text-gold" />
-            <span>Menu</span>
+            <span>Short Menu</span>
           </a>
           <a
-            href="#tiffin"
-            className="flex flex-col items-center gap-1 hover:text-gold-light"
-          >
-            <ShoppingBag className="h-4 w-4 text-gold" />
-            <span>Tiffin</span>
-          </a>
-          <a
-            href="#catering"
+            href="/#catering"
             className="flex flex-col items-center gap-1 hover:text-gold-light"
           >
             <CalendarRange className="h-4 w-4 text-gold" />
-            <span>Catering</span>
+            <span>Banquet</span>
           </a>
+          <Link
+            href="/tiffin"
+            className="flex flex-col items-center gap-1 hover:text-gold-light"
+          >
+            <ShoppingBag className="h-4 w-4 text-gold" />
+            <span>Daily Tiffin</span>
+          </Link>
           <button
             type="button"
             onClick={() => setWaiterBotOpen(true)}

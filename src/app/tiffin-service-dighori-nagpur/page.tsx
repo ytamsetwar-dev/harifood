@@ -24,7 +24,7 @@ export default function TiffinDighoriPage() {
       subheadline="Enjoy hot Ghar Ka Khana delivered straight from Plot No. 16, Sarvashree Nagar. Cooked fresh daily in 100% Pure Sunflower Oil and stone-ground MP Sharbati Chakki Atta — trusted by families, working professionals, and students across Dighori."
       heroImage="/images/hero-thali.jpg"
       primaryCtaLabel="Customize Your Thali & Weekly Menu"
-      primaryCtaHref="/#tiffin"
+      primaryCtaHref="/tiffin#tiffin"
       secondaryWhatsAppText="Namaste Hari Food Hospitality! 🙏 I found your Dighori Tiffin page and want to book today's Pure Veg Tiffin Box."
       secondaryEstimatedValue={80}
       secondaryLeadType="tiffin"
