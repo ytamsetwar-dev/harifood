@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { CutoffCountdownBanner } from "@/components/CutoffCountdownBanner";
 import { Navbar } from "@/components/Navbar";
 import { ModernGalleryShowcase } from "@/components/ModernGalleryShowcase";
 import { Footer } from "@/components/Footer";
@@ -10,8 +9,7 @@ import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen bg-[#1D0705] text-ivory">
-      <CutoffCountdownBanner />
+    <div className="min-h-screen bg-[#110806] text-[#FAF6EE]">
       <Navbar />
 
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">

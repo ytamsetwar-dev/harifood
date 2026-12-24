@@ -65,7 +65,7 @@ export function PwaInstallPrompt() {
   if (dismissed || (!deferredPrompt && !isIosHint)) return null;
 
   return (
-    <div className="fixed bottom-[134px] left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-gold/45 bg-[#1B0806]/95 p-3.5 text-ivory shadow-gold md:bottom-24 md:left-auto md:right-6 md:w-80">
+    <div className="fixed bottom-20 left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-[#D6B06A]/45 bg-[#110806]/95 p-3.5 text-[#FAF6EE] shadow-gold md:bottom-20 md:left-auto md:right-6 md:w-80">
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
           <img
@@ -84,7 +84,7 @@ export function PwaInstallPrompt() {
               </p>
             ) : (
               <p className="text-[10px] text-ivory/75">
-                1-tap Tiffin, Menu &amp; Catering access
+                1-tap Event Menus, Packages &amp; Quotes
               </p>
             )}
           </div>

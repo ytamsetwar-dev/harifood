@@ -3,6 +3,7 @@
 import React from "react";
 import { MapPin, ShieldCheck } from "lucide-react";
 import { BRAND_INFO, KITCHEN_PILLARS } from "@/data/menuData";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 
 export function KitchenStorySection() {
   return (
@@ -31,17 +32,21 @@ export function KitchenStorySection() {
         {/* Clean Split: Unobstructed Kitchen Photograph + 4 Hairline Rows */}
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#1F1714]/12 bg-white shadow-[0_20px_50px_rgba(31,23,20,0.08)]">
+            <Tilt3DCard
+              maxTilt={4}
+              glowColor="rgba(124, 45, 18, 0.14)"
+              className="overflow-hidden rounded-2xl border border-[#1F1714]/12 bg-white shadow-[0_24px_60px_rgba(31,23,20,0.1)]"
+            >
               <div className="aspect-[4/3]">
                 <img
                   src="/images/kitchen-wall.jpg"
-                  alt="Hari Food Hospitality Daily Mega Kitchen in Sarvashree Nagar Nagpur"
+                  alt="Hari Food Hospitality Pure-Veg Banquet Kitchen in Sarvashree Nagar Nagpur"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-            </div>
+            </Tilt3DCard>
             <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#1F1714]/65">
               <MapPin className="h-3.5 w-3.5 text-[#7C2D12]" />
               Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir, Nagpur

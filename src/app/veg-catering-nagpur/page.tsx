@@ -21,7 +21,7 @@ export default function VegCateringNagpurPage() {
       eyebrow="Hari Food Caterers • Weddings, Birthdays & Grand Events"
       headline="Royal Pure-Veg Catering in"
       highlightText="Nagpur"
-      subheadline="From 25-plate intimate house parties to 1,500-plate grand wedding receptions — Hari Food Caterers delivers multi-cuisine pure vegetarian spreads, live chaat & dosa stalls, and 10% complimentary extra food buffer on 500 & 1,000 plate bookings."
+      subheadline="Book Nagpur's premier 100% Pure Veg Catering for Weddings (500–1,500+ Plates), Short Party Combos (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/pax), Box-Packed Executive Veg Trays & Live Chaat/Dosa counters."
       heroImage="/images/grand-catering.jpg"
       primaryCtaLabel="Customize Dishes & Download PDF Quote"
       primaryCtaHref="/#catering-calculator"
@@ -105,8 +105,12 @@ export default function VegCateringNagpurPage() {
           a: "50% advance is required to lock the event date, with balance due prior to event start. Orders of 500 or 1000 plates receive a 10% complimentary extra food buffer.",
         },
         {
-          q: "Do you also cater small house parties and birthdays under 100 plates?",
-          a: "Yes! Our Small Event packages start from just 25 plates via Hari Food Caterers.",
+          q: "What are Short Party Menus & Snacks Catering rates in Nagpur?",
+          a: "Short Menu combos (10 curated options) are ₹10,000 for 15–25 guests, ₹18,000 for 26–50 guests, ₹23,000 for 51–70 guests, and ₹28,000 for 71–100 guests. Snacks catering is ₹250/person (25–50 pax) and ₹200/person (50–200 pax) with complimentary mineral water bottles.",
+        },
+        {
+          q: "Do you offer Box-Packed Executive Trays & ₹399 Tasting Box?",
+          a: "Yes! We supply 9 individual sealed Box Trays (₹120 Executive to ₹360 Special Veg, Vardhadi, Diet & Upavas Trays), plus a ₹399 Home Tasting Box that is 100% adjusted against final event bookings.",
         },
       ]}
     />

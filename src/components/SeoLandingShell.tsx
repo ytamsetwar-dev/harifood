@@ -4,17 +4,11 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, Check, MapPin, Phone, ShieldCheck, Sparkles } from "lucide-react";
 import { BRAND_INFO } from "@/data/menuData";
-import { CutoffCountdownBanner } from "@/components/CutoffCountdownBanner";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
-import { PauseMealModal } from "@/components/PauseMealModal";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
-import {
-  Heritage3DCaravanBorder,
-  HeritageFrieze,
-} from "@/components/HeritageFrieze";
 import { dispatchWhatsAppLead, formatINR } from "@/lib/whatsapp";
 
 export interface SeoHighlightCard {
@@ -68,8 +62,7 @@ export function SeoLandingShell({
   sourceSlug,
 }: SeoLandingShellProps) {
   return (
-    <div className="min-h-screen bg-obsidian text-ivory">
-      <CutoffCountdownBanner />
+    <div className="min-h-screen bg-[#110806] text-[#FAF6EE]">
       <Navbar />
 
       <main>
@@ -158,9 +151,8 @@ export function SeoLandingShell({
         </section>
 
         {/* Sandstone Heritage Packages & FAQs */}
-        <section className="relative bg-gradient-to-b from-[#FAF1E4] via-[#F4E3CA] to-[#EBD2AE] text-bronze">
-          <HeritageFrieze />
-          <div className="mx-auto w-full max-w-[1520px] px-4 py-16 sm:px-8 lg:px-12 sm:py-24 space-y-14">
+        <section className="relative bg-[#FAF6EE] text-[#1F1714] border-t border-[#1F1714]/10">
+          <div className="mx-auto w-full max-w-[1380px] px-5 py-16 sm:px-8 lg:px-12 sm:py-24 space-y-14">
             {/* Highlight Cards */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {cards.map((card) => (
@@ -262,15 +254,12 @@ export function SeoLandingShell({
               </div>
             </div>
           </div>
-          <Heritage3DCaravanBorder />
-          <HeritageFrieze flip />
         </section>
       </main>
 
       <Footer />
       <MobileNavigationAndCart />
       <WaiterBotDrawer />
-      <PauseMealModal />
     </div>
   );
 }

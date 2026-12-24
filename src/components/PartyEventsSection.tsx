@@ -1,43 +1,61 @@
 "use client";
 
 import React from "react";
+import { ArrowUpRight } from "lucide-react";
+import { Tilt3DCard } from "@/components/Tilt3DCard";
 
-const CELEBRATIONS = [
+interface CelebrationCard {
+  no: string;
+  tab: "banquets" | "short" | "snacks" | "trays";
+  title: string;
+  range: string;
+  price: string;
+  note: string;
+}
+
+const CELEBRATIONS: CelebrationCard[] = [
   {
     no: "01",
+    tab: "banquets",
     title: "Weddings & Receptions",
     range: "500 – 1,500+ Plates",
     price: "From ₹1,50,000",
-    note: "Turnkey multi-cuisine spreads with +10% complimentary extra food buffer.",
-    href: "#catering-menus",
+    note: "Basic, Standard & Platinum spreads with +10% complimentary food buffer.",
   },
   {
     no: "02",
+    tab: "short",
     title: "Short Party Combos",
     range: "15 – 100 Guests",
     price: "₹10,000 – ₹28,000",
-    note: "10 curated fixed menus for birthdays, anniversaries & family poojas.",
-    href: "#catering-menus",
+    note: "10 curated combos for birthdays, anniversaries & family celebrations.",
   },
   {
     no: "03",
+    tab: "snacks",
     title: "Snacks & Hi-Tea",
     range: "25 – 200 Guests",
     price: "₹200 – ₹250 / pax",
-    note: "Hot snacks combos with complimentary mineral water bottles.",
-    href: "#catering-menus",
+    note: "5 combo options with complimentary mineral water bottles included.",
   },
   {
     no: "04",
-    title: "Executive Veg Trays",
+    tab: "trays",
+    title: "Box-Packed Veg Trays",
     range: "Corporate & Bulk",
     price: "₹120 – ₹360 / tray",
-    note: "9 hygienic box-packed options including Vardhadi, Diet & Upavas trays.",
-    href: "#catering-menus",
+    note: "9 hygienic options: Special Veg, Vardhadi, Diet, Upavas & Executive trays.",
   },
 ];
 
 export function PartyEventsSection() {
+  const openTabInCatalogue = (tab: CelebrationCard["tab"]) => {
+    window.dispatchEvent(new CustomEvent("select-menu-tab", { detail: tab }));
+    document
+      .getElementById("catering-menus")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <section
       id="party-caterers"
@@ -61,40 +79,48 @@ export function PartyEventsSection() {
           </a>
         </div>
 
-        {/* Clean Architectural 4-Column Hairline Strip (Zero Clunky Shimmer Boxes) */}
-        <div className="grid grid-cols-1 divide-y divide-[#1F1714]/12 border-y border-[#1F1714]/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {/* 3D Interactive Elevation Deck */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {CELEBRATIONS.map((item) => (
-            <a
+            <Tilt3DCard
               key={item.no}
-              href={item.href}
-              className="group flex flex-col justify-between p-6 transition-colors hover:bg-[#F3EBD9]/55 sm:px-7"
+              maxTilt={6}
+              glowColor="rgba(124, 45, 18, 0.14)"
+              className="group rounded-2xl border border-[#1F1714]/12 bg-white shadow-[0_10px_30px_rgba(31,23,20,0.06)] transition hover:border-[#7C2D12]/45 hover:shadow-[0_18px_40px_rgba(124,45,18,0.12)]"
             >
-              <div>
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono font-bold text-[#7C2D12]">
-                    {item.no}
+              <button
+                type="button"
+                onClick={() => openTabInCatalogue(item.tab)}
+                className="flex h-full w-full flex-col justify-between p-6 text-left"
+              >
+                <div>
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono font-bold text-[#7C2D12]">
+                      {item.no}
+                    </span>
+                    <span className="rounded-full bg-[#FAF6EE] px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#1F1714]/70">
+                      {item.range}
+                    </span>
+                  </div>
+                  <h3 className="mt-4 font-serif text-xl font-bold text-[#1F1714] group-hover:text-[#7C2D12] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#1F1714]/70">
+                    {item.note}
+                  </p>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-[#1F1714]/10 pt-3">
+                  <span className="font-display text-base font-bold text-[#1F1714]">
+                    {item.price}
                   </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1F1714]/55">
-                    {item.range}
+                  <span className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#7C2D12]">
+                    Open
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </span>
                 </div>
-                <h3 className="mt-4 font-serif text-xl font-bold text-[#1F1714] group-hover:text-[#7C2D12] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#1F1714]/70">
-                  {item.note}
-                </p>
-              </div>
-
-              <div className="mt-5 flex items-baseline justify-between border-t border-[#1F1714]/10 pt-3">
-                <span className="font-display text-base font-bold text-[#1F1714]">
-                  {item.price}
-                </span>
-                <span className="text-[11px] font-semibold text-[#7C2D12] opacity-75 group-hover:opacity-100">
-                  View →
-                </span>
-              </div>
-            </a>
+              </button>
+            </Tilt3DCard>
           ))}
         </div>
       </div>

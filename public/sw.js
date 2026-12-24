@@ -1,5 +1,11 @@
-const CACHE_NAME = "hari-food-v1";
-const STATIC_SHELL = ["/", "/scan", "/gallery", "/manifest.json", "/images/hari-logo.png"];
+const CACHE_NAME = "hari-catering-v2";
+const STATIC_SHELL = [
+  "/",
+  "/veg-catering-nagpur",
+  "/gallery",
+  "/manifest.json",
+  "/images/hari-logo.png",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

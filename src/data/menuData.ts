@@ -15,7 +15,7 @@ export interface BrandInfo {
 
 export const BRAND_INFO: BrandInfo = {
   name: "Hari Food Hospitality",
-  kitchenName: "Hari Om Catering — Daily Mega Kitchen",
+  kitchenName: "Hari Food Caterers — Pure-Veg Banquet Kitchen",
   cateringBrandName: "Hari Food Caterers",
   managingDirector: "Nikhil Yerguntwar",
   primaryPhone: "+91 9145097535",
@@ -922,7 +922,7 @@ export const KITCHEN_PILLARS = [
     title: "FSSAI Certified",
     subtitle: "Reg. No. 21526055000258",
     description:
-      "Audited stainless-steel Daily Mega Kitchen in Sarvashree Nagar operating with food-grade storage and gloved plating.",
+      "Audited stainless-steel catering commissary in Sarvashree Nagar operating with food-grade storage and uniformed plating.",
     metric: "FSSAI 21526055000258",
   },
   {
@@ -930,15 +930,15 @@ export const KITCHEN_PILLARS = [
     title: "Pure Sunflower Oil",
     subtitle: "Zero Palm Oil • Zero Reused Oil",
     description:
-      "Every sabzi, dal tadka, and starter is cooked fresh daily using cholesterol-friendly pure sunflower oil for light digestion.",
+      "Every banquet gravy, live starter, and snack batch is cooked fresh daily using cholesterol-friendly pure sunflower oil.",
     metric: "Zero Palm Oil",
   },
   {
     id: "chakki-atta",
     title: "Fresh Chakki Atta",
-    subtitle: "Whole-Wheat Soft Fulka Rotis",
+    subtitle: "Hot Live Fulkas & Indian Breads",
     description:
-      "Stone-ground MP Sharbati wheat kneaded fresh before each Lunch & Dinner dispatch so rotis stay soft for hours.",
+      "Stone-ground MP Sharbati wheat kneaded fresh before every event batch so fulkas, naans, and rotis stay soft.",
     metric: "Freshly Ground Daily",
   },
 ];

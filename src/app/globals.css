@@ -120,46 +120,25 @@ body {
   animation-play-state: paused;
 }
 
-@media (min-width: 768px) {
-  .animate-dish-marquee-left,
-  .animate-dish-marquee-right {
-    animation: none;
+/* Smooth GPU-only 3D Stage Levitation (0% JS main-thread cost) */
+@keyframes float3dSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
   }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-3d {
+  animation: float3dSlow 5.5s ease-in-out infinite;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-gallery-marquee,
-  .animate-dish-marquee-left,
-  .animate-dish-marquee-right,
-  .animate-kitchen-steam {
+  .animate-float-3d {
     animation: none;
   }
-}
-
-/* Zero-JS GPU Kitchen Steam Wisps for 4s Reel */
-@keyframes kitchenSteam {
-  0% {
-    transform: translate3d(0, 12px, 0) scale(0.92);
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.42;
-  }
-  80% {
-    opacity: 0.16;
-  }
-  100% {
-    transform: translate3d(10px, -54px, 0) scale(1.22);
-    opacity: 0;
-  }
-}
-
-.animate-kitchen-steam {
-  animation: kitchenSteam 3.6s ease-out infinite;
-  will-change: transform, opacity;
-}
-
-.animate-kitchen-steam-delayed {
-  animation: kitchenSteam 4.2s ease-out 1.4s infinite;
-  will-change: transform, opacity;
 }

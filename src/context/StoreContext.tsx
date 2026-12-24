@@ -53,8 +53,6 @@ interface StoreContextValue {
   updateBookedDates: (next: BookedDateEntry[]) => Promise<void>;
   waiterBotOpen: boolean;
   setWaiterBotOpen: (open: boolean) => void;
-  pauseModalOpen: boolean;
-  setPauseModalOpen: (open: boolean) => void;
   mobileCartOpen: boolean;
   setMobileCartOpen: (open: boolean) => void;
   toastMessage: string | null;
@@ -75,7 +73,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     useState<WeeklyDayMenu[]>(DEFAULT_WEEKLY_MENU);
   const [bookedDates, setBookedDates] = useState<BookedDateEntry[]>([]);
   const [waiterBotOpen, setWaiterBotOpen] = useState(false);
-  const [pauseModalOpen, setPauseModalOpen] = useState(false);
   const [mobileCartOpen, setMobileCartOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -204,8 +201,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       updateBookedDates,
       waiterBotOpen,
       setWaiterBotOpen,
-      pauseModalOpen,
-      setPauseModalOpen,
       mobileCartOpen,
       setMobileCartOpen,
       toastMessage,
@@ -227,7 +222,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       bookedDates,
       updateBookedDates,
       waiterBotOpen,
-      pauseModalOpen,
       mobileCartOpen,
       toastMessage,
       showToast,

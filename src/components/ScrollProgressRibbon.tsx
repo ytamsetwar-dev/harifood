@@ -10,21 +10,12 @@ export interface ChapterItem {
 
 export const CATERING_CHAPTERS: ChapterItem[] = [
   { id: "top", label: "01 Catering Hub" },
-  { id: "party-caterers", label: "02 Party Formats" },
-  { id: "short-snacks-menus", label: "03 Short & Snacks" },
-  { id: "catering", label: "04 Banquet Tiers" },
-  { id: "catering-visualizer", label: "05 Live Buffet" },
-  { id: "kitchen", label: "06 Mega Kitchen" },
-  { id: "gallery", label: "07 Event Gallery" },
-  { id: "zones", label: "08 Nagpur Zones" },
-];
-
-export const TIFFIN_CHAPTERS: ChapterItem[] = [
-  { id: "top", label: "01 Daily Tiffin" },
-  { id: "thali-3d", label: "02 Royal Thali" },
-  { id: "tiffin", label: "03 PG & Planner" },
-  { id: "menu", label: "04 Spiral Book" },
-  { id: "zones", label: "05 Delivery Zones" },
+  { id: "party-caterers", label: "02 Occasions" },
+  { id: "catering-menus", label: "03 Menus & Rates" },
+  { id: "catering-calculator", label: "04 Quote Studio" },
+  { id: "kitchen", label: "05 Kitchen" },
+  { id: "gallery", label: "06 Gallery" },
+  { id: "zones", label: "07 Nagpur Coverage" },
 ];
 
 export function ScrollProgressRibbon({

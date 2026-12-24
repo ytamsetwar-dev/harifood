@@ -36,12 +36,12 @@ export const GALLERY_EXHIBITS: GalleryExhibit[] = [
     id: "royal-brass-thali",
     title: "Royal Brass Platter Presentation",
     subtitle:
-      "Slow-simmered Shahi Paneer, Dal Tadka, Saffron Pulao & butter fulkas plated fresh.",
+      "Slow-simmered Shahi Paneer, Dal Tadka, Saffron Pulao & butter fulkas for VIP & wedding seating.",
     category: "dishes",
-    tag: "Signature Thali",
+    tag: "Signature Service",
     image: "/images/hero-thali.jpg",
     aspect: "square",
-    locationNote: "Daily Tiffin & Dine",
+    locationNote: "VIP & Reception Dining",
   },
   {
     id: "south-indian-tawa",

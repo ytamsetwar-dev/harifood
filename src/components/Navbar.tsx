@@ -2,16 +2,17 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, Phone, ShoppingBag, UtensilsCrossed, X } from "lucide-react";
+import { Menu, Phone, ShoppingBag, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BRAND_INFO } from "@/data/menuData";
 import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
-  { href: "/#catering-menus", label: "Catering Menus" },
-  { href: "/#catering-calculator", label: "Quote Calculator" },
+  { href: "/#party-caterers", label: "Occasions" },
+  { href: "/#catering-menus", label: "Menus & Rates" },
+  { href: "/#catering-calculator", label: "Quote Studio" },
+  { href: "/#kitchen", label: "Our Kitchen" },
   { href: "/gallery", label: "Gallery" },
-  { href: "/tiffin", label: "Daily Tiffin & PG" },
 ];
 
 export function Navbar() {
@@ -25,10 +26,10 @@ export function Navbar() {
           <BrandLogo variant="dark" size={42} showWordmark />
         </Link>
 
-        {/* Clean Calm Desktop Links */}
+        {/* Clean Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-8"
+          className="hidden lg:flex items-center gap-7"
         >
           {NAV_LINKS.map((link) => (
             <Link
@@ -41,7 +42,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right Clean Action Cluster */}
+        {/* Right Single-Line Action Cluster */}
         <div className="flex shrink-0 items-center gap-2.5">
           <a
             href={`tel:${BRAND_INFO.primaryPhone.replace(/\s+/g, "")}`}
@@ -56,17 +57,17 @@ export function Navbar() {
               type="button"
               onClick={() => setMobileCartOpen(true)}
               className="inline-flex items-center gap-2 rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-[#110806] shadow-gold"
-              aria-label="Open Order Bag"
+              aria-label="Open Catering Request Bag"
             >
               <ShoppingBag className="h-3.5 w-3.5" />
-              <span>Bag ({totalItems})</span>
+              <span>Tray Bag ({totalItems})</span>
             </button>
           ) : (
             <a
               href="/#catering-calculator"
               className="hidden md:inline-flex items-center rounded-full bg-gold-gradient px-4 py-2 text-xs font-bold text-[#110806] shadow-gold transition hover:brightness-105"
             >
-              Get Quote
+              Get Event Quote
             </a>
           )}
 
@@ -85,7 +86,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Minimal Mobile Dropdown */}
+      {/* Minimal Mobile Drawer */}
       {mobileOpen && (
         <div className="border-t border-[#D6B06A]/15 bg-[#150A07] px-5 py-4 lg:hidden">
           <div className="flex flex-col gap-1">
@@ -94,12 +95,9 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between rounded-xl px-3 py-3 text-sm font-medium text-[#FAF6EE]/90 hover:bg-white/5 hover:text-[#E5C585]"
+                className="rounded-xl px-3 py-3 text-sm font-medium text-[#FAF6EE]/90 hover:bg-white/5 hover:text-[#E5C585]"
               >
-                <span>{link.label}</span>
-                {link.href === "/tiffin" && (
-                  <UtensilsCrossed className="h-3.5 w-3.5 text-[#D6B06A]" />
-                )}
+                {link.label}
               </Link>
             ))}
             <div className="mt-2 border-t border-[#D6B06A]/15 pt-3 flex gap-2">
@@ -110,13 +108,12 @@ export function Navbar() {
               >
                 Get Event Quote
               </a>
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full border border-[#D6B06A]/30 px-4 py-2.5 text-xs font-medium text-[#FAF6EE]/80"
+              <a
+                href={`tel:${BRAND_INFO.primaryPhone.replace(/\s+/g, "")}`}
+                className="rounded-full border border-[#D6B06A]/35 px-4 py-2.5 text-xs font-medium text-[#E5C585]"
               >
-                Admin
-              </Link>
+                Call Now
+              </a>
             </div>
           </div>
         </div>

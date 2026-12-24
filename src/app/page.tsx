@@ -9,7 +9,6 @@ import { ModernGalleryShowcase } from "@/components/ModernGalleryShowcase";
 import { GrowthRetentionSection } from "@/components/GrowthRetentionSection";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
-import { PauseMealModal } from "@/components/PauseMealModal";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -36,15 +35,14 @@ export default function HomePage() {
         {/* Real Events & Mega Kitchen Gallery */}
         <ModernGalleryShowcase />
 
-        {/* Nagpur Venue Dispatch Coverage, Daily Tiffin Link & Reviews */}
-        <GrowthRetentionSection variant="catering" />
+        {/* Nagpur Venue Dispatch Coverage & Google Review Booster */}
+        <GrowthRetentionSection />
       </main>
 
       <Footer />
 
       <MobileNavigationAndCart />
       <WaiterBotDrawer />
-      <PauseMealModal />
     </div>
   );
 }
