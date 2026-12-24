@@ -351,7 +351,7 @@ export function MobileNavigationAndCart() {
             className="flex flex-col items-center gap-1 text-[#E5C585]"
           >
             <Bot className="h-4 w-4" />
-            <span>Concierge</span>
+            <span>Assistant</span>
           </button>
         </div>
       </nav>
