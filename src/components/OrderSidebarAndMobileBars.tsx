@@ -348,10 +348,13 @@ export function MobileNavigationAndCart() {
           <button
             type="button"
             onClick={() => setWaiterBotOpen(true)}
-            className="flex flex-col items-center gap-1 text-[#E5C585]"
+            className="relative flex flex-col items-center gap-1 text-[#FFE8B3]"
           >
-            <Bot className="h-4 w-4" />
-            <span>Assistant</span>
+            <span className="relative">
+              <Bot className="h-4 w-4 text-[#D6B06A]" />
+              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+            </span>
+            <span>Waiter</span>
           </button>
         </div>
       </nav>

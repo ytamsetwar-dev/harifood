@@ -136,9 +136,63 @@ body {
   will-change: transform;
 }
 
+/* 60fps GPU Animated 3D Royal Waiter Assistant Keyframes */
+@keyframes waiterFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotateY(-4deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotateY(4deg);
+  }
+}
+
+@keyframes waiterPlatterWave {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0) rotate(-3deg);
+  }
+  50% {
+    transform: translate3d(1px, -3px, 0) rotate(5deg);
+  }
+}
+
+@keyframes waiterHalo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.animate-waiter-float {
+  animation: waiterFloat 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-waiter-platter {
+  transform-origin: 48px 54px;
+  animation: waiterPlatterWave 2.6s ease-in-out infinite;
+}
+
+.animate-waiter-halo {
+  animation: waiterHalo 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-gallery-marquee,
-  .animate-float-3d {
+  .animate-float-3d,
+  .animate-waiter-float,
+  .animate-waiter-platter,
+  .animate-waiter-halo {
     animation: none;
   }
 }

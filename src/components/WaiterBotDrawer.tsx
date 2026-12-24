@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
-  Bot,
   Calendar,
   Check,
   FileDown,
@@ -253,9 +252,139 @@ function calcBanquetTotal(
   return Math.round(plates * (pkg.prices[1000] / 1000));
 }
 
+export function Royal3DWaiterAvatar({ size = 56 }: { size?: number }) {
+  const uid = React.useId().replace(/:/g, "");
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 84 84"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="animate-waiter-float drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]"
+      aria-hidden
+    >
+      <defs>
+        <radialGradient id={`skin-${uid}`} cx="42%" cy="35%" r="65%">
+          <stop offset="0%" stopColor="#F3C8A0" />
+          <stop offset="65%" stopColor="#D99C6B" />
+          <stop offset="100%" stopColor="#9E6238" />
+        </radialGradient>
+        <linearGradient id={`turban-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#F8E3B0" />
+          <stop offset="48%" stopColor="#D6B06A" />
+          <stop offset="100%" stopColor="#7B4C18" />
+        </linearGradient>
+        <linearGradient id={`coat-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#5A1C12" />
+          <stop offset="60%" stopColor="#2B0B07" />
+          <stop offset="100%" stopColor="#140604" />
+        </linearGradient>
+        <radialGradient id={`cloche-${uid}`} cx="38%" cy="30%" r="70%">
+          <stop offset="0%" stopColor="#FFF5D6" />
+          <stop offset="45%" stopColor="#E5C585" />
+          <stop offset="100%" stopColor="#8E6322" />
+        </radialGradient>
+      </defs>
+
+      {/* Subtle Ground Cast */}
+      <ellipse cx="42" cy="78" rx="22" ry="4" fill="#000" fillOpacity="0.32" />
+
+      {/* Royal Achkan Coat Torso */}
+      <path
+        d="M21 75 C21 56 63 56 63 75 Z"
+        fill={`url(#coat-${uid})`}
+        stroke="#D6B06A"
+        strokeWidth="1.4"
+      />
+      {/* Shirt Collar + Satin Gold Bow Tie */}
+      <polygon points="36,56 42,67 48,56" fill="#FAF6EE" />
+      <polygon points="36,56 42,59 48,56 42,61" fill="#D6B06A" />
+      <circle cx="42" cy="58.5" r="2.2" fill="#8C2618" />
+
+      {/* Head with 3D Spherical Shading */}
+      <circle
+        cx="42"
+        cy="39"
+        r="14.5"
+        fill={`url(#skin-${uid})`}
+        stroke="#7B4C18"
+        strokeWidth="0.6"
+      />
+
+      {/* Smiling Eyes & Welcoming Expression */}
+      <circle cx="37" cy="39" r="1.8" fill="#1F120D" />
+      <circle cx="47" cy="39" r="1.8" fill="#1F120D" />
+      <circle cx="37.6" cy="38.3" r="0.6" fill="#FFF" />
+      <circle cx="47.6" cy="38.3" r="0.6" fill="#FFF" />
+      {/* Warm Smile & Royal Mustache Accent */}
+      <path
+        d="M36 45 Q42 49.5 48 45"
+        stroke="#4A2115"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        fill="none"
+      />
+
+      {/* Layered Royal Golden Turban (Pagdi) + Emerald Crest */}
+      <path
+        d="M25 32 C25 18 59 18 59 32 C52 29 32 29 25 32 Z"
+        fill={`url(#turban-${uid})`}
+        stroke="#FFF0C4"
+        strokeWidth="1"
+      />
+      <path
+        d="M27 29 Q42 23 57 29"
+        stroke="#7B4C18"
+        strokeWidth="1.2"
+        fill="none"
+      />
+      <circle
+        cx="42"
+        cy="20"
+        r="3.2"
+        fill="#10B981"
+        stroke="#FFF5D6"
+        strokeWidth="1.1"
+      />
+
+      {/* Animated Hand Holding Gleaming 3D Golden Serving Cloche */}
+      <g className="animate-waiter-platter">
+        {/* White Gloved Hand */}
+        <circle cx="63" cy="60" r="4.3" fill="#FAF6EE" stroke="#D6B06A" strokeWidth="1" />
+        {/* Cloche Platter Base */}
+        <ellipse
+          cx="65"
+          cy="55"
+          rx="14"
+          ry="3.2"
+          fill="#FFF3CF"
+          stroke="#9A6E29"
+          strokeWidth="1"
+        />
+        {/* 3D Golden Dome */}
+        <path
+          d="M53 54 C53 41 77 41 77 54 Z"
+          fill={`url(#cloche-${uid})`}
+          stroke="#FFF2C6"
+          strokeWidth="0.9"
+        />
+        {/* Top Handle Knob & Sparkle */}
+        <circle cx="65" cy="41.5" r="2.3" fill="#FFF7DC" stroke="#8E6322" strokeWidth="0.8" />
+        <path d="M74 37 L75.5 33 L77 37 L81 38.5 L77 40 L75.5 44 L74 40 L70 38.5 Z" fill="#FFE79E" />
+      </g>
+    </svg>
+  );
+}
+
 export function WaiterBotDrawer() {
-  const { waiterBotOpen, setWaiterBotOpen, selectedZone, showToast } =
-    useStore();
+  const {
+    waiterBotOpen,
+    setWaiterBotOpen,
+    selectedZone,
+    showToast,
+    totalItems,
+  } = useStore();
 
   const [lang, setLang] = useState<BotLang>("en");
   const [step, setStep] = useState<StepKey>("language");
@@ -436,17 +565,37 @@ export function WaiterBotDrawer() {
 
   return (
     <>
-      {/* Desktop & Tablet Subtle Assistant Launcher */}
-      <button
-        type="button"
-        onClick={() => setWaiterBotOpen(true)}
-        className="hidden md:flex fixed bottom-5 right-5 z-40 items-center gap-2 rounded-full border border-[#D6B06A]/55 bg-[#110806]/95 px-4 py-2.5 text-xs font-semibold text-[#E5C585] shadow-gold transition hover:scale-[1.03] hover:border-[#D6B06A]"
-      >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-gold-gradient text-[#110806]">
-          <Bot className="h-3.5 w-3.5" />
-        </span>
-        <span>Quote Assistant</span>
-      </button>
+      {/* Eye-Catching Animated 3D Royal Waiter Assistant Launcher (Desktop & Mobile!) */}
+      {!waiterBotOpen && (
+        <button
+          type="button"
+          onClick={() => setWaiterBotOpen(true)}
+          aria-label="Open Animated 3D Catering Assistant"
+          className={`group fixed right-3 z-40 flex items-center gap-2.5 rounded-full border-2 border-[#FFF0C4]/80 bg-gradient-to-r from-[#210D08] via-[#150805] to-[#26100A] py-1.5 pl-1.5 pr-4 shadow-[0_14px_40px_rgba(214,176,106,0.42)] transition-transform duration-300 hover:scale-105 md:bottom-6 md:right-6 ${
+            totalItems > 0 ? "bottom-[130px]" : "bottom-[74px]"
+          }`}
+        >
+          {/* Glowing Golden Halo + Animated 3D Waiter Character */}
+          <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#3E180F] to-[#170805] border border-[#E5C585]/70 sm:h-14 sm:w-14">
+            <span
+              aria-hidden
+              className="animate-waiter-halo pointer-events-none absolute inset-0 rounded-full border-2 border-[#E5C585]"
+            />
+            <Royal3DWaiterAvatar size={52} />
+          </span>
+
+          {/* Crisp High-Contrast Speech Tag (Visible on Light & Dark Backgrounds) */}
+          <div className="text-left">
+            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              EN • हिं • म Quote
+            </span>
+            <span className="mt-0.5 block font-serif text-sm font-bold text-[#FFE8B3] sm:text-base">
+              Ask Royal Waiter →
+            </span>
+          </div>
+        </button>
+      )}
 
       <AnimatePresence>
         {waiterBotOpen && (
@@ -465,11 +614,11 @@ export function WaiterBotDrawer() {
               onClick={(e) => e.stopPropagation()}
               className="flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#D6B06A]/40 bg-[#140B08] shadow-2xl sm:h-[620px] sm:max-w-md sm:rounded-3xl"
             >
-              {/* Header Bar with Language Switcher & Reset */}
-              <div className="flex shrink-0 items-center justify-between border-b border-[#D6B06A]/20 bg-[#110806] px-4 py-3.5">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gold-gradient text-[#110806]">
-                    <Bot className="h-5 w-5" />
+              {/* Header Bar with 3D Waiter Avatar, Language Switcher & Reset */}
+              <div className="flex shrink-0 items-center justify-between border-b border-[#D6B06A]/20 bg-[#110806] px-4 py-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#2A110B] border border-[#D6B06A]/45">
+                    <Royal3DWaiterAvatar size={36} />
                   </div>
                   <div className="min-w-0">
                     <h3 className="font-serif text-base font-bold text-[#FAF6EE] truncate">
