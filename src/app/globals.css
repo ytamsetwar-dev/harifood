@@ -6,22 +6,22 @@
   --font-cormorant: "Cormorant Garamond", Georgia, serif;
   --font-playfair: "Playfair Display", Georgia, serif;
   --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --bg-obsidian: #160806;
-  --bg-ivory: #faf1e4;
-  --gold-primary: #c89d54;
-  --saffron-accent: #e07a22;
+  --bg-obsidian: #0C0A09;
+  --bg-ivory: #FAF8F4;
+  --gold-primary: #C9A050;
+  --saffron-accent: #D4A13E;
   --emerald-herb: #1e6b43;
 }
 
 html {
   scroll-behavior: auto;
-  background-color: #160806;
+  background-color: #0C0A09;
 }
 
 body {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  background-color: #160806;
-  color: #faf1e4;
+  background-color: #0C0A09;
+  color: #FAF8F4;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -31,10 +31,10 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #160806;
+  background: #0C0A09;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #dfbc7a, #9e7836);
+  background: linear-gradient(180deg, #E5C585, #9B742C);
   border-radius: 9999px;
 }
 
@@ -68,7 +68,7 @@ body {
 }
 
 .gold-text-gradient {
-  background: linear-gradient(135deg, #f5e2ba 0%, #c89d54 55%, #e07a22 100%);
+  background: linear-gradient(135deg, #f5e2ba 0%, #C9A050 55%, #D4A13E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

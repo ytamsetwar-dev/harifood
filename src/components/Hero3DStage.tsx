@@ -91,7 +91,7 @@ export function Hero3DStage() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#110806] text-[#FAF6EE] py-12 sm:py-16 lg:py-20"
+      className="relative overflow-hidden bg-[#0C0A09] text-[#FAF8F4] py-12 sm:py-16 lg:py-20"
     >
       {/* Subtle Ambient Gold Aura (Zero CPU blur cost) */}
       <div
@@ -102,12 +102,12 @@ export function Hero3DStage() {
       <div className="relative mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         {/* Left: Clean Catering-Only Royal Positioning */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 border-b border-[#D6B06A]/35 pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D6B06A]">
+          <div className="inline-flex items-center gap-2 border-b border-[#C9A050]/35 pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A050]">
             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
             <span>100% Pure Veg Catering • FSSAI {BRAND_INFO.fssai} • Nagpur</span>
           </div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#FAF6EE] sm:text-5xl xl:text-[4.15rem]">
+          <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#FAF8F4] sm:text-5xl xl:text-[4.15rem]">
             Best Pure-Veg{" "}
             <span className="gold-text-gradient italic font-semibold">
               Catering Services
@@ -115,30 +115,31 @@ export function Hero3DStage() {
             in Nagpur.
           </h1>
 
-          <p className="max-w-lg text-sm leading-relaxed text-[#FAF6EE]/75 sm:text-base">
-            Elevated pure-vegetarian banquets, short party menus, live snacks
-            counters &amp; executive box trays by{" "}
-            <strong className="text-[#E5C585]">
+          <p className="max-w-lg text-sm font-medium text-[#FAF8F4]/80 sm:text-base">
+            Weddings, party combos &amp; live counters across{" "}
+            <span className="font-semibold text-[#E5C585]">Nagpur</span> — 100%
+            pure-veg by{" "}
+            <strong className="text-[#FAF8F4]">
               {BRAND_INFO.cateringBrandName}
-            </strong>{" "}
-            — tailored for Nagpur weddings &amp; celebrations.
+            </strong>
+            .
           </p>
 
           {/* 3 Clean Architectural Credibility Metrics */}
-          <div className="grid grid-cols-3 gap-4 border-y border-[#D6B06A]/15 py-4 max-w-md">
+          <div className="grid grid-cols-3 gap-4 border-y border-[#C9A050]/15 py-4 max-w-md">
             <div>
               <span className="block font-display text-xl font-bold text-[#E5C585] sm:text-2xl">
                 15–1,500+
               </span>
-              <span className="text-[11px] text-[#FAF6EE]/60">
+              <span className="text-[11px] text-[#FAF8F4]/60">
                 Guests Capacity
               </span>
             </div>
-            <div className="border-x border-[#D6B06A]/15 px-3">
+            <div className="border-x border-[#C9A050]/15 px-3">
               <span className="block font-display text-xl font-bold text-[#E5C585] sm:text-2xl">
                 +10%
               </span>
-              <span className="text-[11px] text-[#FAF6EE]/60">
+              <span className="text-[11px] text-[#FAF8F4]/60">
                 Free Food Buffer
               </span>
             </div>
@@ -146,7 +147,7 @@ export function Hero3DStage() {
               <span className="block font-display text-xl font-bold text-[#E5C585] sm:text-2xl">
                 4.9 ★
               </span>
-              <span className="text-[11px] text-[#FAF6EE]/60">
+              <span className="text-[11px] text-[#FAF8F4]/60">
                 420+ Nagpur Events
               </span>
             </div>
@@ -155,7 +156,7 @@ export function Hero3DStage() {
           <div className="flex flex-wrap items-center gap-3.5 pt-1">
             <a
               href="#catering-calculator"
-              className="group inline-flex items-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-xs sm:text-sm font-bold text-[#110806] shadow-gold transition hover:brightness-105"
+              className="group inline-flex items-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-xs sm:text-sm font-bold text-[#0C0A09] shadow-gold transition hover:brightness-105"
             >
               Design Buffet &amp; Quote
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -163,13 +164,13 @@ export function Hero3DStage() {
 
             <a
               href="#catering-menus"
-              className="inline-flex items-center gap-2 rounded-full border border-[#D6B06A]/45 px-6 py-3.5 text-xs sm:text-sm font-semibold text-[#FAF6EE] transition hover:border-[#D6B06A] hover:text-[#E5C585]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#C9A050]/45 px-6 py-3.5 text-xs sm:text-sm font-semibold text-[#FAF8F4] transition hover:border-[#C9A050] hover:text-[#E5C585]"
             >
               Explore Full Menus ↓
             </a>
           </div>
 
-          <div className="pt-1 text-xs text-[#FAF6EE]/65">
+          <div className="pt-1 text-xs text-[#FAF8F4]/65">
             <a
               href={`tel:${BRAND_INFO.primaryPhone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-1.5 font-medium text-[#E5C585] hover:underline"
@@ -198,14 +199,14 @@ export function Hero3DStage() {
               transition: "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
               transformStyle: "preserve-3d",
             }}
-            className="animate-float-3d relative rounded-3xl border border-[#D6B06A]/35 bg-[#180C08] p-2.5 shadow-[0_34px_80px_rgba(0,0,0,0.65)]"
+            className="animate-float-3d relative rounded-3xl border border-[#C9A050]/35 bg-[#180C08] p-2.5 shadow-[0_34px_80px_rgba(0,0,0,0.65)]"
           >
             {/* Elevated 3D Top Right Floating Crown Pill */}
             <div
               style={{ transform: "translateZ(34px)" }}
-              className="pointer-events-none absolute -top-3.5 right-6 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#D6B06A]/65 bg-[#110806] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#E5C585] shadow-gold"
+              className="pointer-events-none absolute -top-3.5 right-6 z-20 hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#C9A050]/65 bg-[#0C0A09] px-3.5 py-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#E5C585] shadow-gold"
             >
-              <Crown className="h-3.5 w-3.5 text-[#D6B06A]" />
+              <Crown className="h-3.5 w-3.5 text-[#C9A050]" />
               Nagpur&apos;s Pure-Veg Event Experts
             </div>
 
@@ -226,14 +227,14 @@ export function Hero3DStage() {
                     decoding="async"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#110806]/90 via-transparent to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09]/90 via-transparent to-black/20" />
                   <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#D6B06A]">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-[#C9A050]">
                         <Sparkles className="h-3 w-3" />
                         {activeSlide.label}
                       </span>
-                      <p className="font-serif text-lg font-bold text-[#FAF6EE] sm:text-xl">
+                      <p className="font-serif text-lg font-bold text-[#FAF8F4] sm:text-xl">
                         {activeSlide.title}
                       </p>
                       <p className="text-xs font-semibold text-[#E5C585]">
@@ -243,7 +244,7 @@ export function Hero3DStage() {
                     <button
                       type="button"
                       onClick={() => jumpToMenuTab(activeSlide.tabTarget)}
-                      className="rounded-full bg-gold-gradient px-4 py-2 text-[11px] font-bold text-[#110806] shadow-gold hover:brightness-105"
+                      className="rounded-full bg-gold-gradient px-4 py-2 text-[11px] font-bold text-[#0C0A09] shadow-gold hover:brightness-105"
                     >
                       Open Menu →
                     </button>
@@ -264,8 +265,8 @@ export function Hero3DStage() {
                   onClick={() => setActiveIdx(idx)}
                   className={`rounded-xl border px-3 py-2 text-left transition ${
                     active
-                      ? "border-[#D6B06A] bg-[#1E0F0A] text-[#E5C585] shadow-sm"
-                      : "border-white/10 bg-[#150A07] text-[#FAF6EE]/65 hover:border-[#D6B06A]/45"
+                      ? "border-[#C9A050] bg-[#1E0F0A] text-[#E5C585] shadow-sm"
+                      : "border-white/10 bg-[#0C0A09] text-[#FAF8F4]/65 hover:border-[#C9A050]/45"
                   }`}
                 >
                   <span className="block text-[11px] font-bold truncate">

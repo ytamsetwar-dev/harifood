@@ -62,7 +62,7 @@ export function SeoLandingShell({
   sourceSlug,
 }: SeoLandingShellProps) {
   return (
-    <div className="min-h-screen bg-[#110806] text-[#FAF6EE]">
+    <div className="min-h-screen bg-[#0C0A09] text-[#FAF8F4]">
       <Navbar />
 
       <main>
@@ -151,7 +151,7 @@ export function SeoLandingShell({
         </section>
 
         {/* Sandstone Heritage Packages & FAQs */}
-        <section className="relative bg-[#FAF6EE] text-[#1F1714] border-t border-[#1F1714]/10">
+        <section className="relative bg-[#FAF8F4] text-[#181412] border-t border-[#181412]/10">
           <div className="mx-auto w-full max-w-[1380px] px-5 py-16 sm:px-8 lg:px-12 sm:py-24 space-y-14">
             {/* Highlight Cards */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

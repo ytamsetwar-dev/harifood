@@ -9,7 +9,7 @@ import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen bg-[#110806] text-[#FAF6EE]">
+    <div className="min-h-screen bg-[#0C0A09] text-[#FAF8F4]">
       <Navbar />
 
       <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6">

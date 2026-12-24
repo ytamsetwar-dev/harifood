@@ -65,7 +65,7 @@ export function PwaInstallPrompt() {
   if (dismissed || (!deferredPrompt && !isIosHint)) return null;
 
   return (
-    <div className="fixed top-16 left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-[#D6B06A]/45 bg-[#110806]/95 p-3.5 text-[#FAF6EE] shadow-gold md:top-20 md:left-auto md:right-6 md:w-80">
+    <div className="fixed top-16 left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-[#C9A050]/45 bg-[#0C0A09]/95 p-3.5 text-[#FAF8F4] shadow-gold md:top-20 md:left-auto md:right-6 md:w-80">
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
           <img

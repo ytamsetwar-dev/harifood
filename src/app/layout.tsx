@@ -5,7 +5,7 @@ import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import { PwaInstallPrompt } from "@/components/PwaInstallPrompt";
 
 export const viewport: Viewport = {
-  themeColor: "#160806",
+  themeColor: "#0C0A09",
   width: "device-width",
   initialScale: 1,
 };

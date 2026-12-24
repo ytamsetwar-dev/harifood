@@ -10,19 +10,19 @@ const config: Config = {
     extend: {
       colors: {
         obsidian: {
-          DEFAULT: "#160806",
-          soft: "#210C09",
-          card: "#270E0A",
+          DEFAULT: "#0C0A09",
+          soft: "#151210",
+          card: "#1C1815",
         },
         ivory: {
-          DEFAULT: "#FAF1E4",
-          warm: "#F3E1C7",
-          border: "#E2C9A6",
+          DEFAULT: "#FAF8F4",
+          warm: "#F2ECE1",
+          border: "#E5DAC8",
         },
         gold: {
-          DEFAULT: "#C89D54",
-          light: "#DFBC7A",
-          dark: "#9E7836",
+          DEFAULT: "#C9A050",
+          light: "#E5C585",
+          dark: "#9B742C",
         },
         saffron: {
           DEFAULT: "#E07A22",

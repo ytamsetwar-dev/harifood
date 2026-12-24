@@ -272,7 +272,7 @@ export function Royal3DWaiterAvatar({ size = 56 }: { size?: number }) {
         </radialGradient>
         <linearGradient id={`turban-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#F8E3B0" />
-          <stop offset="48%" stopColor="#D6B06A" />
+          <stop offset="48%" stopColor="#C9A050" />
           <stop offset="100%" stopColor="#7B4C18" />
         </linearGradient>
         <linearGradient id={`coat-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
@@ -294,12 +294,12 @@ export function Royal3DWaiterAvatar({ size = 56 }: { size?: number }) {
       <path
         d="M21 75 C21 56 63 56 63 75 Z"
         fill={`url(#coat-${uid})`}
-        stroke="#D6B06A"
+        stroke="#C9A050"
         strokeWidth="1.4"
       />
       {/* Shirt Collar + Satin Gold Bow Tie */}
-      <polygon points="36,56 42,67 48,56" fill="#FAF6EE" />
-      <polygon points="36,56 42,59 48,56 42,61" fill="#D6B06A" />
+      <polygon points="36,56 42,67 48,56" fill="#FAF8F4" />
+      <polygon points="36,56 42,59 48,56 42,61" fill="#C9A050" />
       <circle cx="42" cy="58.5" r="2.2" fill="#8C2618" />
 
       {/* Head with 3D Spherical Shading */}
@@ -351,7 +351,7 @@ export function Royal3DWaiterAvatar({ size = 56 }: { size?: number }) {
       {/* Animated Hand Holding Gleaming 3D Golden Serving Cloche */}
       <g className="animate-waiter-platter">
         {/* White Gloved Hand */}
-        <circle cx="63" cy="60" r="4.3" fill="#FAF6EE" stroke="#D6B06A" strokeWidth="1" />
+        <circle cx="63" cy="60" r="4.3" fill="#FAF8F4" stroke="#C9A050" strokeWidth="1" />
         {/* Cloche Platter Base */}
         <ellipse
           cx="65"
@@ -612,16 +612,16 @@ export function WaiterBotDrawer() {
               exit={{ y: 36, opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#D6B06A]/40 bg-[#140B08] shadow-2xl sm:h-[620px] sm:max-w-md sm:rounded-3xl"
+              className="flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-[#C9A050]/40 bg-[#151210] shadow-2xl sm:h-[620px] sm:max-w-md sm:rounded-3xl"
             >
               {/* Header Bar with 3D Waiter Avatar, Language Switcher & Reset */}
-              <div className="flex shrink-0 items-center justify-between border-b border-[#D6B06A]/20 bg-[#110806] px-4 py-3">
+              <div className="flex shrink-0 items-center justify-between border-b border-[#C9A050]/20 bg-[#0C0A09] px-4 py-3">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#2A110B] border border-[#D6B06A]/45">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#2A110B] border border-[#C9A050]/45">
                     <Royal3DWaiterAvatar size={36} />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-base font-bold text-[#FAF6EE] truncate">
+                    <h3 className="font-serif text-base font-bold text-[#FAF8F4] truncate">
                       {t.assistantName}
                     </h3>
                     <p className="text-[10.5px] text-emerald-400 truncate">
@@ -645,8 +645,8 @@ export function WaiterBotDrawer() {
                         onClick={() => setLang(l.id)}
                         className={`rounded-full px-2 py-0.5 transition ${
                           lang === l.id
-                            ? "bg-[#D6B06A] text-[#110806]"
-                            : "text-[#FAF6EE]/65 hover:text-[#FAF6EE]"
+                            ? "bg-[#C9A050] text-[#0C0A09]"
+                            : "text-[#FAF8F4]/65 hover:text-[#FAF8F4]"
                         }`}
                       >
                         {l.label}
@@ -659,7 +659,7 @@ export function WaiterBotDrawer() {
                       type="button"
                       onClick={handleRestart}
                       title={t.startOverBtn}
-                      className="rounded-full border border-white/15 p-1.5 text-[#FAF6EE]/70 hover:border-[#D6B06A] hover:text-[#E5C585]"
+                      className="rounded-full border border-white/15 p-1.5 text-[#FAF8F4]/70 hover:border-[#C9A050] hover:text-[#E5C585]"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                     </button>
@@ -669,7 +669,7 @@ export function WaiterBotDrawer() {
                     type="button"
                     onClick={() => setWaiterBotOpen(false)}
                     aria-label="Close Assistant"
-                    className="rounded-full border border-white/15 p-1.5 text-[#FAF6EE]/70 hover:border-[#D6B06A]"
+                    className="rounded-full border border-white/15 p-1.5 text-[#FAF8F4]/70 hover:border-[#C9A050]"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -680,7 +680,7 @@ export function WaiterBotDrawer() {
               <div className="h-1 w-full bg-white/5 shrink-0">
                 <div
                   style={{ width: `${(stepIndex / 6) * 100}%` }}
-                  className="h-full bg-gradient-to-r from-[#D6B06A] to-emerald-400 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-[#C9A050] to-emerald-400 transition-all duration-300"
                 />
               </div>
 
@@ -689,7 +689,7 @@ export function WaiterBotDrawer() {
                 {/* History / Selected Choices Breadcrumb Pills */}
                 {step !== "language" && (
                   <div className="flex flex-wrap gap-1.5 pb-1">
-                    <span className="rounded-full border border-[#D6B06A]/35 bg-[#1D0F0A] px-2.5 py-0.5 text-[10px] font-semibold text-[#E5C585]">
+                    <span className="rounded-full border border-[#C9A050]/35 bg-[#1C1815] px-2.5 py-0.5 text-[10px] font-semibold text-[#E5C585]">
                       {lang === "hi"
                         ? "हिंदी"
                         : lang === "mr"
@@ -697,7 +697,7 @@ export function WaiterBotDrawer() {
                           : "English"}
                     </span>
                     {stepIndex >= 3 && (
-                      <span className="rounded-full border border-[#D6B06A]/35 bg-[#1D0F0A] px-2.5 py-0.5 text-[10px] font-semibold text-[#FAF6EE]/85">
+                      <span className="rounded-full border border-[#C9A050]/35 bg-[#1C1815] px-2.5 py-0.5 text-[10px] font-semibold text-[#FAF8F4]/85">
                         {t.services[service].title}
                       </span>
                     )}
@@ -722,8 +722,8 @@ export function WaiterBotDrawer() {
                 {/* STEP 1: LANGUAGE CHOICE */}
                 {step === "language" && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl rounded-tl-sm border border-[#D6B06A]/25 bg-[#1C0E0A] p-4 text-xs leading-relaxed text-[#FAF6EE]">
-                      <div className="mb-1.5 inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#D6B06A]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[#C9A050]/25 bg-[#1C1815] p-4 text-xs leading-relaxed text-[#FAF8F4]">
+                      <div className="mb-1.5 inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-wider text-[#C9A050]">
                         <Globe className="h-3.5 w-3.5" />
                         Language • भाषा निवडा
                       </div>
@@ -755,17 +755,17 @@ export function WaiterBotDrawer() {
                             setLang(opt.id);
                             setStep("service");
                           }}
-                          className="flex w-full items-center justify-between rounded-2xl border border-[#D6B06A]/35 bg-[#110806] p-4 text-left transition hover:border-[#D6B06A] hover:bg-[#1E100B]"
+                          className="flex w-full items-center justify-between rounded-2xl border border-[#C9A050]/35 bg-[#0C0A09] p-4 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                         >
                           <div>
-                            <p className="text-sm font-bold text-[#FAF6EE]">
+                            <p className="text-sm font-bold text-[#FAF8F4]">
                               {opt.title}
                             </p>
                             <p className="text-[11px] text-[#E5C585]/80">
                               {opt.sub}
                             </p>
                           </div>
-                          <Sparkles className="h-4 w-4 text-[#D6B06A]" />
+                          <Sparkles className="h-4 w-4 text-[#C9A050]" />
                         </button>
                       ))}
                     </div>
@@ -775,7 +775,7 @@ export function WaiterBotDrawer() {
                 {/* STEP 2: SERVICE SELECTION */}
                 {step === "service" && (
                   <div className="space-y-3.5">
-                    <div className="rounded-2xl rounded-tl-sm border border-[#D6B06A]/25 bg-[#1C0E0A] p-4 text-xs leading-relaxed text-[#FAF6EE]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[#C9A050]/25 bg-[#1C1815] p-4 text-xs leading-relaxed text-[#FAF8F4]">
                       {t.chooseServicePrompt}
                     </div>
 
@@ -790,17 +790,17 @@ export function WaiterBotDrawer() {
                             setService(kind);
                             setStep("tier_or_slab");
                           }}
-                          className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#110806] p-3.5 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                          className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#0C0A09] p-3.5 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                         >
                           <div>
-                            <p className="text-xs sm:text-sm font-bold text-[#FAF6EE]">
+                            <p className="text-xs sm:text-sm font-bold text-[#FAF8F4]">
                               {t.services[kind].title}
                             </p>
                             <p className="mt-0.5 text-[11px] text-[#E5C585]/80">
                               {t.services[kind].sub}
                             </p>
                           </div>
-                          <Check className="h-4 w-4 text-[#D6B06A]/60" />
+                          <Check className="h-4 w-4 text-[#C9A050]/60" />
                         </button>
                       ))}
                     </div>
@@ -810,7 +810,7 @@ export function WaiterBotDrawer() {
                 {/* STEP 3: PACKAGE TIER / GUEST SLAB / TRAY TYPE */}
                 {step === "tier_or_slab" && (
                   <div className="space-y-3.5">
-                    <div className="rounded-2xl rounded-tl-sm border border-[#D6B06A]/25 bg-[#1C0E0A] p-4 text-xs leading-relaxed text-[#FAF6EE]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[#C9A050]/25 bg-[#1C1815] p-4 text-xs leading-relaxed text-[#FAF8F4]">
                       {service === "banquet"
                         ? t.askBanquetTier
                         : service === "short"
@@ -830,13 +830,13 @@ export function WaiterBotDrawer() {
                               setBanquetTier(pkg.id);
                               setStep("count_or_combo");
                             }}
-                            className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#110806] p-4 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#0C0A09] p-4 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <div>
-                              <span className="text-[10px] font-bold uppercase text-[#D6B06A]">
+                              <span className="text-[10px] font-bold uppercase text-[#C9A050]">
                                 {pkg.tierBadge}
                               </span>
-                              <p className="text-sm font-bold text-[#FAF6EE]">
+                              <p className="text-sm font-bold text-[#FAF8F4]">
                                 {pkg.name} ({pkg.categories.length} Courses)
                               </p>
                             </div>
@@ -858,9 +858,9 @@ export function WaiterBotDrawer() {
                               setShortSlabId(slab.id);
                               setStep("count_or_combo");
                             }}
-                            className="flex items-center justify-between rounded-2xl border border-white/15 bg-[#110806] p-4 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="flex items-center justify-between rounded-2xl border border-white/15 bg-[#0C0A09] p-4 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
-                            <span className="text-sm font-bold text-[#FAF6EE]">
+                            <span className="text-sm font-bold text-[#FAF8F4]">
                               {slab.personsLabel}
                             </span>
                             <span className="font-display text-lg font-bold text-[#E5C585]">
@@ -884,10 +884,10 @@ export function WaiterBotDrawer() {
                               );
                               setStep("count_or_combo");
                             }}
-                            className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#110806] p-4 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="flex w-full items-center justify-between rounded-2xl border border-white/15 bg-[#0C0A09] p-4 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <div>
-                              <p className="text-sm font-bold text-[#FAF6EE]">
+                              <p className="text-sm font-bold text-[#FAF8F4]">
                                 {tier.peopleLabel}
                               </p>
                               <p className="text-[11px] text-emerald-300">
@@ -912,13 +912,13 @@ export function WaiterBotDrawer() {
                               setTrayId(tray.id);
                               setStep("count_or_combo");
                             }}
-                            className="flex w-full items-start justify-between gap-2 rounded-2xl border border-white/15 bg-[#110806] p-3.5 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="flex w-full items-start justify-between gap-2 rounded-2xl border border-white/15 bg-[#0C0A09] p-3.5 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <div className="min-w-0">
-                              <p className="text-xs font-bold text-[#FAF6EE]">
+                              <p className="text-xs font-bold text-[#FAF8F4]">
                                 {tray.name}
                               </p>
-                              <p className="mt-0.5 text-[10px] text-[#FAF6EE]/65 line-clamp-2">
+                              <p className="mt-0.5 text-[10px] text-[#FAF8F4]/65 line-clamp-2">
                                 {tray.items}
                               </p>
                             </div>
@@ -935,7 +935,7 @@ export function WaiterBotDrawer() {
                 {/* STEP 4: GUEST / TRAY COUNT OR MENU COMBO PICKER */}
                 {step === "count_or_combo" && (
                   <div className="space-y-3.5">
-                    <div className="rounded-2xl rounded-tl-sm border border-[#D6B06A]/25 bg-[#1C0E0A] p-4 text-xs leading-relaxed text-[#FAF6EE]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[#C9A050]/25 bg-[#1C1815] p-4 text-xs leading-relaxed text-[#FAF8F4]">
                       {service === "banquet"
                         ? t.askBanquetCount
                         : service === "short"
@@ -955,12 +955,12 @@ export function WaiterBotDrawer() {
                               setBanquetPlates(num);
                               setStep("details");
                             }}
-                            className="rounded-2xl border border-white/15 bg-[#110806] p-3.5 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="rounded-2xl border border-white/15 bg-[#0C0A09] p-3.5 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <span className="block font-display text-lg font-bold text-[#E5C585]">
                               {num} Plates
                             </span>
-                            <span className="block text-[10.5px] text-[#FAF6EE]/70">
+                            <span className="block text-[10.5px] text-[#FAF8F4]/70">
                               Est. {formatINR(calcBanquetTotal(banquetTier, num))}
                             </span>
                           </button>
@@ -978,12 +978,12 @@ export function WaiterBotDrawer() {
                               setShortComboNum(opt.number);
                               setStep("details");
                             }}
-                            className="w-full rounded-2xl border border-white/15 bg-[#110806] p-3.5 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="w-full rounded-2xl border border-white/15 bg-[#0C0A09] p-3.5 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <p className="text-xs font-bold text-[#E5C585]">
                               {String(opt.number).padStart(2, "0")}. {opt.title}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-[#FAF6EE]/75">
+                            <p className="mt-0.5 text-[11px] text-[#FAF8F4]/75">
                               {opt.items}
                             </p>
                           </button>
@@ -1004,8 +1004,8 @@ export function WaiterBotDrawer() {
                               onClick={() => setSnacksGuests(n)}
                               className={`rounded-xl border py-2 text-xs font-bold transition ${
                                 snacksGuests === n
-                                  ? "border-[#D6B06A] bg-[#D6B06A] text-[#110806]"
-                                  : "border-white/15 bg-[#110806] text-[#FAF6EE]/75"
+                                  ? "border-[#C9A050] bg-[#C9A050] text-[#0C0A09]"
+                                  : "border-white/15 bg-[#0C0A09] text-[#FAF8F4]/75"
                               }`}
                             >
                               {n} Pax
@@ -1022,12 +1022,12 @@ export function WaiterBotDrawer() {
                                 setSnacksComboNum(opt.number);
                                 setStep("details");
                               }}
-                              className="w-full rounded-2xl border border-white/15 bg-[#110806] p-3 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                              className="w-full rounded-2xl border border-white/15 bg-[#0C0A09] p-3 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                             >
                               <p className="text-xs font-bold text-[#E5C585]">
                                 0{opt.number}. {opt.title}
                               </p>
-                              <p className="mt-0.5 text-[11px] text-[#FAF6EE]/75">
+                              <p className="mt-0.5 text-[11px] text-[#FAF8F4]/75">
                                 {opt.items}
                               </p>
                             </button>
@@ -1046,12 +1046,12 @@ export function WaiterBotDrawer() {
                               setTrayQty(qty);
                               setStep("details");
                             }}
-                            className="rounded-2xl border border-white/15 bg-[#110806] p-4 text-left transition hover:border-[#D6B06A] hover:bg-[#1D0F0A]"
+                            className="rounded-2xl border border-white/15 bg-[#0C0A09] p-4 text-left transition hover:border-[#C9A050] hover:bg-[#1C1815]"
                           >
                             <span className="block font-display text-lg font-bold text-[#E5C585]">
                               {qty} {t.traysWord}
                             </span>
-                            <span className="block text-[10.5px] text-[#FAF6EE]/70">
+                            <span className="block text-[10.5px] text-[#FAF8F4]/70">
                               Total{" "}
                               {formatINR(
                                 (BOX_PACKED_TRAYS.find((x) => x.id === trayId)
@@ -1068,13 +1068,13 @@ export function WaiterBotDrawer() {
                 {/* STEP 5: NAGPUR VENUE & OPTIONAL DATE/NAME */}
                 {step === "details" && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl rounded-tl-sm border border-[#D6B06A]/25 bg-[#1C0E0A] p-4 text-xs leading-relaxed text-[#FAF6EE]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[#C9A050]/25 bg-[#1C1815] p-4 text-xs leading-relaxed text-[#FAF8F4]">
                       {t.askVenueDetails}
                     </div>
 
-                    <div className="space-y-3 rounded-2xl border border-white/10 bg-[#110806] p-4">
+                    <div className="space-y-3 rounded-2xl border border-white/10 bg-[#0C0A09] p-4">
                       <div>
-                        <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D6B06A]">
+                        <label className="mb-1.5 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C9A050]">
                           <MapPin className="h-3.5 w-3.5" />
                           {t.areaLabel}
                         </label>
@@ -1086,8 +1086,8 @@ export function WaiterBotDrawer() {
                               onClick={() => setHostArea(z.name)}
                               className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
                                 hostArea === z.name
-                                  ? "border-[#D6B06A] bg-[#D6B06A] text-[#110806]"
-                                  : "border-white/15 bg-[#170C09] text-[#FAF6EE]/75"
+                                  ? "border-[#C9A050] bg-[#C9A050] text-[#0C0A09]"
+                                  : "border-white/15 bg-[#151210] text-[#FAF8F4]/75"
                               }`}
                             >
                               {z.name}
@@ -1097,27 +1097,27 @@ export function WaiterBotDrawer() {
                       </div>
 
                       <div className="relative">
-                        <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D6B06A]/70" />
+                        <User className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C9A050]/70" />
                         <input
                           type="text"
                           value={hostName}
                           onChange={(e) => setHostName(e.target.value)}
                           placeholder={t.namePlaceholder}
-                          className="w-full rounded-xl border border-white/15 bg-[#170C09] py-2.5 pl-8 pr-3 text-xs text-[#FAF6EE] placeholder:text-[#FAF6EE]/40 focus:border-[#D6B06A] focus:outline-none"
+                          className="w-full rounded-xl border border-white/15 bg-[#151210] py-2.5 pl-8 pr-3 text-xs text-[#FAF8F4] placeholder:text-[#FAF8F4]/40 focus:border-[#C9A050] focus:outline-none"
                         />
                       </div>
 
                       <div>
-                        <label className="mb-1 block text-[10px] font-semibold text-[#FAF6EE]/60">
+                        <label className="mb-1 block text-[10px] font-semibold text-[#FAF8F4]/60">
                           {t.dateLabel}
                         </label>
                         <div className="relative">
-                          <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D6B06A]/70" />
+                          <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C9A050]/70" />
                           <input
                             type="date"
                             value={eventDate}
                             onChange={(e) => setEventDate(e.target.value)}
-                            className="w-full rounded-xl border border-white/15 bg-[#170C09] py-2.5 pl-8 pr-3 text-xs text-[#FAF6EE] focus:border-[#D6B06A] focus:outline-none"
+                            className="w-full rounded-xl border border-white/15 bg-[#151210] py-2.5 pl-8 pr-3 text-xs text-[#FAF8F4] focus:border-[#C9A050] focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1126,7 +1126,7 @@ export function WaiterBotDrawer() {
                     <button
                       type="button"
                       onClick={() => setStep("quote")}
-                      className="w-full rounded-full bg-gold-gradient py-3.5 text-xs font-bold text-[#110806] shadow-gold hover:brightness-105"
+                      className="w-full rounded-full bg-gold-gradient py-3.5 text-xs font-bold text-[#0C0A09] shadow-gold hover:brightness-105"
                     >
                       {t.generateQuoteBtn}
                     </button>
@@ -1136,9 +1136,9 @@ export function WaiterBotDrawer() {
                 {/* STEP 6: GENERATED OFFICIAL QUOTATION & DIRECT OWNER SEND */}
                 {step === "quote" && (
                   <div className="space-y-4">
-                    <div className="rounded-2xl border-2 border-[#D6B06A]/65 bg-gradient-to-b from-[#23110C] to-[#110806] p-5 space-y-3.5 shadow-gold">
-                      <div className="flex items-center justify-between border-b border-[#D6B06A]/20 pb-3">
-                        <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#D6B06A]">
+                    <div className="rounded-2xl border-2 border-[#C9A050]/65 bg-gradient-to-b from-[#181411] to-[#0C0A09] p-5 space-y-3.5 shadow-gold">
+                      <div className="flex items-center justify-between border-b border-[#C9A050]/20 pb-3">
+                        <span className="text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#C9A050]">
                           {t.quoteHeader}
                         </span>
                         <span className="rounded-full bg-emerald-950/60 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300 border border-emerald-400/35">
@@ -1147,31 +1147,31 @@ export function WaiterBotDrawer() {
                       </div>
 
                       <div>
-                        <h4 className="font-serif text-lg font-bold text-[#FAF6EE]">
+                        <h4 className="font-serif text-lg font-bold text-[#FAF8F4]">
                           {quoteSummary.title}
                         </h4>
-                        <p className="mt-1 text-xs leading-snug text-[#FAF6EE]/75">
+                        <p className="mt-1 text-xs leading-snug text-[#FAF8F4]/75">
                           {quoteSummary.detailLine}
                         </p>
                       </div>
 
                       <div className="space-y-1.5 border-y border-white/10 py-3 text-xs">
                         <div className="flex justify-between">
-                          <span className="text-[#FAF6EE]/60">Rate / Qty</span>
-                          <span className="font-semibold text-[#FAF6EE]">
+                          <span className="text-[#FAF8F4]/60">Rate / Qty</span>
+                          <span className="font-semibold text-[#FAF8F4]">
                             {quoteSummary.quantityText}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-[#FAF6EE]/60">Venue Area</span>
-                          <span className="font-semibold text-[#FAF6EE]">
+                          <span className="text-[#FAF8F4]/60">Venue Area</span>
+                          <span className="font-semibold text-[#FAF8F4]">
                             {hostArea}, Nagpur
                           </span>
                         </div>
                         {eventDate && (
                           <div className="flex justify-between">
-                            <span className="text-[#FAF6EE]/60">Date</span>
-                            <span className="font-semibold text-[#FAF6EE]">
+                            <span className="text-[#FAF8F4]/60">Date</span>
+                            <span className="font-semibold text-[#FAF8F4]">
                               {eventDate}
                             </span>
                           </div>
@@ -1179,7 +1179,7 @@ export function WaiterBotDrawer() {
                       </div>
 
                       <div className="flex items-baseline justify-between">
-                        <span className="text-xs font-semibold text-[#FAF6EE]/70">
+                        <span className="text-xs font-semibold text-[#FAF8F4]/70">
                           {t.estimatedTotalLabel}
                         </span>
                         <span className="font-display text-3xl font-bold text-[#E5C585]">
@@ -1198,7 +1198,7 @@ export function WaiterBotDrawer() {
                       <button
                         type="button"
                         onClick={handleSendQuoteToOwner}
-                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient py-3.5 text-xs font-bold text-[#110806] shadow-gold transition hover:brightness-105"
+                        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient py-3.5 text-xs font-bold text-[#0C0A09] shadow-gold transition hover:brightness-105"
                       >
                         <Send className="h-3.5 w-3.5" />
                         {t.sendToOwnerBtn}
@@ -1209,7 +1209,7 @@ export function WaiterBotDrawer() {
                           type="button"
                           disabled={pdfBusy}
                           onClick={() => void handleDownloadAssistantPdf()}
-                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D6B06A]/45 py-2.5 text-xs font-bold text-[#E5C585] hover:bg-[#D6B06A]/10 disabled:opacity-50"
+                          className="w-full inline-flex items-center justify-center gap-1.5 rounded-full border border-[#C9A050]/45 py-2.5 text-xs font-bold text-[#E5C585] hover:bg-[#C9A050]/10 disabled:opacity-50"
                         >
                           <FileDown className="h-3.5 w-3.5" />
                           {pdfBusy ? "..." : t.downloadPdfBtn}
@@ -1224,11 +1224,11 @@ export function WaiterBotDrawer() {
 
               {/* Clean Footer Navigation inside Assistant */}
               {step !== "language" && (
-                <div className="flex shrink-0 items-center justify-between border-t border-white/10 bg-[#110806] px-4 py-2.5 text-xs">
+                <div className="flex shrink-0 items-center justify-between border-t border-white/10 bg-[#0C0A09] px-4 py-2.5 text-xs">
                   <button
                     type="button"
                     onClick={handleBack}
-                    className="inline-flex items-center gap-1 font-semibold text-[#FAF6EE]/70 hover:text-[#E5C585]"
+                    className="inline-flex items-center gap-1 font-semibold text-[#FAF8F4]/70 hover:text-[#E5C585]"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     {t.backBtn}
@@ -1237,7 +1237,7 @@ export function WaiterBotDrawer() {
                   <button
                     type="button"
                     onClick={handleRestart}
-                    className="font-semibold text-[#D6B06A] hover:underline"
+                    className="font-semibold text-[#C9A050] hover:underline"
                   >
                     {t.startOverBtn}
                   </button>

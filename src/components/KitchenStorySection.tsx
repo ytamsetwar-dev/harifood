@@ -9,21 +9,21 @@ export function KitchenStorySection() {
   return (
     <section
       id="kitchen"
-      className="bg-[#FAF6EE] text-[#1F1714] border-b border-[#1F1714]/10 py-16 sm:py-24"
+      className="bg-[#FAF8F4] text-[#181412] border-b border-[#181412]/10 py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-10">
         {/* Clean Editorial Header */}
-        <div className="flex flex-col justify-between gap-4 border-b border-[#1F1714]/12 pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#181412]/12 pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#7C2D12]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#8C621B]">
               Craft &amp; Hygiene Standards
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#1F1714] sm:text-5xl">
+            <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#181412] sm:text-5xl">
               Inside Our Sarvashree Nagar Kitchen
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#1F1714]/75">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#181412]/75">
             <ShieldCheck className="h-4 w-4 text-emerald-700" />
             <span>FSSAI Lic. {BRAND_INFO.fssai} • 2,000+ Meals/Day</span>
           </div>
@@ -35,7 +35,7 @@ export function KitchenStorySection() {
             <Tilt3DCard
               maxTilt={4}
               glowColor="rgba(124, 45, 18, 0.14)"
-              className="overflow-hidden rounded-2xl border border-[#1F1714]/12 bg-white shadow-[0_24px_60px_rgba(31,23,20,0.1)]"
+              className="overflow-hidden rounded-2xl border border-[#181412]/12 bg-white shadow-[0_24px_60px_rgba(24,20,18,0.1)]"
             >
               <div className="aspect-[4/3]">
                 <img
@@ -47,32 +47,32 @@ export function KitchenStorySection() {
                 />
               </div>
             </Tilt3DCard>
-            <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#1F1714]/65">
-              <MapPin className="h-3.5 w-3.5 text-[#7C2D12]" />
+            <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#181412]/65">
+              <MapPin className="h-3.5 w-3.5 text-[#8C621B]" />
               Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir, Nagpur
             </p>
           </div>
 
-          <div className="lg:col-span-6 divide-y divide-[#1F1714]/12 border-y border-[#1F1714]/12">
+          <div className="lg:col-span-6 divide-y divide-[#181412]/12 border-y border-[#181412]/12">
             {KITCHEN_PILLARS.map((pillar, idx) => (
               <div
                 key={pillar.id}
                 className="flex items-start justify-between gap-4 py-5"
               >
-                <div className="flex items-start gap-4">
-                  <span className="font-mono text-sm font-bold text-[#7C2D12] mt-0.5">
+                <div className="flex items-center gap-4">
+                  <span className="font-mono text-sm font-bold text-[#8C621B]">
                     0{idx + 1}
                   </span>
                   <div>
-                    <h3 className="font-serif text-lg font-bold text-[#1F1714] sm:text-xl">
+                    <h3 className="font-serif text-lg font-bold text-[#181412] sm:text-xl">
                       {pillar.title}
                     </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#1F1714]/70">
-                      {pillar.description}
-                    </p>
+                    <span className="mt-1 inline-block rounded-full border border-[#8C621B]/25 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#181412]/75">
+                      {pillar.subtitle}
+                    </span>
                   </div>
                 </div>
-                <span className="shrink-0 text-[10.5px] font-bold uppercase tracking-wider text-[#7C2D12]">
+                <span className="shrink-0 rounded-full bg-[#151210] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#E5C585]">
                   {pillar.metric}
                 </span>
               </div>

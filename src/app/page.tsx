@@ -13,7 +13,7 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="relative min-h-screen bg-[#110806] text-[#FAF6EE]">
+    <div className="relative min-h-screen bg-[#0C0A09] text-[#FAF8F4]">
       <Navbar />
 
       <main>

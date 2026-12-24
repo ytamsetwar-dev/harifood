@@ -297,19 +297,19 @@ export function CateringSection() {
   return (
     <section
       id="catering-calculator"
-      className="bg-[#110806] text-[#FAF6EE] py-16 sm:py-24"
+      className="bg-[#0C0A09] text-[#FAF8F4] py-16 sm:py-24"
     >
       <div className="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#D6B06A]/15 pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#C9A050]/15 pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#D6B06A]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#C9A050]">
               Instant Event Quote &amp; Proposal Studio
             </p>
-            <h2 className="mt-1.5 font-display text-3xl font-bold text-[#FAF6EE] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-1.5 font-display text-3xl font-bold text-[#FAF8F4] sm:text-4xl lg:text-5xl">
               Estimate Your Celebration
             </h2>
           </div>
-          <p className="text-xs text-[#FAF6EE]/60">
+          <p className="text-xs text-[#FAF8F4]/60">
             50% Advance • +10% Extra Buffer Free on 500+ Plates
           </p>
         </div>
@@ -317,11 +317,11 @@ export function CateringSection() {
         {/* Clean Split Event Studio */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left Concierge Controls */}
-          <div className="lg:col-span-7 space-y-6 rounded-2xl border border-[#D6B06A]/20 bg-[#170C09] p-6 sm:p-8">
+          <div className="lg:col-span-7 space-y-6 rounded-2xl border border-[#C9A050]/20 bg-[#151210] p-6 sm:p-8">
             {/* Occasion & Package Row */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
-                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#FAF6EE]/55">
+                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#FAF8F4]/55">
                   Occasion
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -332,8 +332,8 @@ export function CateringSection() {
                       onClick={() => setEventType(type)}
                       className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition ${
                         eventType === type
-                          ? "border-[#D6B06A] bg-[#D6B06A] text-[#110806] font-bold"
-                          : "border-white/10 bg-[#110806] text-[#FAF6EE]/75 hover:border-[#D6B06A]/45"
+                          ? "border-[#C9A050] bg-[#C9A050] text-[#0C0A09] font-bold"
+                          : "border-white/10 bg-[#0C0A09] text-[#FAF8F4]/75 hover:border-[#C9A050]/45"
                       }`}
                     >
                       {type}
@@ -343,7 +343,7 @@ export function CateringSection() {
               </div>
 
               <div>
-                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#FAF6EE]/55">
+                <label className="mb-2 block text-[11px] font-bold uppercase tracking-wider text-[#FAF8F4]/55">
                   Package Tier
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -363,8 +363,8 @@ export function CateringSection() {
                       }}
                       className={`rounded-xl border px-2.5 py-2 text-xs font-medium transition ${
                         tier === opt.id
-                          ? "border-[#D6B06A] bg-[#D6B06A] text-[#110806] font-bold"
-                          : "border-white/10 bg-[#110806] text-[#FAF6EE]/75 hover:border-[#D6B06A]/45"
+                          ? "border-[#C9A050] bg-[#C9A050] text-[#0C0A09] font-bold"
+                          : "border-white/10 bg-[#0C0A09] text-[#FAF8F4]/75 hover:border-[#C9A050]/45"
                       }`}
                     >
                       {opt.label}
@@ -377,24 +377,24 @@ export function CateringSection() {
             {/* Guest Count Slider */}
             <div className="space-y-3 border-y border-white/10 py-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#FAF6EE]/55">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#FAF8F4]/55">
                   Expected Guests (Plates)
                 </label>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setPlates((p) => Math.max(25, p - 25))}
-                    className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-bold hover:border-[#D6B06A]"
+                    className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-bold hover:border-[#C9A050]"
                   >
                     -25
                   </button>
-                  <span className="min-w-[88px] rounded-full bg-[#D6B06A] px-3 py-1 text-center text-xs font-bold text-[#110806]">
+                  <span className="min-w-[88px] rounded-full bg-[#C9A050] px-3 py-1 text-center text-xs font-bold text-[#0C0A09]">
                     {plates} Plates
                   </span>
                   <button
                     type="button"
                     onClick={() => setPlates((p) => Math.min(1500, p + 25))}
-                    className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-bold hover:border-[#D6B06A]"
+                    className="rounded-lg border border-white/15 px-2.5 py-1 text-xs font-bold hover:border-[#C9A050]"
                   >
                     +25
                   </button>
@@ -408,17 +408,17 @@ export function CateringSection() {
                 step={25}
                 value={plates}
                 onChange={(e) => setPlates(Number(e.target.value))}
-                className="w-full accent-[#D6B06A] cursor-pointer"
+                className="w-full accent-[#C9A050] cursor-pointer"
               />
             </div>
 
             {/* Clean Live Counters Selector Chips */}
             <div id="catering-visualizer" className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FAF6EE]/55">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FAF8F4]/55">
                   Buffet Setup &amp; Live Stalls ({floorMetrics.counters} Active)
                 </span>
-                <span className="text-[11px] text-[#D6B06A]">
+                <span className="text-[11px] text-[#C9A050]">
                   {floorMetrics.crew} Staff • ~{floorMetrics.sqft} sq.ft
                 </span>
               </div>
@@ -432,11 +432,11 @@ export function CateringSection() {
                       onClick={() => toggleStall(stall.id, stall.core)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${
                         active
-                          ? "border-[#D6B06A] bg-[#D6B06A]/15 text-[#E5C585]"
-                          : "border-white/15 bg-[#110806] text-[#FAF6EE]/55 hover:border-white/35"
+                          ? "border-[#C9A050] bg-[#C9A050]/15 text-[#E5C585]"
+                          : "border-white/15 bg-[#0C0A09] text-[#FAF8F4]/55 hover:border-white/35"
                       }`}
                     >
-                      {active && <Check className="h-3 w-3 text-[#D6B06A]" />}
+                      {active && <Check className="h-3 w-3 text-[#C9A050]" />}
                       <span>{stall.label}</span>
                       {!stall.core && (
                         <span className="text-[10px] opacity-75">
@@ -456,25 +456,25 @@ export function CateringSection() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="Your Name"
-                className="rounded-xl border border-white/15 bg-[#110806] px-3.5 py-2.5 text-xs text-[#FAF6EE] placeholder:text-[#FAF6EE]/40 focus:border-[#D6B06A] focus:outline-none"
+                className="rounded-xl border border-white/15 bg-[#0C0A09] px-3.5 py-2.5 text-xs text-[#FAF8F4] placeholder:text-[#FAF8F4]/40 focus:border-[#C9A050] focus:outline-none"
               />
               <div className="relative">
-                <MapPin className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D6B06A]/70" />
+                <MapPin className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C9A050]/70" />
                 <input
                   type="text"
                   value={venueArea}
                   onChange={(e) => setVenueArea(e.target.value)}
                   placeholder="Hall / Nagpur Locality"
-                  className="w-full rounded-xl border border-white/15 bg-[#110806] py-2.5 pl-8 pr-3 text-xs text-[#FAF6EE] placeholder:text-[#FAF6EE]/40 focus:border-[#D6B06A] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#0C0A09] py-2.5 pl-8 pr-3 text-xs text-[#FAF8F4] placeholder:text-[#FAF8F4]/40 focus:border-[#C9A050] focus:outline-none"
                 />
               </div>
               <div className="relative">
-                <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#D6B06A]/70" />
+                <Calendar className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#C9A050]/70" />
                 <input
                   type="date"
                   value={eventDate}
                   onChange={(e) => setEventDate(e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-[#110806] py-2.5 pl-8 pr-3 text-xs text-[#FAF6EE] focus:border-[#D6B06A] focus:outline-none"
+                  className="w-full rounded-xl border border-white/15 bg-[#0C0A09] py-2.5 pl-8 pr-3 text-xs text-[#FAF8F4] focus:border-[#C9A050] focus:outline-none"
                 />
               </div>
             </div>
@@ -506,7 +506,7 @@ export function CateringSection() {
                 <button
                   type="button"
                   onClick={() => setShowDishCustomizer((prev) => !prev)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D6B06A] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C9A050] hover:underline"
                 >
                   <UtensilsCrossed className="h-3.5 w-3.5" />
                   <span>
@@ -538,14 +538,14 @@ export function CateringSection() {
               </div>
 
               {showDishCustomizer && (
-                <div className="max-h-72 space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-[#110806] p-4">
+                <div className="max-h-72 space-y-3 overflow-y-auto rounded-xl border border-white/10 bg-[#0C0A09] p-4">
                   <div className="flex justify-end">
                     <button
                       type="button"
                       onClick={() =>
                         setSelectedDishMap(buildInitialSelections(tier))
                       }
-                      className="inline-flex items-center gap-1 text-[11px] text-[#FAF6EE]/60 hover:text-[#D6B06A]"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#FAF8F4]/60 hover:text-[#C9A050]"
                     >
                       <RotateCcw className="h-3 w-3" /> Reset Dishes
                     </button>
@@ -555,7 +555,7 @@ export function CateringSection() {
                       selectedDishMap[cat.title] ?? new Set<string>();
                     return (
                       <div key={cat.title} className="space-y-1.5">
-                        <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#D6B06A]">
+                        <p className="text-[10.5px] font-bold uppercase tracking-wider text-[#C9A050]">
                           {cat.title}
                         </p>
                         <div className="flex flex-wrap gap-1.5">
@@ -568,8 +568,8 @@ export function CateringSection() {
                                 onClick={() => toggleDish(cat.title, dish)}
                                 className={`rounded-full border px-2.5 py-1 text-[11px] transition ${
                                   checked
-                                    ? "border-[#D6B06A]/55 bg-[#D6B06A]/15 text-[#FAF6EE]"
-                                    : "border-white/10 text-[#FAF6EE]/35 line-through"
+                                    ? "border-[#C9A050]/55 bg-[#C9A050]/15 text-[#FAF8F4]"
+                                    : "border-white/10 text-[#FAF8F4]/35 line-through"
                                 }`}
                               >
                                 {dish}
@@ -586,9 +586,9 @@ export function CateringSection() {
               {showTastingBox && (
                 <div
                   id="tasting-box"
-                  className="space-y-3 rounded-xl border border-emerald-400/25 bg-[#110806] p-4"
+                  className="space-y-3 rounded-xl border border-emerald-400/25 bg-[#0C0A09] p-4"
                 >
-                  <p className="text-xs text-[#FAF6EE]/80">
+                  <p className="text-xs text-[#FAF8F4]/80">
                     Pick any <strong>6 signature dishes</strong> — ₹399 is
                     100% adjusted when you book your event.
                   </p>
@@ -603,7 +603,7 @@ export function CateringSection() {
                           className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                             picked
                               ? "border-emerald-400 bg-emerald-400/20 text-emerald-200"
-                              : "border-white/15 text-[#FAF6EE]/65"
+                              : "border-white/15 text-[#FAF8F4]/65"
                           }`}
                         >
                           {dish}
@@ -620,8 +620,8 @@ export function CateringSection() {
                           onClick={() => setTastingSlot(slot)}
                           className={`rounded-lg border px-2.5 py-1 text-[10.5px] font-semibold ${
                             tastingSlot === slot
-                              ? "border-[#D6B06A] bg-[#D6B06A] text-[#110806]"
-                              : "border-white/15 text-[#FAF6EE]/65"
+                              ? "border-[#C9A050] bg-[#C9A050] text-[#0C0A09]"
+                              : "border-white/15 text-[#FAF8F4]/65"
                           }`}
                         >
                           {slot}
@@ -642,18 +642,18 @@ export function CateringSection() {
           </div>
 
           {/* Right Calm Proposal Folio */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#D6B06A]/25 bg-[#170C09] p-6 sm:p-8">
+          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[#C9A050]/25 bg-[#151210] p-6 sm:p-8">
             <div className="space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D6B06A]">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C9A050]">
                     Estimated Proposal
                   </span>
-                  <h3 className="mt-0.5 font-serif text-xl font-bold text-[#FAF6EE]">
+                  <h3 className="mt-0.5 font-serif text-xl font-bold text-[#FAF8F4]">
                     {eventType} • {tierLabel}
                   </h3>
                 </div>
-                <span className="rounded-full border border-[#D6B06A]/40 px-3 py-1 text-xs font-semibold text-[#E5C585]">
+                <span className="rounded-full border border-[#C9A050]/40 px-3 py-1 text-xs font-semibold text-[#E5C585]">
                   {plates} Plates
                 </span>
               </div>
@@ -662,28 +662,68 @@ export function CateringSection() {
                 <p className="font-display text-4xl font-bold text-[#E5C585] sm:text-5xl">
                   {formatINR(estimatedBudget)}
                 </p>
-                <p className="mt-2 text-xs text-[#FAF6EE]/65">
+                <p className="mt-2 text-xs text-[#FAF8F4]/65">
                   ~{formatINR(Math.round(estimatedBudget / plates))} / plate •{" "}
                   50% Advance: {formatINR(Math.round(estimatedBudget * 0.5))}
                 </p>
               </div>
 
+              {/* Interactive Guest Experience Meter */}
+              {(() => {
+                const expScore = Math.min(
+                  100,
+                  (tier === "platinum"
+                    ? 84
+                    : tier === "standard"
+                      ? 76
+                      : tier === "basic"
+                        ? 68
+                        : 62) +
+                    Math.min(10, activeStalls.length * 2) +
+                    (plates >= 500 ? 6 : 0)
+                );
+                const expLabel =
+                  expScore >= 92
+                    ? "Royal VIP Experience"
+                    : expScore >= 82
+                      ? "Grand Feast Setup"
+                      : "Classic Celebration";
+                return (
+                  <div className="rounded-xl border border-[#C9A050]/25 bg-[#0C0A09] p-3.5 space-y-2">
+                    <div className="flex items-center justify-between text-[11px]">
+                      <span className="font-bold uppercase tracking-wider text-[#FAF8F4]/65">
+                        Guest Experience Meter
+                      </span>
+                      <span className="font-bold text-[#E5C585]">
+                        {expScore}% • {expLabel}
+                      </span>
+                    </div>
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+                      <div
+                        className="h-full rounded-full bg-gold-gradient transition-all duration-500"
+                        style={{ width: `${expScore}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="divide-y divide-white/10 border-y border-white/10 text-xs">
                 <div className="flex justify-between py-2.5">
-                  <span className="text-[#FAF6EE]/60">Active Counters</span>
+                  <span className="text-[#FAF8F4]/60">Active Counters</span>
                   <span className="font-semibold">
                     {floorMetrics.counters} Live Stalls ({floorMetrics.crew}{" "}
                     Staff)
                   </span>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <span className="text-[#FAF6EE]/60">Recommended Space</span>
+                  <span className="text-[#FAF8F4]/60">Recommended Space</span>
                   <span className="font-semibold">
                     ~{floorMetrics.sqft} sq.ft
                   </span>
                 </div>
                 <div className="flex justify-between py-2.5">
-                  <span className="text-[#FAF6EE]/60">Custom Dishes</span>
+                  <span className="text-[#FAF8F4]/60">Custom Dishes</span>
                   <span className="font-semibold">
                     {totalSelectedDishes} across {selectedCategories.length}{" "}
                     courses
@@ -710,7 +750,7 @@ export function CateringSection() {
                 type="button"
                 disabled={isGeneratingPdf || totalSelectedDishes === 0}
                 onClick={() => void handleDownloadPDF()}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#D6B06A]/50 py-3.5 text-xs font-bold text-[#E5C585] transition hover:bg-[#D6B06A]/10 disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-[#C9A050]/50 py-3.5 text-xs font-bold text-[#E5C585] transition hover:bg-[#C9A050]/10 disabled:opacity-50"
               >
                 <FileDown className="h-4 w-4" />
                 {isGeneratingPdf
@@ -721,7 +761,7 @@ export function CateringSection() {
               <button
                 type="button"
                 onClick={handleSendCateringQuote}
-                className="w-full rounded-full bg-gold-gradient py-4 text-xs sm:text-sm font-bold text-[#110806] shadow-gold transition hover:brightness-105"
+                className="w-full rounded-full bg-gold-gradient py-4 text-xs sm:text-sm font-bold text-[#0C0A09] shadow-gold transition hover:brightness-105"
               >
                 Send Proposal to Nikhil Sir on WhatsApp →
               </button>

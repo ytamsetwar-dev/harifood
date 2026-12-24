@@ -53,17 +53,17 @@ export function ModernGalleryShowcase({
   return (
     <section
       id="gallery"
-      className="relative overflow-hidden bg-[#110806] pt-16 pb-20 text-[#FAF6EE] sm:pt-24"
+      className="relative overflow-hidden bg-[#0C0A09] pt-16 pb-20 text-[#FAF8F4] sm:pt-24"
     >
       <div className="relative mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12 space-y-8">
         {/* Editorial Exhibition Header */}
         <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-6 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#D6B06A]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-[#C9A050]">
               <Camera className="h-3.5 w-3.5" />
               Real Events &amp; Kitchen Gallery
             </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF6EE] sm:text-5xl">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#FAF8F4] sm:text-5xl">
               Crafted Spaces &amp;{" "}
               <span className="gold-text-gradient italic font-semibold">
                 Celebrations
@@ -75,7 +75,7 @@ export function ModernGalleryShowcase({
             {!isFullPage && (
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 rounded-full border border-[#D6B06A]/45 px-5 py-2.5 text-xs font-semibold text-[#E5C585] transition hover:bg-[#D6B06A] hover:text-[#110806]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#C9A050]/45 px-5 py-2.5 text-xs font-semibold text-[#E5C585] transition hover:bg-[#C9A050] hover:text-[#0C0A09]"
               >
                 Full Gallery Page
                 <ArrowUpRight className="h-4 w-4" />
@@ -97,10 +97,10 @@ export function ModernGalleryShowcase({
                     setFilter(f.id);
                     setSpotlightIdx(0);
                   }}
-                  className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
+                                    className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
                     active
                       ? "border-gold bg-gold text-obsidian shadow-sm"
-                      : "border-gold/25 bg-[#200806] text-sandstone-light/80 hover:border-gold/60"
+                      : "border-gold/25 bg-[#151210] text-sandstone-light/80 hover:border-gold/60"
                   }`}
                 >
                   {f.label}
@@ -114,7 +114,7 @@ export function ModernGalleryShowcase({
               type="button"
               onClick={() => stepSpotlight(-1)}
               aria-label="Previous gallery highlight"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#200806] text-gold-light transition hover:bg-gold hover:text-obsidian"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#151210] text-gold-light transition hover:bg-gold hover:text-obsidian"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -122,7 +122,7 @@ export function ModernGalleryShowcase({
               type="button"
               onClick={() => stepSpotlight(1)}
               aria-label="Next gallery highlight"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#200806] text-gold-light transition hover:bg-gold hover:text-obsidian"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 bg-[#151210] text-gold-light transition hover:bg-gold hover:text-obsidian"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -130,7 +130,7 @@ export function ModernGalleryShowcase({
         </div>
 
         {/* 1. Cinema Spotlight Frame */}
-        <div className="overflow-hidden rounded-2xl border border-[#D6B06A]/20 bg-[#170C09] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <div className="overflow-hidden rounded-2xl border border-[#C9A050]/20 bg-[#151210] shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div
               role="button"
@@ -156,13 +156,13 @@ export function ModernGalleryShowcase({
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
               </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#180504]/80 via-transparent to-transparent" />
-              <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-[#180504]/80 text-gold-light transition group-hover:scale-110">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09]/80 via-transparent to-transparent" />
+              <span className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-gold/50 bg-[#0C0A09]/80 text-gold-light transition group-hover:scale-110">
                 <Expand className="h-4 w-4" />
               </span>
             </div>
 
-            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4 bg-gradient-to-b from-[#230906] to-[#180504]">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-4 bg-gradient-to-b from-[#181411] to-[#0C0A09]">
               <div className="space-y-3">
                 <span className="inline-flex rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-gold-light">
                   {safeSpotlight.tag}
@@ -223,8 +223,8 @@ export function ModernGalleryShowcase({
                   decoding="async"
                   className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />
-                <span className="absolute left-3.5 top-3.5 rounded-full border border-gold/40 bg-[#180504]/85 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gold-light">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/25 to-transparent" />
+                <span className="absolute left-3.5 top-3.5 rounded-full border border-gold/40 bg-[#0C0A09]/85 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gold-light">
                   {item.tag}
                 </span>
                 <div className="absolute inset-x-4 bottom-4">
@@ -262,7 +262,7 @@ export function ModernGalleryShowcase({
                 <div key={`grid-${item.id}`} className={colSpan}>
                   <Tilt3DCard
                     maxTilt={4}
-                    className="group relative h-72 w-full cursor-pointer overflow-hidden rounded-3xl border border-gold/30 bg-[#180504] shadow-obsidian sm:h-80"
+                    className="group relative h-72 w-full cursor-pointer overflow-hidden rounded-3xl border border-gold/30 bg-[#0C0A09] shadow-obsidian sm:h-80"
                   >
                     <div
                       role="button"
@@ -282,7 +282,7 @@ export function ModernGalleryShowcase({
                         decoding="async"
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#180504] via-[#180504]/25 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0C0A09] via-[#0C0A09]/25 to-transparent" />
                       <div className="absolute inset-x-5 bottom-5">
                         <span className="text-[10px] font-bold uppercase tracking-widest text-gold-light">
                           {item.tag} • {item.locationNote}
@@ -318,7 +318,7 @@ export function ModernGalleryShowcase({
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.94, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-gold/45 bg-[#1D0705] shadow-obsidian"
+              className="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-gold/45 bg-[#151210] shadow-obsidian"
             >
               <button
                 type="button"
