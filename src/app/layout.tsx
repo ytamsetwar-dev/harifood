@@ -11,7 +11,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://harifoodhospitality.com"),
+  metadataBase: new URL("https://www.harifoodhospitality.com"),
   applicationName: "Hari Om Caterers | Nagpur",
   title: {
     default: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://harifoodhospitality.com",
+    url: "https://www.harifoodhospitality.com",
     siteName: "Hari Om Caterers | Nagpur",
     title: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
     description:
@@ -103,8 +103,8 @@ const JSON_LD_SCHEMA = {
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": "https://harifoodhospitality.com/#website",
-      url: "https://harifoodhospitality.com/",
+      "@id": "https://www.harifoodhospitality.com/#website",
+      url: "https://www.harifoodhospitality.com/",
       name: "Hari Om Caterers | Nagpur",
       alternateName: [
         "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
@@ -116,12 +116,12 @@ const JSON_LD_SCHEMA = {
         "Best Caterers in Nagpur",
       ],
       publisher: {
-        "@id": "https://harifoodhospitality.com/#organization",
+        "@id": "https://www.harifoodhospitality.com/#organization",
       },
     },
     {
       "@type": ["CateringService", "FoodEstablishment", "LocalBusiness"],
-      "@id": "https://harifoodhospitality.com/#organization",
+      "@id": "https://www.harifoodhospitality.com/#organization",
       name: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
       alternateName: [
         "Hari Om Caterers",
@@ -136,13 +136,13 @@ const JSON_LD_SCHEMA = {
         "Best Catering Services in Nagpur",
         "Best Pure Veg Caterers in Nagpur",
       ],
-      url: "https://harifoodhospitality.com",
-      logo: "https://harifoodhospitality.com/images/hariom-caterers-logo.png",
+      url: "https://www.harifoodhospitality.com",
+      logo: "https://www.harifoodhospitality.com/images/hariom-caterers-logo.png",
       image: [
-        "https://harifoodhospitality.com/images/hariom-caterers-logo.png",
-        "https://harifoodhospitality.com/images/grand-catering.jpg",
-        "https://harifoodhospitality.com/images/hero-banner-4k.jpg",
-        "https://harifoodhospitality.com/images/kitchen-wall.jpg",
+        "https://www.harifoodhospitality.com/images/hariom-caterers-logo.png",
+        "https://www.harifoodhospitality.com/images/grand-catering.jpg",
+        "https://www.harifoodhospitality.com/images/hero-banner-4k.jpg",
+        "https://www.harifoodhospitality.com/images/kitchen-wall.jpg",
       ],
       description:
         "Hari Om Caterers (Hari Food Hospitality) - Nagpur is rated among the best 100% Pure Vegetarian Catering Services in Nagpur. Specializing in 500–1,500+ plate Wedding Banquets, Short Party Menus (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/person), Box-Packed Corporate Trays, Live Chaat/Dosa Stalls, and FSSAI certified hygienic preparation.",

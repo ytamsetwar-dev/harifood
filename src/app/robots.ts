@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin"],
       },
     ],
-    sitemap: "https://harifoodhospitality.com/sitemap.xml",
-    host: "https://harifoodhospitality.com",
+    sitemap: "https://www.harifoodhospitality.com/sitemap.xml",
+    host: "https://www.harifoodhospitality.com",
   };
 }
