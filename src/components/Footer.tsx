@@ -109,6 +109,14 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <Link
+                  href="/best-caterers-in-nagpur"
+                  className="hover:text-[#E5C585]"
+                >
+                  Best Caterers in Nagpur
+                </Link>
+              </li>
+              <li>
                 <Link href="/veg-catering-nagpur" className="hover:text-[#E5C585]">
                   Pure Veg Catering Nagpur Guide
                 </Link>

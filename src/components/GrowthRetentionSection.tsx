@@ -78,7 +78,7 @@ export function GrowthRetentionSection() {
                   Nagpur Event Venues &amp; Dispatch
                 </p>
                 <h2 className="mt-1 font-display text-2xl font-bold text-[#181412] sm:text-3xl">
-                  Lawns, Halls &amp; Areas We Serve
+                  Best Caterers Across Nagpur Lawns &amp; Halls
                 </h2>
               </div>
 

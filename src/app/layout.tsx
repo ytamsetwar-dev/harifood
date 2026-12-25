@@ -268,10 +268,10 @@ const JSON_LD_SCHEMA = {
       mainEntity: [
         {
           "@type": "Question",
-          name: "Which is the best 100% pure-veg catering service in Nagpur?",
+          name: "Which are the best caterers in Nagpur for pure-veg weddings and parties?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Hari Om Caterers (Hari Food Hospitality) in Sarvashree Nagar, Nagpur is FSSAI licensed (21526055000258) and top-rated for weddings, birthdays, corporate events, short party combos (15–100 guests), and snacks catering (25–200 guests) with pure sunflower oil and a +10% complimentary food buffer on 500+ plate bookings.",
+            text: "Hari Om Caterers (Hari Food Hospitality) in Sarvashree Nagar, Nagpur is FSSAI licensed (21526055000258) and top-rated among pure-veg caterers in Nagpur for weddings (500–1,500+ plates), birthdays, corporate events, short party combos (₹10,000–₹28,000), and snacks catering (₹200–₹250/pax).",
           },
         },
         {

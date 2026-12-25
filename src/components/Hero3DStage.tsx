@@ -128,10 +128,12 @@ export function Hero3DStage() {
 
           <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#FAF8F4] sm:text-5xl xl:text-[4rem]">
             <span className="gold-text-gradient">Hari Om Caterers</span>
-            <span className="mt-1.5 block text-[0.72em] font-semibold text-[#FAF8F4]">
-              Best Pure-Veg{" "}
-              <span className="italic text-[#E5C585]">Catering Services</span>{" "}
-              in Nagpur.
+            <span className="mt-1.5 block text-[0.74em] font-semibold text-[#FAF8F4]">
+              Best{" "}
+              <span className="italic text-[#E5C585]">Caterers in Nagpur</span>
+              <span className="mt-1 block text-[0.66em] font-medium text-[#FAF8F4]/85">
+                100% Pure-Veg Wedding &amp; Event Catering Services
+              </span>
             </span>
           </h1>
 

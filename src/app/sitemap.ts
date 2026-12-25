@@ -12,6 +12,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
+      url: `${baseUrl}/best-caterers-in-nagpur`,
+      lastModified: now,
+      changeFrequency: "daily",
+      priority: 0.99,
+    },
+    {
       url: `${baseUrl}/veg-catering-nagpur`,
       lastModified: now,
       changeFrequency: "weekly",
