@@ -102,15 +102,15 @@ export function Hero3DStage() {
       <div className="relative mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
         {/* Left: Instant Hari Om Caterers + Best Catering in Nagpur Above-the-Fold */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex flex-wrap items-center gap-4 border-b border-[#C9A050]/25 pb-3.5">
+          <div className="inline-flex flex-wrap items-center gap-5 border-b border-[#C9A050]/25 pb-4">
             <img
               src="/images/hariom-logo-white.png"
               alt="Hari Om Caterers Logo"
               style={{
                 filter:
-                  "drop-shadow(0 1.5px 0 rgba(201,160,80,0.75)) drop-shadow(0 3.5px 0 rgba(0,0,0,0.95)) drop-shadow(0 8px 16px rgba(0,0,0,0.7))",
+                  "drop-shadow(0 2px 0 rgba(201,160,80,0.8)) drop-shadow(0 4px 0 rgba(0,0,0,0.95)) drop-shadow(0 10px 20px rgba(0,0,0,0.75))",
               }}
-              className="h-14 w-auto shrink-0 object-contain sm:h-16"
+              className="h-24 w-auto shrink-0 object-contain sm:h-28 lg:h-32 transition-transform duration-300 [transform:perspective(600px)_rotateX(5deg)] hover:[transform:perspective(600px)_rotateX(0deg)_scale(1.04)]"
             />
             <div className="leading-tight border-l border-[#C9A050]/30 pl-4">
               <p className="font-display text-base font-bold text-[#FAF8F4] sm:text-lg">
