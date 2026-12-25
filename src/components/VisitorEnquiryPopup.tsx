@@ -231,11 +231,11 @@ export function VisitorEnquiryPopup() {
                   className="h-11 w-auto shrink-0 object-contain"
                 />
                 <div className="min-w-0 leading-tight border-l border-[#C9A050]/30 pl-3">
-                  <p className="truncate font-display text-xs font-bold text-[#E5C585]">
-                    Hari Food Hospitality
+                  <p className="truncate font-display text-sm font-bold text-[#FAF8F4]">
+                    Hari Om Caterers
                   </p>
-                  <p className="truncate text-[10px] font-medium uppercase tracking-wider text-[#FAF8F4]/65">
-                    Nagpur Pure-Veg Caterers
+                  <p className="truncate text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#E5C585]">
+                    Hari Food Hospitality • Nagpur
                   </p>
                 </div>
               </div>

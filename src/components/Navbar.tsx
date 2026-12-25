@@ -23,13 +23,13 @@ export function Navbar() {
     <header className="sticky top-0 z-40 border-b border-[#C9A050]/15 bg-[#0C0A09]/95">
       <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-12">
         <Link href="/" className="shrink-0 py-0.5 focus:outline-none">
-          <BrandLogo variant="dark" size={64} showWordmark={false} />
+          <BrandLogo variant="dark" size={56} showWordmark />
         </Link>
 
         {/* Clean Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7"
+          className="hidden lg:flex items-center gap-5 xl:gap-7"
         >
           {NAV_LINKS.map((link) => (
             <Link

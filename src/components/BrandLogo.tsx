@@ -15,14 +15,14 @@ interface BrandLogoProps {
  */
 export function BrandLogo({
   variant = "dark",
-  size = 62,
-  showWordmark = false,
+  size = 58,
+  showWordmark = true,
   className = "",
 }: BrandLogoProps) {
   const isDark = variant === "dark";
 
   return (
-    <div className={`inline-flex items-center gap-3.5 ${className}`}>
+    <div className={`inline-flex items-center gap-3 ${className}`}>
       <img
         src={
           isDark
@@ -41,24 +41,20 @@ export function BrandLogo({
       />
 
       {showWordmark && (
-        <div
-          className={`flex flex-col leading-tight whitespace-nowrap border-l pl-3 ${
-            isDark ? "border-[#C9A050]/35" : "border-[#8C621B]/30"
-          }`}
-        >
+        <div className="flex flex-col leading-tight whitespace-nowrap">
           <span
-            className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] ${
+            className={`font-display text-base sm:text-lg font-bold tracking-wide ${
+              isDark ? "text-[#FAF8F4]" : "text-[#181412]"
+            }`}
+          >
+            Hari Om Caterers
+          </span>
+          <span
+            className={`text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] ${
               isDark ? "text-[#E5C585]" : "text-[#8C621B]"
             }`}
           >
-            Hari Food Hospitality
-          </span>
-          <span
-            className={`text-[10px] font-medium tracking-wider ${
-              isDark ? "text-[#FAF8F4]/70" : "text-[#181412]/70"
-            }`}
-          >
-            Best Pure-Veg Caterers • Nagpur
+            Hari Food Hospitality • Nagpur
           </span>
         </div>
       )}

@@ -113,12 +113,15 @@ export function Hero3DStage() {
               className="h-14 w-auto shrink-0 object-contain sm:h-16"
             />
             <div className="leading-tight border-l border-[#C9A050]/30 pl-4">
-              <p className="font-display text-sm font-bold text-[#E5C585] sm:text-base">
-                Hari Food Hospitality
+              <p className="font-display text-base font-bold text-[#FAF8F4] sm:text-lg">
+                Hari Om Caterers
               </p>
-              <p className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-400">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#E5C585]">
+                Hari Food Hospitality • Nagpur
+              </p>
+              <p className="mt-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-400">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-                <span>100% Pure Veg • FSSAI {BRAND_INFO.fssai} • Nagpur</span>
+                <span>100% Pure Veg • FSSAI {BRAND_INFO.fssai}</span>
               </p>
             </div>
           </div>
