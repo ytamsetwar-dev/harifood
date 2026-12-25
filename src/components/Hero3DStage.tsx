@@ -134,8 +134,9 @@ export function Hero3DStage() {
           </h1>
 
           <p className="max-w-lg text-sm font-medium text-[#FAF8F4]/80 sm:text-base">
-            Royal weddings, short party combos &amp; live veg counters across{" "}
-            <span className="font-semibold text-[#E5C585]">Nagpur</span> —{" "}
+            Best pure-veg caterers in{" "}
+            <span className="font-semibold text-[#E5C585]">Nagpur</span> for
+            weddings, short party combos, live snacks &amp; box trays by{" "}
             <strong className="text-[#FAF8F4]">
               Hari Om Caterers (Hari Food Hospitality)
             </strong>

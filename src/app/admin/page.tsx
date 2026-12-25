@@ -9,8 +9,10 @@ import {
   IndianRupee,
   Lock,
   MessageCircle,
+  Phone,
   Plus,
   RefreshCw,
+  Sparkles,
   Trash2,
   TrendingUp,
   Users,
@@ -28,6 +30,12 @@ import {
 import { formatINR } from "@/lib/whatsapp";
 
 type AdminTab = "dates" | "leads";
+type LeadFilter = "all" | "visitor_enquiry" | "quotes";
+
+function normalizeWhatsAppDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  return digits.length === 10 ? `91${digits}` : digits;
+}
 
 export default function AdminDashboardPage() {
   const { bookedDates, updateBookedDates, toastMessage, showToast } =
@@ -44,6 +52,7 @@ export default function AdminDashboardPage() {
 
   const [leads, setLeads] = useState<WebsiteLead[]>([]);
   const [loadingLeads, setLoadingLeads] = useState(false);
+  const [leadFilter, setLeadFilter] = useState<LeadFilter>("all");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -88,6 +97,21 @@ export default function AdminDashboardPage() {
     () => leads.filter((l) => l.leadType === "catering").length,
     [leads]
   );
+
+  const visitorLeadsCount = useMemo(
+    () => leads.filter((l) => l.leadType === "visitor_enquiry").length,
+    [leads]
+  );
+
+  const filteredLeads = useMemo(() => {
+    if (leadFilter === "visitor_enquiry") {
+      return leads.filter((l) => l.leadType === "visitor_enquiry");
+    }
+    if (leadFilter === "quotes") {
+      return leads.filter((l) => l.leadType !== "visitor_enquiry");
+    }
+    return leads;
+  }, [leads, leadFilter]);
 
   const handleAddOrUpdateDate = async (
     targetStatus: DateAvailabilityStatus
@@ -227,7 +251,7 @@ export default function AdminDashboardPage() {
               { id: "dates" as const, label: "Event Dates", icon: Calendar },
               {
                 id: "leads" as const,
-                label: "Catering Leads",
+                label: `Leads & Visitors (${leads.length})`,
                 icon: Users,
               },
             ].map((tab) => {
@@ -377,17 +401,35 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        {/* TAB 2: CATERING LEADS & PIPELINE */}
+        {/* TAB 2: CATERING LEADS & VISITOR ENQUIRIES */}
         {activeTab === "leads" && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="rounded-2xl border border-[#C9A050]/25 bg-[#151210] p-5">
                 <div className="flex items-center justify-between text-xs text-[#FAF8F4]/60">
-                  <span>Total Event Inquiries</span>
+                  <span>Total Inquiries</span>
                   <Users className="h-4 w-4 text-[#C9A050]" />
                 </div>
                 <p className="mt-2 font-display text-3xl font-bold">
                   {leads.length}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-emerald-400/35 bg-[#151210] p-5">
+                <div className="flex items-center justify-between text-xs text-emerald-300">
+                  <span>Visitor Popups</span>
+                  <Sparkles className="h-4 w-4 text-emerald-400" />
+                </div>
+                <p className="mt-2 font-display text-3xl font-bold text-emerald-300">
+                  {visitorLeadsCount}
+                </p>
+              </div>
+              <div className="rounded-2xl border border-[#C9A050]/25 bg-[#151210] p-5">
+                <div className="flex items-center justify-between text-xs text-[#FAF8F4]/60">
+                  <span>Catering Quotes</span>
+                  <TrendingUp className="h-4 w-4 text-[#C9A050]" />
+                </div>
+                <p className="mt-2 font-display text-3xl font-bold">
+                  {cateringLeadsCount}
                 </p>
               </div>
               <div className="rounded-2xl border border-[#C9A050]/25 bg-[#151210] p-5">
@@ -399,77 +441,141 @@ export default function AdminDashboardPage() {
                   {formatINR(totalPipelineValue)}
                 </p>
               </div>
-              <div className="rounded-2xl border border-[#C9A050]/25 bg-[#151210] p-5">
-                <div className="flex items-center justify-between text-xs text-[#FAF8F4]/60">
-                  <span>Catering Quotes</span>
-                  <TrendingUp className="h-4 w-4 text-emerald-400" />
-                </div>
-                <p className="mt-2 font-display text-3xl font-bold">
-                  {cateringLeadsCount}
-                </p>
-              </div>
             </div>
 
             <div className="rounded-3xl border border-[#C9A050]/25 bg-[#151210] p-6">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <h2 className="font-serif text-xl font-bold">
-                  Recent Event Inquiries
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => void refreshLeads()}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A050]/35 px-3 py-1.5 text-xs font-semibold text-[#E5C585]"
-                >
-                  <RefreshCw
-                    className={`h-3.5 w-3.5 ${loadingLeads ? "animate-spin" : ""}`}
-                  />
-                  Refresh
-                </button>
+              <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-center">
+                <div>
+                  <h2 className="font-serif text-xl font-bold">
+                    Website Visitor Popups &amp; Event Inquiries
+                  </h2>
+                  <p className="mt-0.5 text-[11px] text-[#FAF8F4]/60">
+                    Captures passive website visitors who fill the popup form as
+                    well as quote &amp; Waiter Bot leads.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    { id: "all" as const, label: `All (${leads.length})` },
+                    {
+                      id: "visitor_enquiry" as const,
+                      label: `Visitor Popups (${visitorLeadsCount})`,
+                    },
+                    {
+                      id: "quotes" as const,
+                      label: `Quotes (${leads.length - visitorLeadsCount})`,
+                    },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setLeadFilter(f.id)}
+                      className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
+                        leadFilter === f.id
+                          ? "bg-[#C9A050] text-[#0C0A09]"
+                          : "border border-white/15 text-[#FAF8F4]/70 hover:border-[#C9A050]/50"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    onClick={() => void refreshLeads()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#C9A050]/35 px-3 py-1.5 text-xs font-semibold text-[#E5C585]"
+                  >
+                    <RefreshCw
+                      className={`h-3.5 w-3.5 ${loadingLeads ? "animate-spin" : ""}`}
+                    />
+                    Refresh
+                  </button>
+                </div>
               </div>
 
               <div className="divide-y divide-white/10">
-                {leads.map((lead) => (
-                  <div
-                    key={lead.id}
-                    className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
-                  >
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full bg-[#C9A050]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#E5C585]">
-                          {lead.leadType.replace("_", " ")}
-                        </span>
-                        <span className="text-sm font-bold text-[#FAF8F4]">
-                          {lead.customerName || "Event Host"}
-                        </span>
-                        <span className="text-xs text-[#FAF8F4]/50">
-                          • {lead.zone || "Nagpur"}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs text-[#FAF8F4]/75">
-                        {lead.details}
-                      </p>
-                    </div>
+                {filteredLeads.length === 0 ? (
+                  <p className="py-8 text-center text-xs text-[#FAF8F4]/55">
+                    No entries found for this filter yet.
+                  </p>
+                ) : (
+                  filteredLeads.map((lead) => {
+                    const isVisitorPopup = lead.leadType === "visitor_enquiry";
+                    const formattedDate = new Date(
+                      lead.createdAt
+                    ).toLocaleString("en-IN", {
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    });
+                    return (
+                      <div
+                        key={lead.id}
+                        className="flex flex-col justify-between gap-3 py-4 sm:flex-row sm:items-center"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                                isVisitorPopup
+                                  ? "border border-emerald-400/40 bg-emerald-950/60 text-emerald-300"
+                                  : "bg-[#C9A050]/15 text-[#E5C585]"
+                              }`}
+                            >
+                              {isVisitorPopup
+                                ? "VISITOR POPUP"
+                                : lead.leadType.replace("_", " ")}
+                            </span>
+                            <span className="text-sm font-bold text-[#FAF8F4]">
+                              {lead.customerName || "Website Visitor"}
+                            </span>
+                            {lead.phone && (
+                              <span className="font-mono text-xs font-semibold text-[#E5C585]">
+                                {lead.phone}
+                              </span>
+                            )}
+                            <span className="text-xs text-[#FAF8F4]/50">
+                              • {lead.zone || "Nagpur"} • {formattedDate}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs text-[#FAF8F4]/75">
+                            {lead.details}
+                          </p>
+                        </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
-                      <span className="font-display text-lg font-bold text-[#E5C585]">
-                        {lead.estimatedValue > 0
-                          ? formatINR(lead.estimatedValue)
-                          : "—"}
-                      </span>
-                      {lead.phone && (
-                        <a
-                          href={`https://wa.me/${lead.phone.replace(/\D/g, "")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                          Reply
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                          <span className="font-display text-lg font-bold text-[#E5C585] mr-1">
+                            {lead.estimatedValue > 0
+                              ? formatINR(lead.estimatedValue)
+                              : "—"}
+                          </span>
+                          {lead.phone && (
+                            <>
+                              <a
+                                href={`tel:${lead.phone.replace(/\s+/g, "")}`}
+                                className="inline-flex items-center gap-1 rounded-full border border-[#C9A050]/45 px-3 py-1.5 text-xs font-bold text-[#E5C585] hover:bg-[#C9A050]/15"
+                              >
+                                <Phone className="h-3.5 w-3.5" />
+                                Call
+                              </a>
+                              <a
+                                href={`https://wa.me/${normalizeWhatsAppDigits(lead.phone)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full bg-emerald-700 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-600"
+                              >
+                                <MessageCircle className="h-3.5 w-3.5" />
+                                Reply
+                              </a>
+                            </>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </div>

@@ -3,8 +3,7 @@ import { SeoLandingShell } from "@/components/SeoLandingShell";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Best Catering Services in Nagpur | Hari Om Caterers (Hari Food Hospitality)",
+    absolute: "Best Caterers in Nagpur | Hari Om Caterers (Hari Food Hospitality)",
   },
   description:
     "Book Nagpur's premier 100% Pure Veg Wedding, Reception, Birthday & Event Catering via Hari Om Caterers (Hari Food Hospitality) - Nagpur. Basic (₹1.5L), Standard (₹2.3L) & Platinum (₹2.75L) 500-plate packages with +10% complimentary food buffer.",

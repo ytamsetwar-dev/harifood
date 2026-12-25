@@ -4,7 +4,7 @@
 create table if not exists public.website_leads (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
-  lead_type text not null, -- 'tiffin' | 'a_la_carte' | 'catering' | 'bulk_box' | 'pause_meal' | 'feedback' | 'waiter_bot'
+  lead_type text not null, -- 'tiffin' | 'a_la_carte' | 'catering' | 'bulk_box' | 'pause_meal' | 'feedback' | 'waiter_bot' | 'visitor_enquiry'
   customer_name text,
   phone text,
   zone text,

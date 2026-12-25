@@ -8,6 +8,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
+import { VisitorEnquiryPopup } from "@/components/VisitorEnquiryPopup";
 import { Tilt3DCard } from "@/components/Tilt3DCard";
 import { dispatchWhatsAppLead, formatINR } from "@/lib/whatsapp";
 
@@ -260,6 +261,7 @@ export function SeoLandingShell({
       <Footer />
       <MobileNavigationAndCart />
       <WaiterBotDrawer />
+      <VisitorEnquiryPopup />
     </div>
   );
 }

@@ -14,6 +14,7 @@ export type LeadType =
   | "pause_meal"
   | "feedback"
   | "waiter_bot"
+  | "visitor_enquiry"
   | "referral";
 
 export interface WebsiteLead {
@@ -95,6 +96,18 @@ const SEEDED_INITIAL_LEADS: WebsiteLead[] = [
     estimatedValue: 10000,
     source: "snacks_catering_builder",
   },
+  {
+    id: "seed-4",
+    createdAt: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
+    leadType: "visitor_enquiry",
+    customerName: "Ankita Joshi",
+    phone: "+91 9823451209",
+    zone: "Besa",
+    details:
+      "Visitor Enquiry Popup • Wedding Banquet • ~500 Guests • Callback requested",
+    estimatedValue: 150000,
+    source: "idle_visitor_popup",
+  },
 ];
 
 function safeReadStorage<T>(key: string, fallback: T): T {
@@ -135,6 +148,17 @@ export async function logWebsiteLead(
     SEEDED_INITIAL_LEADS
   );
   safeWriteStorage(STORAGE_KEYS.leads, [newLead, ...existing].slice(0, 150));
+
+  if (typeof window !== "undefined") {
+    try {
+      window.sessionStorage.setItem("hari_lead_captured", "true");
+      if (payload.leadType === "visitor_enquiry") {
+        window.localStorage.setItem("hari_popup_submitted", "true");
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+  }
 
   const client = getSupabaseClient();
   if (client) {

@@ -9,6 +9,7 @@ import { ModernGalleryShowcase } from "@/components/ModernGalleryShowcase";
 import { GrowthRetentionSection } from "@/components/GrowthRetentionSection";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
+import { VisitorEnquiryPopup } from "@/components/VisitorEnquiryPopup";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -43,6 +44,7 @@ export default function HomePage() {
 
       <MobileNavigationAndCart />
       <WaiterBotDrawer />
+      <VisitorEnquiryPopup />
     </div>
   );
 }

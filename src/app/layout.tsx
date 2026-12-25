@@ -12,24 +12,26 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://harifoodhospitality.com"),
-  applicationName: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+  applicationName: "Hari Om Caterers | Nagpur",
   title: {
-    default:
-      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services in Nagpur",
-    template: "%s | Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+    default: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
+    template: "%s | Hari Om Caterers | Nagpur",
   },
   description:
-    "Hari Om Caterers (Hari Food Hospitality) - Nagpur — #1 Best 100% Pure-Veg Catering Services in Nagpur for Weddings (500–1,500+ Plates), Short Party Combos (₹10,000–₹28,000), Event Snacks (₹200–₹250/pax), Box-Packed Veg Trays & Live Counters. FSSAI 21526055000258.",
+    "Hari Om Caterers (Hari Food Hospitality) — Best Caterers in Nagpur for 100% Pure-Veg Weddings (500–1,500+ Plates), Short Party Combos (₹10,000–₹28,000), Event Snacks (₹200–₹250/pax), Box-Packed Veg Trays & Live Counters. FSSAI 21526055000258.",
   keywords: [
-    "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+    "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
     "Hari Om Caterers Nagpur",
-    "Hari Om Catering Nagpur",
-    "Best Catering Services in Nagpur",
-    "Best Caterers in Nagpur",
-    "Top Pure Veg Caterers in Nagpur",
-    "Best Wedding Caterers in Nagpur",
+    "Hari Om Cateres Nagpur",
+    "Hariom Caterers Nagpur",
+    "Hari Food Catering Nagpur",
+    "Hari Food Catering",
     "Hari Food Hospitality Nagpur",
     "Hari Food Caterers Nagpur",
+    "Best Caterers in Nagpur",
+    "Best Catering Services in Nagpur",
+    "Top Pure Veg Caterers in Nagpur",
+    "Best Wedding Caterers in Nagpur",
     "Pure Veg Wedding Banquet Catering Nagpur",
     "Party Catering Services Nagpur",
     "Corporate Catering in Nagpur",
@@ -45,17 +47,16 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Hari Om Caterers Nagpur",
+    title: "Hari Om Caterers",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://harifoodhospitality.com",
-    siteName: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
-    title:
-      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services in Nagpur",
+    siteName: "Hari Om Caterers | Nagpur",
+    title: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
     description:
-      "Ranked among the best 100% Pure-Veg Catering Services in Nagpur — Hari Om Caterers (Hari Food Hospitality) for Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k) & Live Snacks (₹200–₹250/pax).",
+      "Hari Om Caterers (Hari Food Hospitality) — Rated Best Pure-Veg Caterers in Nagpur for Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k), Snacks Catering (₹200–₹250/pax) & Box Trays.",
     images: [
       {
         url: "/images/hariom-caterers-logo.png",
@@ -67,7 +68,7 @@ export const metadata: Metadata = {
         url: "/images/grand-catering.jpg",
         width: 1200,
         height: 630,
-        alt: "Hari Om Caterers (Hari Food Hospitality) — Best Wedding & Banquet Catering Services in Nagpur",
+        alt: "Hari Om Caterers | Best Wedding & Banquet Caterers in Nagpur",
       },
       {
         url: "/images/hero-banner-4k.jpg",
@@ -79,10 +80,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services",
+    title: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
     description:
-      "Best 100% Pure-Veg Catering in Nagpur — Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k), Snacks (₹200–₹250/pax) & Live Counters. Call +91 9145097535.",
+      "Hari Om Caterers (Hari Food Hospitality) — Best 100% Pure-Veg Caterers in Nagpur for Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k) & Live Snacks (₹200–₹250/pax).",
     images: ["/images/grand-catering.jpg"],
   },
   robots: {
@@ -105,12 +105,15 @@ const JSON_LD_SCHEMA = {
       "@type": "WebSite",
       "@id": "https://harifoodhospitality.com/#website",
       url: "https://harifoodhospitality.com/",
-      name: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+      name: "Hari Om Caterers | Nagpur",
       alternateName: [
+        "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
         "Hari Om Caterers",
-        "Hari Om Caterers Nagpur",
+        "Hari Om Cateres",
+        "Hariom Caterers Nagpur",
+        "Hari Food Catering Nagpur",
         "Hari Food Hospitality",
-        "Best Catering Services in Nagpur",
+        "Best Caterers in Nagpur",
       ],
       publisher: {
         "@id": "https://harifoodhospitality.com/#organization",
@@ -119,13 +122,17 @@ const JSON_LD_SCHEMA = {
     {
       "@type": ["CateringService", "FoodEstablishment", "LocalBusiness"],
       "@id": "https://harifoodhospitality.com/#organization",
-      name: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+      name: "Hari Om Caterers | Nagpur | Best Caterers in Nagpur",
       alternateName: [
         "Hari Om Caterers",
-        "Hari Om Caterers Nagpur",
-        "Hari Om Catering Nagpur",
+        "Hari Om Cateres Nagpur",
+        "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+        "Hariom Caterers Nagpur",
+        "Hari Food Catering",
+        "Hari Food Catering Nagpur",
         "Hari Food Hospitality",
         "Hari Food Caterers Nagpur",
+        "Best Caterers in Nagpur",
         "Best Catering Services in Nagpur",
         "Best Pure Veg Caterers in Nagpur",
       ],

@@ -6,6 +6,7 @@ import { ModernGalleryShowcase } from "@/components/ModernGalleryShowcase";
 import { Footer } from "@/components/Footer";
 import { MobileNavigationAndCart } from "@/components/OrderSidebarAndMobileBars";
 import { WaiterBotDrawer } from "@/components/WaiterBotDrawer";
+import { VisitorEnquiryPopup } from "@/components/VisitorEnquiryPopup";
 
 import type { Metadata } from "next";
 
@@ -36,6 +37,7 @@ export default function GalleryPage() {
       <Footer />
       <MobileNavigationAndCart />
       <WaiterBotDrawer />
+      <VisitorEnquiryPopup />
     </div>
   );
 }
