@@ -23,11 +23,10 @@ export function Footer() {
             <BrandLogo variant="dark" size={56} showWordmark />
             <p className="max-w-md text-xs leading-relaxed text-[#FAF8F4]/75">
               <strong className="text-[#E5C585]">
-                {BRAND_INFO.cateringBrandName}
+                {BRAND_INFO.cateringBrandName} ({BRAND_INFO.name}) - Nagpur
               </strong>{" "}
-              ({BRAND_INFO.name}) — Pure-Vegetarian Wedding Banquets, Short
-              Party Menus, Event Snacks &amp; Box-Packed Corporate Catering across
-              Nagpur (15 to 1,500+ Plates).
+              — Pure-Vegetarian Wedding Banquets, Short Party Menus, Event
+              Snacks &amp; Box-Packed Corporate Catering (15 to 1,500+ Plates).
             </p>
             <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-400/35 bg-emerald-950/40 px-3.5 py-2 text-xs font-semibold text-emerald-300">
               <ShieldCheck className="h-4 w-4" />
@@ -126,8 +125,7 @@ export function Footer() {
         {/* Bottom Copyright & Clean Agency Credit */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#C9A050]/15 pt-7 text-center sm:flex-row sm:text-left">
           <p className="text-[11px] tracking-wide text-[#FAF8F4]/60">
-            © {new Date().getFullYear()} {BRAND_INFO.name} • 100% Pure Veg
-            Catering • Sarvashree Nagar, Nagpur.
+            © {new Date().getFullYear()} {BRAND_INFO.cateringBrandName} ({BRAND_INFO.name}) - Nagpur • 100% Pure Veg Catering.
           </p>
 
           <a

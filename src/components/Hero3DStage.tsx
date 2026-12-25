@@ -100,27 +100,44 @@ export function Hero3DStage() {
       />
 
       <div className="relative mx-auto grid w-full max-w-[1380px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-14 lg:px-12">
-        {/* Left: Clean Catering-Only Royal Positioning */}
+        {/* Left: Instant Hari Om Caterers + Best Catering in Nagpur Above-the-Fold */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="inline-flex items-center gap-2 border-b border-[#C9A050]/35 pb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C9A050]">
-            <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-            <span>100% Pure Veg Catering • FSSAI {BRAND_INFO.fssai} • Nagpur</span>
+          <div className="inline-flex flex-wrap items-center gap-3 rounded-2xl border border-[#C9A050]/40 bg-[#151210] px-3.5 py-2 shadow-gold">
+            <div className="shrink-0 overflow-hidden rounded-lg border border-[#C9A050]/65 bg-[#CFBB98] px-1.5 py-0.5">
+              <img
+                src="/images/hariom-caterers-logo.png"
+                alt="Hari Om Caterers Logo"
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <div className="leading-tight">
+              <p className="font-display text-sm font-bold text-[#E5C585] sm:text-base">
+                Hari Om Caterers{" "}
+                <span className="font-sans text-xs font-semibold text-[#FAF8F4]/80">
+                  (Hari Food Hospitality)
+                </span>
+              </p>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-emerald-400">
+                <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+                <span>100% Pure Veg • FSSAI {BRAND_INFO.fssai} • Nagpur</span>
+              </p>
+            </div>
           </div>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#FAF8F4] sm:text-5xl xl:text-[4.15rem]">
-            Best Pure-Veg{" "}
-            <span className="gold-text-gradient italic font-semibold">
-              Catering Services
-            </span>{" "}
-            in Nagpur.
+          <h1 className="font-display text-4xl font-bold leading-[1.06] tracking-tight text-[#FAF8F4] sm:text-5xl xl:text-[4rem]">
+            <span className="gold-text-gradient">Hari Om Caterers</span>
+            <span className="mt-1.5 block text-[0.72em] font-semibold text-[#FAF8F4]">
+              Best Pure-Veg{" "}
+              <span className="italic text-[#E5C585]">Catering Services</span>{" "}
+              in Nagpur.
+            </span>
           </h1>
 
           <p className="max-w-lg text-sm font-medium text-[#FAF8F4]/80 sm:text-base">
-            Weddings, party combos &amp; live counters across{" "}
-            <span className="font-semibold text-[#E5C585]">Nagpur</span> — 100%
-            pure-veg by{" "}
+            Royal weddings, short party combos &amp; live veg counters across{" "}
+            <span className="font-semibold text-[#E5C585]">Nagpur</span> —{" "}
             <strong className="text-[#FAF8F4]">
-              {BRAND_INFO.cateringBrandName}
+              Hari Om Caterers (Hari Food Hospitality)
             </strong>
             .
           </p>

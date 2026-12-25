@@ -1,11 +1,11 @@
 {
-  "name": "Hari Food Hospitality — Pure-Veg Catering Nagpur",
-  "short_name": "Hari Caterers",
+  "name": "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+  "short_name": "Hari Om Caterers",
   "description": "Best 100% Pure-Veg Wedding, Banquet, Short Menu & Snacks Catering Services in Nagpur.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#110806",
-  "theme_color": "#110806",
+  "background_color": "#0C0A09",
+  "theme_color": "#0C0A09",
   "orientation": "portrait-primary",
   "icons": [
     {

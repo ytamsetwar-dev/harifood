@@ -16,10 +16,10 @@ export function KitchenStorySection() {
         <div className="flex flex-col justify-between gap-4 border-b border-[#181412]/12 pb-6 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#8C621B]">
-              Craft &amp; Hygiene Standards
+              Hari Om Caterers (Hari Food Hospitality) • Nagpur
             </p>
             <h2 className="mt-1.5 font-display text-3xl font-bold tracking-tight text-[#181412] sm:text-5xl">
-              Inside Our Sarvashree Nagar Kitchen
+              Inside Hari Om Caterers Kitchen
             </h2>
           </div>
 
@@ -34,22 +34,29 @@ export function KitchenStorySection() {
           <div className="lg:col-span-6">
             <Tilt3DCard
               maxTilt={4}
-              glowColor="rgba(124, 45, 18, 0.14)"
-              className="overflow-hidden rounded-2xl border border-[#181412]/12 bg-white shadow-[0_24px_60px_rgba(24,20,18,0.1)]"
+              glowColor="rgba(140, 98, 27, 0.14)"
+              className="relative overflow-hidden rounded-2xl border border-[#181412]/12 bg-white shadow-[0_24px_60px_rgba(24,20,18,0.1)]"
             >
-              <div className="aspect-[4/3]">
+              <div className="relative aspect-[4/3]">
                 <img
                   src="/images/kitchen-wall.jpg"
-                  alt="Hari Food Hospitality Pure-Veg Banquet Kitchen in Sarvashree Nagar Nagpur"
+                  alt="Hari Om Caterers (Hari Food Hospitality) Pure-Veg Banquet Kitchen in Sarvashree Nagar Nagpur"
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
+                <div className="absolute left-3.5 top-3.5 overflow-hidden rounded-lg border border-[#C9A050]/80 bg-[#CFBB98]/95 px-2 py-1 shadow-md">
+                  <img
+                    src="/images/hariom-caterers-logo.png"
+                    alt="Hari Om Caterers Badge"
+                    className="h-7 w-auto object-contain"
+                  />
+                </div>
               </div>
             </Tilt3DCard>
             <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#181412]/65">
               <MapPin className="h-3.5 w-3.5 text-[#8C621B]" />
-              Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir, Nagpur
+              Hari Om Caterers — Plot No. 16, Sarvashree Nagar, Near Ganpati Mandir, Nagpur
             </p>
           </div>
 

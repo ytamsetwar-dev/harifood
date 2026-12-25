@@ -12,7 +12,7 @@ export interface GalleryExhibit {
 export const GALLERY_EXHIBITS: GalleryExhibit[] = [
   {
     id: "real-kitchen-wall",
-    title: "Sarvashree Nagar Daily Mega Kitchen",
+    title: "Hari Om Caterers — Sarvashree Nagar Kitchen",
     subtitle:
       "Our real spotless stainless-steel kitchen, illuminated LED brand counter, and Rajasthani sandstone heritage mural.",
     category: "kitchen",
@@ -30,7 +30,7 @@ export const GALLERY_EXHIBITS: GalleryExhibit[] = [
     tag: "FSSAI 21526055000258",
     image: "/images/mega-kitchen.jpg",
     aspect: "tall",
-    locationNote: "Daily Mega Kitchen",
+    locationNote: "Hari Om Caterers • Nagpur",
   },
   {
     id: "royal-brass-thali",
@@ -56,11 +56,11 @@ export const GALLERY_EXHIBITS: GalleryExhibit[] = [
   },
   {
     id: "grand-banquet-setup",
-    title: "Hari Food Caterers — Grand Wedding Setup",
+    title: "Hari Om Caterers (Hari Food Hospitality) — Grand Wedding Setup",
     subtitle:
       "Turnkey hammered-brass chafing counters and floral banquet styling for 500–1,500+ plate celebrations.",
     category: "catering",
-    tag: "Hari Food Caterers",
+    tag: "Hari Om Caterers",
     image: "/images/grand-catering.jpg",
     aspect: "wide",
     locationNote: "Nagpur Events & Weddings",

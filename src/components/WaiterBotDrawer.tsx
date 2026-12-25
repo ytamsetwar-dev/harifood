@@ -74,10 +74,10 @@ interface CopyPack {
 
 const I18N: Record<BotLang, CopyPack> = {
   en: {
-    assistantName: "Hari Catering Assistant",
+    assistantName: "Hari Om Catering Assistant",
     tagline: "Step-by-step instant quote • English / हिंदी / मराठी",
     chooseLangPrompt:
-      "Namaste! Welcome to Hari Food Caterers, Nagpur. Which language would you prefer to chat in?",
+      "Namaste! Welcome to Hari Om Caterers (Hari Food Hospitality) - Nagpur. Which language would you prefer to chat in?",
     chooseServicePrompt:
       "Great! What type of pure-veg catering service are you planning?",
     services: {
@@ -126,10 +126,10 @@ const I18N: Record<BotLang, CopyPack> = {
     perUnitWord: "approx/plate",
   },
   hi: {
-    assistantName: "हरि कैटरिंग असिस्टेंट",
+    assistantName: "हरि ओम कैटरिंग असिस्टेंट",
     tagline: "आसान स्टेप-बाय-स्टेप कोटेशन • हिंदी",
     chooseLangPrompt:
-      "नमस्ते! हरि फूड कैटरर्स (नागपुर) में आपका स्वागत है। कृपया अपनी पसंदीदा भाषा चुनें:",
+      "नमस्ते! हरि ओम कैटरर्स (Hari Food Hospitality) - नागपुर में आपका स्वागत है। कृपया अपनी पसंदीदा भाषा चुनें:",
     chooseServicePrompt:
       "बढ़िया! आप किस तरह के शुभ अवसर या पार्टी के लिए कैटरिंग चाहते हैं?",
     services: {
@@ -178,10 +178,10 @@ const I18N: Record<BotLang, CopyPack> = {
     perUnitWord: "प्रति प्लेट",
   },
   mr: {
-    assistantName: "हरी केटरिंग असिस्टंट",
+    assistantName: "हरी ओम केटरिंग असिस्टंट",
     tagline: "सोपे स्टेप-बाय-स्टेप कोटेशन • मराठी",
     chooseLangPrompt:
-      "नमस्कार! हरी फूड केटरर्स (नागपूर) मध्ये आपले स्वागत आहे. बोलण्यासाठी तुमची भाषा निवडा:",
+      "नमस्कार! हरी ओम केटरर्स (Hari Food Hospitality) - नागपूर मध्ये आपले स्वागत आहे. बोलण्यासाठी तुमची भाषा निवडा:",
     chooseServicePrompt:
       "छान! तुम्हाला कोणत्या कार्यक्रमासाठी शुद्ध शाकाहारी केटरिंग हवे आहे?",
     services: {

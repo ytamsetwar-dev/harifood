@@ -15,8 +15,8 @@ export interface BrandInfo {
 
 export const BRAND_INFO: BrandInfo = {
   name: "Hari Food Hospitality",
-  kitchenName: "Hari Food Caterers — Pure-Veg Banquet Kitchen",
-  cateringBrandName: "Hari Food Caterers",
+  kitchenName: "Hari Om Caterers (Hari Food Hospitality) — Nagpur",
+  cateringBrandName: "Hari Om Caterers",
   managingDirector: "Nikhil Yerguntwar",
   primaryPhone: "+91 9145097535",
   primaryWhatsApp: "919145097535",
@@ -496,7 +496,7 @@ export const ALA_CARTE_MENU: AlaCarteItem[] = [
     name: "Manchurian",
     category: "indo-chinese",
     subCategory: "Manchurian",
-    description: "Signature Daily Mega Kitchen classic veg manchurian.",
+    description: "Signature Hari Om Caterers classic veg manchurian.",
     variants: [
       { label: "Half", price: 60 },
       { label: "Full", price: 90 },

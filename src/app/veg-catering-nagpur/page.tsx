@@ -2,12 +2,17 @@ import type { Metadata } from "next";
 import { SeoLandingShell } from "@/components/SeoLandingShell";
 
 export const metadata: Metadata = {
-  title: "Pure Veg Catering in Nagpur — Hari Food Caterers (25–1500+ Plates)",
+  title: {
+    absolute:
+      "Best Catering Services in Nagpur | Hari Om Caterers (Hari Food Hospitality)",
+  },
   description:
-    "Book Nagpur's premier 100% Pure Veg Wedding, Reception, Birthday & Event Catering via Hari Food Caterers (Hari Food Hospitality). Basic (₹1.5L), Standard (₹2.3L) & Platinum (₹2.75L) 500-plate packages with +10% complimentary food buffer.",
+    "Book Nagpur's premier 100% Pure Veg Wedding, Reception, Birthday & Event Catering via Hari Om Caterers (Hari Food Hospitality) - Nagpur. Basic (₹1.5L), Standard (₹2.3L) & Platinum (₹2.75L) 500-plate packages with +10% complimentary food buffer.",
   keywords: [
+    "Best Catering Services in Nagpur",
     "Pure Veg Catering Nagpur",
-    "Hari Food Caterers Nagpur",
+    "Hari Om Caterers Nagpur",
+    "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
     "Wedding Caterers Dighori Nagpur",
     "Best Vegetarian Caterers in Nagpur",
     "500 Plate Catering Package Nagpur",
@@ -18,14 +23,14 @@ export const metadata: Metadata = {
 export default function VegCateringNagpurPage() {
   return (
     <SeoLandingShell
-      eyebrow="Hari Food Caterers • Weddings, Birthdays & Grand Events"
-      headline="Royal Pure-Veg Catering in"
+      eyebrow="Hari Om Caterers (Hari Food Hospitality) - Nagpur • Weddings & Events"
+      headline="Best Pure-Veg Catering in"
       highlightText="Nagpur"
-      subheadline="Book Nagpur's premier 100% Pure Veg Catering for Weddings (500–1,500+ Plates), Short Party Combos (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/pax), Box-Packed Executive Veg Trays & Live Chaat/Dosa counters."
+      subheadline="Book Hari Om Caterers (Hari Food Hospitality) — Nagpur's #1 Pure Veg Catering for Weddings (500–1,500+ Plates), Short Party Combos (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/pax), Box-Packed Executive Veg Trays & Live Chaat/Dosa counters."
       heroImage="/images/grand-catering.jpg"
       primaryCtaLabel="Customize Dishes & Download PDF Quote"
       primaryCtaHref="/#catering-calculator"
-      secondaryWhatsAppText="Namaste Hari Food Caterers (Hari Food Hospitality)! 🎉 I want to check event date availability & customize a Pure Veg Catering menu in Nagpur."
+      secondaryWhatsAppText="Namaste Hari Om Caterers (Hari Food Hospitality) - Nagpur! 🎉 I want to check event date availability & customize a Pure Veg Catering menu in Nagpur."
       secondaryEstimatedValue={230000}
       secondaryLeadType="catering"
       sourceSlug="seo_veg_catering_nagpur"
@@ -56,7 +61,7 @@ export default function VegCateringNagpurPage() {
           estimatedValue: 150000,
           leadType: "catering",
           whatsappMessage:
-            "Namaste Hari Food Caterers! 🙏 I want to customize the *Basic Package (500+ Plates)* for my event in Nagpur.",
+            "Namaste Hari Om Caterers (Hari Food Hospitality)! 🙏 I want to customize the *Basic Package (500+ Plates)* for my event in Nagpur.",
         },
         {
           badge: "Most Booked",
@@ -74,7 +79,7 @@ export default function VegCateringNagpurPage() {
           estimatedValue: 230000,
           leadType: "catering",
           whatsappMessage:
-            "Namaste Hari Food Caterers! 🙏 I want to book / customize the *Standard Package* for my event in Nagpur.",
+            "Namaste Hari Om Caterers (Hari Food Hospitality)! 🙏 I want to book / customize the *Standard Package* for my event in Nagpur.",
         },
         {
           badge: "Royal Prestige",
@@ -92,7 +97,7 @@ export default function VegCateringNagpurPage() {
           estimatedValue: 275000,
           leadType: "catering",
           whatsappMessage:
-            "Namaste Hari Food Caterers! 🙏 I want to customize the *Platinum Royal Package* for my celebration in Nagpur.",
+            "Namaste Hari Om Caterers (Hari Food Hospitality)! 🙏 I want to customize the *Platinum Royal Package* for my celebration in Nagpur.",
         },
       ]}
       faqs={[

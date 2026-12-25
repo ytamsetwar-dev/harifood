@@ -68,14 +68,16 @@ export function PwaInstallPrompt() {
     <div className="fixed top-16 left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-[#C9A050]/45 bg-[#0C0A09]/95 p-3.5 text-[#FAF8F4] shadow-gold md:top-20 md:left-auto md:right-6 md:w-80">
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <img
-            src="/images/hari-logo.png"
-            alt="Hari Food App Icon"
-            className="h-9 w-9 rounded-full border border-gold/60 object-cover"
-          />
+          <div className="shrink-0 overflow-hidden rounded-lg border border-gold/60 bg-[#CFBB98] px-1 py-0.5">
+            <img
+              src="/images/hariom-caterers-logo.png"
+              alt="Hari Om Caterers App Icon"
+              className="h-8 w-auto object-contain"
+            />
+          </div>
           <div>
             <p className="text-xs font-bold text-gold-light">
-              Install Hari Food App
+              Install Hari Om Caterers
             </p>
             {isIosHint && !deferredPrompt ? (
               <p className="text-[10px] text-ivory/75">

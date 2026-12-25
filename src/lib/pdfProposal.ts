@@ -23,7 +23,7 @@ function formatPdfINR(amount: number): string {
 async function loadLogoDataUrl(): Promise<string | null> {
   if (typeof window === "undefined") return null;
   try {
-    const res = await fetch("/images/hari-logo.png");
+    const res = await fetch("/images/hariom-caterers-logo.png");
     if (!res.ok) return null;
     const blob = await res.blob();
     return await new Promise<string>((resolve) => {
@@ -58,20 +58,20 @@ export async function generateCateringProposalPDF(
     if (isFirstPage) {
       const logoUrl = await loadLogoDataUrl();
       if (logoUrl) {
-        doc.addImage(logoUrl, "PNG", margin, 6, 28, 28);
+        doc.addImage(logoUrl, "PNG", margin, 6.5, 36, 25.5);
       }
 
-      const textX = logoUrl ? margin + 33 : margin;
+      const textX = logoUrl ? margin + 40 : margin;
       doc.setTextColor(228, 186, 134);
       doc.setFont("times", "bold");
-      doc.setFontSize(18);
-      doc.text("HARI FOOD HOSPITALITY", textX, 14);
+      doc.setFontSize(15.5);
+      doc.text("HARI OM CATERERS (HARI FOOD HOSPITALITY) - NAGPUR", textX, 14);
 
       doc.setFont("helvetica", "bold");
       doc.setFontSize(8.5);
       doc.setTextColor(242, 152, 73);
       doc.text(
-        "Hariom Catering  •  Hari Food Caterers (Events)  •  Daily Mega Kitchen",
+        "Best Pure-Veg Wedding, Banquet, Party & Corporate Catering Services in Nagpur",
         textX,
         19.5
       );
@@ -99,7 +99,7 @@ export async function generateCateringProposalPDF(
       doc.setFont("times", "bold");
       doc.setFontSize(11);
       doc.text(
-        "HARI FOOD HOSPITALITY — Custom Catering Menu Proposal",
+        "HARI OM CATERERS (HARI FOOD HOSPITALITY) - NAGPUR",
         margin,
         14
       );

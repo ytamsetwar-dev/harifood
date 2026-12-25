@@ -32,7 +32,7 @@ export default function HomePage() {
         {/* Unobstructed Real Kitchen Photo & 4 Hygiene Pillars */}
         <KitchenStorySection />
 
-        {/* Real Events & Mega Kitchen Gallery */}
+        {/* Real Events & Hari Om Caterers Gallery */}
         <ModernGalleryShowcase />
 
         {/* Nagpur Venue Dispatch Coverage & Google Review Booster */}

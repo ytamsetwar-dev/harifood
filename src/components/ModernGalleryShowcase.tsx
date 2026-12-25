@@ -21,7 +21,7 @@ const FILTERS: { id: FilterKey; label: string }[] = [
   { id: "all", label: "All Highlights" },
   { id: "kitchen", label: "Inside Our Kitchen" },
   { id: "dishes", label: "Signature Dishes" },
-  { id: "catering", label: "Hari Food Caterers" },
+  { id: "catering", label: "Hari Om Caterers" },
 ];
 
 export function ModernGalleryShowcase({

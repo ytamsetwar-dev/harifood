@@ -12,24 +12,30 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://harifoodhospitality.com"),
+  applicationName: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
   title: {
     default:
-      "Best Catering Services in Nagpur | Hari Food Hospitality — Pure Veg Wedding & Event Caterers",
-    template: "%s | Hari Food Hospitality — Best Catering Services in Nagpur",
+      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services in Nagpur",
+    template: "%s | Hari Om Caterers (Hari Food Hospitality) - Nagpur",
   },
   description:
-    "Looking for the best catering services in Nagpur? Hari Food Hospitality (Hari Food Caterers & Hari Om Catering) offers 100% Pure Veg Wedding Banquets (500–1,500+ Plates), Short Party Combos (₹10,000–₹28,000), Event Snacks Catering (₹200–₹250/pax), Box-Packed Executive Veg Trays, Live Chaat/Dosa Counters & FSSAI 21526055000258 certified hospitality across Nagpur.",
+    "Hari Om Caterers (Hari Food Hospitality) - Nagpur — #1 Best 100% Pure-Veg Catering Services in Nagpur for Weddings (500–1,500+ Plates), Short Party Combos (₹10,000–₹28,000), Event Snacks (₹200–₹250/pax), Box-Packed Veg Trays & Live Counters. FSSAI 21526055000258.",
   keywords: [
+    "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+    "Hari Om Caterers Nagpur",
+    "Hari Om Catering Nagpur",
     "Best Catering Services in Nagpur",
+    "Best Caterers in Nagpur",
     "Top Pure Veg Caterers in Nagpur",
-    "Wedding Caterers in Nagpur",
+    "Best Wedding Caterers in Nagpur",
     "Hari Food Hospitality Nagpur",
     "Hari Food Caterers Nagpur",
-    "Hari Om Catering Nagpur",
+    "Pure Veg Wedding Banquet Catering Nagpur",
     "Party Catering Services Nagpur",
     "Corporate Catering in Nagpur",
     "Snacks Catering 25 to 200 People Nagpur",
     "Box Packed Veg Tray Catering Nagpur",
+    "Dighori Sarvashree Nagar Caterers Nagpur",
     "Nikhil Yerguntwar Catering Nagpur",
   ],
   alternates: {
@@ -39,44 +45,44 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Hari Food Hospitality",
+    title: "Hari Om Caterers Nagpur",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: "https://harifoodhospitality.com",
-    siteName: "Hari Food Hospitality — Best Catering Services in Nagpur",
+    siteName: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
     title:
-      "Best Pure-Veg Catering Services in Nagpur — Hari Food Hospitality & Hari Food Caterers",
+      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services in Nagpur",
     description:
-      "Book Nagpur's top-rated 100% Pure Veg Catering for Weddings (500–1,500+ Plates), Short Party Menus (15–100 Pax from ₹10k), Event Snacks (₹200–₹250/pax), and Live Chaat/Dosa Banquets.",
+      "Ranked among the best 100% Pure-Veg Catering Services in Nagpur — Hari Om Caterers (Hari Food Hospitality) for Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k) & Live Snacks (₹200–₹250/pax).",
     images: [
+      {
+        url: "/images/hariom-caterers-logo.png",
+        width: 539,
+        height: 381,
+        alt: "Hari Om Caterers (Hari Food Hospitality) - Nagpur Official Logo",
+      },
       {
         url: "/images/grand-catering.jpg",
         width: 1200,
         height: 630,
-        alt: "Best Pure Veg Wedding & Banquet Catering Services in Nagpur — Hari Food Hospitality",
+        alt: "Hari Om Caterers (Hari Food Hospitality) — Best Wedding & Banquet Catering Services in Nagpur",
       },
       {
         url: "/images/hero-banner-4k.jpg",
         width: 1200,
         height: 630,
-        alt: "Hari Food Caterers Royal Buffet Spread in Nagpur",
-      },
-      {
-        url: "/images/hari-logo.png",
-        width: 512,
-        height: 512,
-        alt: "Hari Food Hospitality Official Circular Logo",
+        alt: "Hari Om Caterers Royal Pure-Veg Buffet Setup in Nagpur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Best Catering Services in Nagpur | Hari Food Hospitality (25–1500+ Plates)",
+      "Hari Om Caterers (Hari Food Hospitality) - Nagpur | Best Catering Services",
     description:
-      "100% Pure Veg Weddings, Birthdays, Short Party Combos (₹10k–₹28k), Snacks (₹200–₹250/pax) & Live Buffet Setup in Nagpur. WhatsApp +91 9145097535.",
+      "Best 100% Pure-Veg Catering in Nagpur — Weddings (500–1,500+ Plates), Short Party Combos (₹10k–₹28k), Snacks (₹200–₹250/pax) & Live Counters. Call +91 9145097535.",
     images: ["/images/grand-catering.jpg"],
   },
   robots: {
@@ -96,24 +102,43 @@ const JSON_LD_SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://harifoodhospitality.com/#website",
+      url: "https://harifoodhospitality.com/",
+      name: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
+      alternateName: [
+        "Hari Om Caterers",
+        "Hari Om Caterers Nagpur",
+        "Hari Food Hospitality",
+        "Best Catering Services in Nagpur",
+      ],
+      publisher: {
+        "@id": "https://harifoodhospitality.com/#organization",
+      },
+    },
+    {
       "@type": ["CateringService", "FoodEstablishment", "LocalBusiness"],
       "@id": "https://harifoodhospitality.com/#organization",
-      name: "Hari Food Hospitality — Best Catering Services in Nagpur",
+      name: "Hari Om Caterers (Hari Food Hospitality) - Nagpur",
       alternateName: [
-        "Hari Food Caterers Nagpur",
+        "Hari Om Caterers",
+        "Hari Om Caterers Nagpur",
         "Hari Om Catering Nagpur",
-        "Hariom Caterers Nagpur",
+        "Hari Food Hospitality",
+        "Hari Food Caterers Nagpur",
+        "Best Catering Services in Nagpur",
         "Best Pure Veg Caterers in Nagpur",
       ],
       url: "https://harifoodhospitality.com",
-      logo: "https://harifoodhospitality.com/images/hari-logo.png",
+      logo: "https://harifoodhospitality.com/images/hariom-caterers-logo.png",
       image: [
+        "https://harifoodhospitality.com/images/hariom-caterers-logo.png",
         "https://harifoodhospitality.com/images/grand-catering.jpg",
         "https://harifoodhospitality.com/images/hero-banner-4k.jpg",
         "https://harifoodhospitality.com/images/kitchen-wall.jpg",
       ],
       description:
-        "Rated among the best 100% Pure Vegetarian Catering Services in Nagpur. Specializing in 500–1,500+ plate Wedding Banquets, Short Party Menus (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/person), Box-Packed Corporate Trays, Live Chaat/Dosa Stalls, and FSSAI certified hygienic preparation.",
+        "Hari Om Caterers (Hari Food Hospitality) - Nagpur is rated among the best 100% Pure Vegetarian Catering Services in Nagpur. Specializing in 500–1,500+ plate Wedding Banquets, Short Party Menus (15–100 Pax from ₹10,000), Event Snacks (₹200–₹250/person), Box-Packed Corporate Trays, Live Chaat/Dosa Stalls, and FSSAI certified hygienic preparation.",
       telephone: "+919145097535",
       priceRange: "₹₹–₹₹₹",
       servesCuisine: [
@@ -239,7 +264,7 @@ const JSON_LD_SCHEMA = {
           name: "Which is the best 100% pure-veg catering service in Nagpur?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Hari Food Hospitality (Hari Food Caterers & Hari Om Catering) in Sarvashree Nagar, Nagpur is FSSAI licensed (21526055000258) and trusted for weddings, birthdays, corporate events, short party combos (15–100 guests), and snacks catering (25–200 guests) with pure sunflower oil and a +10% complimentary food buffer on 500+ plate bookings.",
+            text: "Hari Om Caterers (Hari Food Hospitality) in Sarvashree Nagar, Nagpur is FSSAI licensed (21526055000258) and top-rated for weddings, birthdays, corporate events, short party combos (15–100 guests), and snacks catering (25–200 guests) with pure sunflower oil and a +10% complimentary food buffer on 500+ plate bookings.",
           },
         },
         {
@@ -273,7 +298,11 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         />
-        <link rel="preload" as="image" href="/images/hari-logo.png" />
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hariom-caterers-logo.png"
+        />
         <link rel="preload" as="image" href="/images/grand-catering.jpg" />
         <link rel="preload" as="image" href="/images/hero-banner-4k.jpg" />
         <script
