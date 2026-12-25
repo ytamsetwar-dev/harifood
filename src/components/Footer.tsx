@@ -20,7 +20,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <BrandLogo variant="dark" size={56} showWordmark />
+            <BrandLogo variant="dark" size={74} showWordmark />
             <p className="max-w-md text-xs leading-relaxed text-[#FAF8F4]/75">
               <strong className="text-[#E5C585]">
                 {BRAND_INFO.cateringBrandName} ({BRAND_INFO.name}) - Nagpur

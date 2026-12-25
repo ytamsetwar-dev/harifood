@@ -45,13 +45,19 @@ export function KitchenStorySection() {
                   decoding="async"
                   className="h-full w-full object-cover object-center"
                 />
-                <div className="absolute left-3.5 top-3.5 overflow-hidden rounded-lg border border-[#C9A050]/80 bg-[#CFBB98]/95 px-2 py-1 shadow-md">
-                  <img
-                    src="/images/hariom-caterers-logo.png"
-                    alt="Hari Om Caterers Badge"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/70 via-black/30 to-transparent"
+                />
+                <img
+                  src="/images/hariom-logo-white.png"
+                  alt="Hari Om Caterers Emblem"
+                  style={{
+                    filter:
+                      "drop-shadow(0 1.5px 0 rgba(201,160,80,0.75)) drop-shadow(0 4px 10px rgba(0,0,0,0.9))",
+                  }}
+                  className="absolute left-4 top-3.5 h-12 w-auto object-contain"
+                />
               </div>
             </Tilt3DCard>
             <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-[#181412]/65">

@@ -68,13 +68,15 @@ export function PwaInstallPrompt() {
     <div className="fixed top-16 left-3 right-3 z-40 mx-auto max-w-xs rounded-2xl border border-[#C9A050]/45 bg-[#0C0A09]/95 p-3.5 text-[#FAF8F4] shadow-gold md:top-20 md:left-auto md:right-6 md:w-80">
       <div className="flex items-start justify-between gap-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="shrink-0 overflow-hidden rounded-lg border border-gold/60 bg-[#CFBB98] px-1 py-0.5">
-            <img
-              src="/images/hariom-caterers-logo.png"
-              alt="Hari Om Caterers App Icon"
-              className="h-8 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="/images/hariom-logo-white.png"
+            alt="Hari Om Caterers App Icon"
+            style={{
+              filter:
+                "drop-shadow(0 1px 0 rgba(201,160,80,0.7)) drop-shadow(0 3px 6px rgba(0,0,0,0.8))",
+            }}
+            className="h-10 w-auto shrink-0 object-contain"
+          />
           <div>
             <p className="text-xs font-bold text-gold-light">
               Install Hari Om Caterers

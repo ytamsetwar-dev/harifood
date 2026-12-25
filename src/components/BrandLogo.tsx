@@ -10,51 +10,55 @@ interface BrandLogoProps {
 }
 
 /**
- * Renders the official Hari Om Caterers (Hari Food Hospitality) - Nagpur logo
- * (/images/hariom-caterers-logo.png) with adaptive Charcoal-Gold framing.
+ * Renders the 3D embossed transparent Hari Om Caterers logo (pure white on dark,
+ * deep obsidian on light) with zero background box or border.
  */
 export function BrandLogo({
   variant = "dark",
-  size = 54,
-  showWordmark = true,
+  size = 62,
+  showWordmark = false,
   className = "",
 }: BrandLogoProps) {
   const isDark = variant === "dark";
-  const boxHeight = Math.max(36, Math.round(size * 0.92));
-  const boxWidth = Math.round(boxHeight * 1.38);
 
   return (
-    <div className={`inline-flex items-center gap-3 ${className}`}>
-      <div
-        style={{ width: boxWidth, height: boxHeight }}
-        className={`relative shrink-0 overflow-hidden rounded-xl px-1.5 py-0.5 transition-transform duration-300 hover:scale-105 bg-[#CFBB98] ${
+    <div className={`inline-flex items-center gap-3.5 ${className}`}>
+      <img
+        src={
           isDark
-            ? "ring-1 ring-[#C9A050]/80 shadow-[0_6px_22px_rgba(201,160,80,0.28)]"
-            : "ring-1 ring-[#8C621B]/60 shadow-[0_6px_20px_rgba(12,10,9,0.14)]"
-        }`}
-      >
-        <img
-          src="/images/hariom-caterers-logo.png"
-          alt="Hari Om Caterers (Hari Food Hospitality) - Nagpur Logo"
-          className="h-full w-full object-contain"
-        />
-      </div>
+            ? "/images/hariom-logo-white.png"
+            : "/images/hariom-logo-dark.png"
+        }
+        alt="Hari Om Caterers (Hari Food Hospitality) - Nagpur"
+        style={{
+          height: size,
+          width: "auto",
+          filter: isDark
+            ? "drop-shadow(0 1.5px 0 rgba(201,160,80,0.78)) drop-shadow(0 3.5px 0 rgba(12,10,9,0.95)) drop-shadow(0 8px 16px rgba(0,0,0,0.72))"
+            : "drop-shadow(0 1.5px 0 rgba(201,160,80,0.55)) drop-shadow(0 4px 10px rgba(0,0,0,0.18))",
+        }}
+        className="shrink-0 object-contain select-none transition-transform duration-300 [transform:perspective(550px)_rotateX(5deg)] hover:[transform:perspective(550px)_rotateX(0deg)_scale(1.06)]"
+      />
 
       {showWordmark && (
-        <div className="flex flex-col leading-tight whitespace-nowrap">
+        <div
+          className={`flex flex-col leading-tight whitespace-nowrap border-l pl-3 ${
+            isDark ? "border-[#C9A050]/35" : "border-[#8C621B]/30"
+          }`}
+        >
           <span
-            className={`font-display text-base sm:text-lg font-bold tracking-wide ${
-              isDark ? "text-[#FAF8F4]" : "text-[#181412]"
-            }`}
-          >
-            Hari Om Caterers
-          </span>
-          <span
-            className={`text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-[0.14em] ${
+            className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] ${
               isDark ? "text-[#E5C585]" : "text-[#8C621B]"
             }`}
           >
-            Hari Food Hospitality • Nagpur
+            Hari Food Hospitality
+          </span>
+          <span
+            className={`text-[10px] font-medium tracking-wider ${
+              isDark ? "text-[#FAF8F4]/70" : "text-[#181412]/70"
+            }`}
+          >
+            Best Pure-Veg Caterers • Nagpur
           </span>
         </div>
       )}

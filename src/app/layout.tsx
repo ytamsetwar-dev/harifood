@@ -308,7 +308,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/hariom-caterers-logo.png"
+          href="/images/hariom-logo-white.png"
         />
         <link rel="preload" as="image" href="/images/grand-catering.jpg" />
         <link rel="preload" as="image" href="/images/hero-banner-4k.jpg" />

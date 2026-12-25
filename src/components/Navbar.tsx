@@ -21,9 +21,9 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#C9A050]/15 bg-[#0C0A09]/95">
-      <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-12">
-        <Link href="/" className="shrink-0 focus:outline-none">
-          <BrandLogo variant="dark" size={42} showWordmark />
+      <div className="mx-auto flex w-full max-w-[1380px] items-center justify-between gap-4 px-5 py-2 sm:px-8 lg:px-12">
+        <Link href="/" className="shrink-0 py-0.5 focus:outline-none">
+          <BrandLogo variant="dark" size={64} showWordmark={false} />
         </Link>
 
         {/* Clean Desktop Navigation */}

@@ -218,7 +218,7 @@ export default function AdminDashboardPage() {
     <div className="min-h-screen bg-[#0C0A09] pb-16 text-[#FAF8F4]">
       <header className="border-b border-[#C9A050]/20 bg-[#0C0A09]/95">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <BrandLogo variant="dark" size={44} showWordmark />
+          <BrandLogo variant="dark" size={58} showWordmark={false} />
 
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline-block rounded-full border border-white/15 px-3 py-1 text-[11px] text-[#FAF8F4]/70">

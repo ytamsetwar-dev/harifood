@@ -220,20 +220,22 @@ export function VisitorEnquiryPopup() {
           >
             {/* Top Brand Accent Header */}
             <div className="flex items-center justify-between border-b border-[#C9A050]/20 bg-[#0C0A09] px-5 py-3.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="shrink-0 overflow-hidden rounded-lg border border-[#C9A050]/65 bg-[#CFBB98] px-1.5 py-0.5">
-                  <img
-                    src="/images/hariom-caterers-logo.png"
-                    alt="Hari Om Caterers"
-                    className="h-7 w-auto object-contain"
-                  />
-                </div>
-                <div className="min-w-0 leading-tight">
-                  <p className="truncate font-display text-sm font-bold text-[#E5C585]">
-                    Hari Om Caterers
+              <div className="flex items-center gap-3 min-w-0">
+                <img
+                  src="/images/hariom-logo-white.png"
+                  alt="Hari Om Caterers"
+                  style={{
+                    filter:
+                      "drop-shadow(0 1.5px 0 rgba(201,160,80,0.7)) drop-shadow(0 4px 10px rgba(0,0,0,0.85))",
+                  }}
+                  className="h-11 w-auto shrink-0 object-contain"
+                />
+                <div className="min-w-0 leading-tight border-l border-[#C9A050]/30 pl-3">
+                  <p className="truncate font-display text-xs font-bold text-[#E5C585]">
+                    Hari Food Hospitality
                   </p>
                   <p className="truncate text-[10px] font-medium uppercase tracking-wider text-[#FAF8F4]/65">
-                    Hari Food Hospitality • Nagpur
+                    Nagpur Pure-Veg Caterers
                   </p>
                 </div>
               </div>

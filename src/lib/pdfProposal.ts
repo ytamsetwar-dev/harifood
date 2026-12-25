@@ -23,7 +23,7 @@ function formatPdfINR(amount: number): string {
 async function loadLogoDataUrl(): Promise<string | null> {
   if (typeof window === "undefined") return null;
   try {
-    const res = await fetch("/images/hariom-caterers-logo.png");
+    const res = await fetch("/images/hariom-logo-white.png");
     if (!res.ok) return null;
     const blob = await res.blob();
     return await new Promise<string>((resolve) => {
@@ -58,10 +58,10 @@ export async function generateCateringProposalPDF(
     if (isFirstPage) {
       const logoUrl = await loadLogoDataUrl();
       if (logoUrl) {
-        doc.addImage(logoUrl, "PNG", margin, 6.5, 36, 25.5);
+        doc.addImage(logoUrl, "PNG", margin, 6.5, 32, 27);
       }
 
-      const textX = logoUrl ? margin + 40 : margin;
+      const textX = logoUrl ? margin + 37 : margin;
       doc.setTextColor(228, 186, 134);
       doc.setFont("times", "bold");
       doc.setFontSize(15.5);
